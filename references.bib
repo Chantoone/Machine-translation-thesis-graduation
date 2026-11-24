@@ -617,3 +617,52 @@ DOI = {10.3390/info16090723}
 	Luan, David and Amodei, Dario and Sutskever, Ilya},
 	year   = {2019}
 }
+@inproceedings{mahmoud-etal-2026-improving,
+    title = "Improving Multilingual Language Models by Aligning Representations through Steering",
+    author = "Mahmoud, Omar Mohamed  and
+      Semage, Buddhika Laknath  and
+      Karimpanal, Thommen George  and
+      Rana, Santu",
+    editor = "Piperidis, Stelios  and
+      Bel, N{\'u}ria  and
+      van den Heuvel, Henk  and
+      Ide, Nancy  and
+      Krek, Simon  and
+      Toral, Antonio",
+    booktitle = "Proceedings of the Fifteenth Language Resources and Evaluation Conference",
+    month = may,
+    year = "2026",
+    address = "Palma de Mallorca, Spain",
+    publisher = "ELRA Language Resource Association",
+    url = "https://aclanthology.org/2026.lrec-1.164/",
+    doi = "10.63317/244dsoue8zu2",
+    pages = "2090--2103",
+    abstract = "This paper investigates how Large Language Models (LLMs) represent non-English tokens{---}a question that remains underexplored despite recent progress. We propose a lightweight intervention method using representation steering, where a learned vector is added to the residual stream at a single model layer to enhance multilingual performance. Through extensive experiments across seven competitive baselines{---}including prompt optimization, supervised fine-tuning (SFT), in-context learning, cross-lingual transfer, projection mapping techniques, and translation-based methods{---}we show that our approach consistently outperforms most alternatives. In particular, it achieves performance on par with production-grade translation systems while requiring far fewer resources. We further explore the complementarity between our method and SFT, demonstrating that steering offers a direct, efficient way to realign internal representations. These findings underscore the potential of activation-level interventions as a powerful tool for improving the multilingual capabilities of LLMs."
+}
+
+@inproceedings{zhang-etal-2025-shifcon,
+    title = "{S}hif{C}on: Enhancing Non-Dominant Language Capabilities with a Shift-based Multilingual Contrastive Framework",
+    author = "Zhang, Hengyuan  and
+      Shang, Chenming  and
+      Wang, Sizhe  and
+      Zhang, Dongdong  and
+      Yu, Yiyao  and
+      Yao, Feng  and
+      Sun, Renliang  and
+      Yang, Yujiu  and
+      Wei, Furu",
+    editor = "Che, Wanxiang  and
+      Nabende, Joyce  and
+      Shutova, Ekaterina  and
+      Pilehvar, Mohammad Taher",
+    booktitle = "Proceedings of the 63rd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)",
+    month = jul,
+    year = "2025",
+    address = "Vienna, Austria",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2025.acl-long.239/",
+    doi = "10.18653/v1/2025.acl-long.239",
+    pages = "4818--4841",
+    ISBN = "979-8-89176-251-0",
+    abstract = "Although fine-tuning Large Language Models (LLMs) with multilingual data can rapidly enhance the multilingual capabilities of LLMs, they still exhibit a performance gap between the dominant language (e.g., English) and non-dominant ones due to the imbalance of training data across languages. To further enhance the performance of non-dominant languages, we propose ShifCon, a Shift-based multilingual Contrastive framework that aligns the internal forward process of other languages toward that of the dominant one. Specifically, it shifts the representations of non-dominant languages into the dominant language subspace, allowing them to access relatively rich information encoded in the model parameters. The enriched representations are then shifted back into their original language subspace before generation. Moreover, we introduce a subspace distance metric to pinpoint the optimal layer area for shifting representations and employ multilingual contrastive learning to further enhance the alignment of representations within this area. Experiments demonstrate that our ShifCon framework significantly enhances the performance of non-dominant languages, particularly for low-resource ones. Further analysis offers extra insights to verify the effectiveness of ShifCon and propel future research."
+}

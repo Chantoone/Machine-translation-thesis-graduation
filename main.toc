@@ -25,12 +25,12 @@
 \contentsline {subsection}{\numberline {2.1}Cơ sở lý thuyết về mô hình ngôn ngữ lớn}{22}{subsection.2.1}%
 \contentsline {subsubsection}{\numberline {2.1.1}Kiến trúc Transformer}{22}{subsubsection.2.1.1}%
 \contentsline {subsubsection}{\numberline {2.1.2}Cơ chế Self-Attention và mạng Feed-Forward}{23}{subsubsection.2.1.2}%
-\contentsline {subsubsection}{\numberline {2.1.3}Quá trình sinh văn bản tự hồi quy}{24}{subsubsection.2.1.3}%
-\contentsline {subsubsection}{\numberline {2.1.4}Prompting và In-Context Learning}{25}{subsubsection.2.1.4}%
+\contentsline {subsubsection}{\numberline {2.1.3}Quá trình sinh văn bản tự hồi quy}{25}{subsubsection.2.1.3}%
+\contentsline {subsubsection}{\numberline {2.1.4}Prompting và In-Context Learning}{26}{subsubsection.2.1.4}%
 \contentsline {subsection}{\numberline {2.2}Các phương pháp dịch máy sử dụng mô hình ngôn ngữ lớn}{27}{subsection.2.2}%
 \contentsline {subsection}{\numberline {2.3}Các nghiên cứu về cơ chế xử lý đa ngôn ngữ trong LLM}{28}{subsection.2.3}%
 \contentsline {subsection}{\numberline {2.4}Các phương pháp điều hướng biểu diễn của LLM}{29}{subsection.2.4}%
-\contentsline {subsection}{\numberline {2.5}Phân tích hạn chế của các nghiên cứu hiện tại}{31}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.5}Phân tích hạn chế của các nghiên cứu hiện tại}{30}{subsection.2.5}%
 \contentsline {section}{\numberline {3}PHƯƠNG PHÁP ĐỀ XUẤT}{33}{section.3}%
 \contentsline {subsection}{\numberline {3.1}Phát biểu bài toán}{33}{subsection.3.1}%
 \contentsline {subsection}{\numberline {3.2}Phương pháp Multi-Pivot Prompting (MPP)}{34}{subsection.3.2}%

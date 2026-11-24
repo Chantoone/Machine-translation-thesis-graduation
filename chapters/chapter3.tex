@@ -5,9 +5,7 @@
 
 Trong đồ án này, chúng tôi tập trung nghiên cứu bài toán dịch máy đa ngôn ngữ sử dụng mô hình ngôn ngữ lớn (Large Language Models -- LLMs), với mục tiêu cải thiện chất lượng dịch giữa nhiều cặp ngôn ngữ khác nhau. Mặc dù các LLM hiện đại có khả năng xử lý nhiều ngôn ngữ trong cùng một mô hình, hiệu năng dịch vẫn có sự khác biệt đáng kể giữa các hướng dịch. Đặc biệt, mô hình thường gặp khó khăn khi dịch giữa những ngôn ngữ có mức độ tài nguyên hạn chế hoặc không có sự hỗ trợ trực tiếp tốt trong quá trình huấn luyện \cite{zhu-etal-2024-multilingual}.
 
-Xét một câu nguồn $x$ thuộc ngôn ngữ $s$ và yêu cầu dịch sang ngôn ngữ đích $t$. Mục tiêu của hệ thống là sinh ra câu dịch $y$ sao cho nội dung ngữ nghĩa của câu nguồn được bảo toàn, đồng thời câu đầu ra có tính tự nhiên và phù hợp với ngôn ngữ đích.
-
-Với mô hình ngôn ngữ lớn có tham số $\Phi$, phương pháp dịch trực tiếp (Direct Prompting) có thể được biểu diễn dưới dạng:
+Xét một câu nguồn $x$ thuộc ngôn ngữ $s$ và yêu cầu dịch sang ngôn ngữ đích $t$. Mục tiêu của hệ thống là sinh ra câu dịch $y$ sao cho nội dung ngữ nghĩa của câu nguồn được bảo toàn, đồng thời câu đầu ra có tính tự nhiên và phù hợp với ngôn ngữ đích. Với mô hình ngôn ngữ lớn có tham số $\Phi$, phương pháp dịch trực tiếp (Direct Prompting) có thể được biểu diễn dưới dạng:
 
 \begin{equation}
 	y^{\mathrm{direct}}
@@ -15,7 +13,7 @@ Với mô hình ngôn ngữ lớn có tham số $\Phi$, phương pháp dịch tr
 	\arg\max_y P_{\Phi}(y\mid x,s,t),
 \end{equation}
 
-trong đó $P_{\Phi}$ là phân phối xác suất do mô hình xác định, còn thông tin $s$ và $t$ được cung cấp thông qua chỉ dẫn trong prompt. Trong thực tế, quá trình sinh được thực hiện theo cơ chế tự hồi quy, tức là mô hình lần lượt dự đoán từng token của câu đích dựa trên câu nguồn và các token đã sinh trước đó.
+Trong đó $P_{\Phi}$ là phân phối xác suất do mô hình xác định, còn thông tin $s$ và $t$ được cung cấp thông qua chỉ dẫn trong prompt. Trong thực tế, quá trình sinh được thực hiện theo cơ chế tự hồi quy, tức là mô hình lần lượt dự đoán từng token của câu đích dựa trên câu nguồn và các token đã sinh trước đó.
 
 Tuy nhiên, chất lượng dịch trực tiếp có thể chưa tối ưu đối với một số hướng dịch. Nguyên nhân có thể đến từ sự mất cân bằng dữ liệu đa ngôn ngữ, mức độ tương đồng giữa các ngôn ngữ và khả năng chuyển giao tri thức không đồng đều giữa các cặp ngôn ngữ. Một hướng tiếp cận có thể khai thác là sử dụng các ngôn ngữ trung gian (pivot languages) để cung cấp thêm thông tin hỗ trợ cho quá trình dịch.
 

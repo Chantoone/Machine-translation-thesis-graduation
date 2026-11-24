@@ -7,20 +7,16 @@
 
 Transformer là kiến trúc mạng nơ-ron được giới thiệu nhằm xử lý dữ liệu tuần tự mà không cần sử dụng các cấu trúc hồi quy như Recurrent Neural Network (RNN) hay Long Short-Term Memory (LSTM). Thay vì xử lý lần lượt từng phần tử trong chuỗi, Transformer sử dụng cơ chế Attention để mô hình hóa mối quan hệ giữa các phần tử đầu vào. Cách tiếp cận này cho phép mô hình xử lý các vị trí trong chuỗi song song trong quá trình huấn luyện, đồng thời nắm bắt được những phụ thuộc ở khoảng cách xa \cite{vaswani2017attention}.
 
-Kiến trúc Transformer nguyên bản bao gồm hai thành phần chính là Encoder và Decoder. Encoder có nhiệm vụ tiếp nhận chuỗi đầu vào và chuyển đổi thành các biểu diễn ngữ cảnh. Decoder sử dụng các biểu diễn này kết hợp với những token đã được sinh trước đó để tạo ra chuỗi đầu ra. Mỗi thành phần được cấu thành từ nhiều lớp xử lý được xếp chồng lên nhau. Trong đó, các lớp Attention và mạng Feed-Forward đóng vai trò quan trọng trong việc trích xuất và biến đổi thông tin.
-
-Trong quá trình xử lý, các token đầu vào trước tiên được ánh xạ thành các vector embedding có kích thước cố định. Do cơ chế Attention không tự biểu diễn thứ tự xuất hiện của các token, Transformer bổ sung thông tin vị trí (Positional Encoding) vào các vector embedding. Nhờ đó, mô hình có thể phân biệt các token có cùng nội dung nhưng xuất hiện ở những vị trí khác nhau trong chuỗi \cite{vaswani2017attention}.
+Kiến trúc Transformer nguyên bản bao gồm hai thành phần chính là Encoder và Decoder. Encoder có nhiệm vụ tiếp nhận chuỗi đầu vào và chuyển đổi thành các biểu diễn ngữ cảnh. Decoder sử dụng các biểu diễn này kết hợp với những token đã được sinh trước đó để tạo ra chuỗi đầu ra. Mỗi thành phần được cấu thành từ nhiều lớp xử lý được xếp chồng lên nhau. Trong đó, các lớp Attention và mạng Feed-Forward đóng vai trò quan trọng trong việc trích xuất và biến đổi thông tin. Trong quá trình xử lý, các token đầu vào trước tiên được ánh xạ thành các vector embedding có kích thước cố định. Do cơ chế Attention không tự biểu diễn thứ tự xuất hiện của các token, Transformer bổ sung thông tin vị trí (Positional Encoding) vào các vector embedding. Nhờ đó, mô hình có thể phân biệt các token có cùng nội dung nhưng xuất hiện ở những vị trí khác nhau trong chuỗi \cite{vaswani2017attention}.
 
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=0.75\textwidth]{figures/transformer_architecture.png}
+    \includegraphics[width=0.5\textwidth]{figures/transformer_architecture.png}
     \caption{Kiến trúc Transformer tổng quát.}
     \label{fig:transformer}
 \end{figure}
 
-Trong các mô hình ngôn ngữ lớn hiện đại, kiến trúc Transformer thường được điều chỉnh theo những cấu hình khác nhau. Một trong những cấu hình phổ biến là Decoder-only Transformer, trong đó mô hình chỉ sử dụng các khối Decoder với cơ chế Attention có mặt nạ nhân quả (Causal Attention). Cấu hình này cho phép mô hình dự đoán token tiếp theo dựa trên các token đã xuất hiện trước đó, phù hợp với nhiệm vụ sinh văn bản tự hồi quy.
-
-Các mô hình ngôn ngữ lớn như GPT và nhiều mô hình có khả năng làm theo chỉ dẫn hiện nay sử dụng cách tiếp cận sinh tự hồi quy dựa trên Transformer. Thay vì trực tiếp ánh xạ một chuỗi đầu vào sang một chuỗi đầu ra cố định, mô hình học phân phối xác suất trên các chuỗi token và lần lượt sinh từng token trong quá trình suy luận \cite{brown2020language,radford2019language}.
+Trong các mô hình ngôn ngữ lớn hiện đại, kiến trúc Transformer thường được điều chỉnh theo những cấu hình khác nhau. Một trong những cấu hình phổ biến là Decoder-only Transformer, trong đó mô hình chỉ sử dụng các khối Decoder với cơ chế Attention có mặt nạ nhân quả (Causal Attention). Cấu hình này cho phép mô hình dự đoán token tiếp theo dựa trên các token đã xuất hiện trước đó, phù hợp với nhiệm vụ sinh văn bản tự hồi quy. Các mô hình ngôn ngữ lớn như GPT và nhiều mô hình có khả năng làm theo chỉ dẫn hiện nay sử dụng cách tiếp cận sinh tự hồi quy dựa trên Transformer. Thay vì trực tiếp ánh xạ một chuỗi đầu vào sang một chuỗi đầu ra cố định, mô hình học phân phối xác suất trên các chuỗi token và lần lượt sinh từng token trong quá trình suy luận \cite{brown2020language,radford2019language}.
 
 Đối với bài toán dịch máy, kiến trúc Transformer cung cấp khả năng mô hình hóa quan hệ ngữ nghĩa giữa các thành phần trong câu nguồn, đồng thời hỗ trợ sinh chuỗi token tương ứng trong ngôn ngữ đích. Khi được mở rộng bằng dữ liệu huấn luyện đa ngôn ngữ, một mô hình có thể học cách xử lý nhiều ngôn ngữ trong cùng một không gian tham số. Tuy nhiên, khả năng dịch giữa các cặp ngôn ngữ không nhất thiết đồng đều, đặc biệt đối với những hướng dịch không có tiếng Anh ở phía nguồn hoặc phía đích \cite{zhu-etal-2024-multilingual}.
 
@@ -36,9 +32,7 @@ Với ma trận biểu diễn đầu vào $X$, Transformer thực hiện các ph
     V = XW_V,
 \end{equation}
 
-trong đó $W_Q$, $W_K$ và $W_V$ là các ma trận tham số có thể học được. Query biểu diễn thông tin mà một vị trí đang tìm kiếm, Key biểu diễn đặc trưng được sử dụng để xác định mức độ phù hợp, còn Value chứa thông tin được tổng hợp từ các vị trí khác.
-
-Mức độ tương đồng giữa Query và Key được tính bằng tích vô hướng, sau đó được chuẩn hóa bằng hàm Softmax. Kết quả được sử dụng làm trọng số để tổng hợp các vector Value:
+Trong đó $W_Q$, $W_K$ và $W_V$ là các ma trận tham số có thể học được. Query biểu diễn thông tin mà một vị trí đang tìm kiếm, Key biểu diễn đặc trưng được sử dụng để xác định mức độ phù hợp, còn Value chứa thông tin được tổng hợp từ các vị trí khác. Mức độ tương đồng giữa Query và Key được tính bằng tích vô hướng, sau đó được chuẩn hóa bằng hàm Softmax. Kết quả được sử dụng làm trọng số để tổng hợp các vector Value:
 
 \begin{equation}
     \mathrm{Attention}(Q,K,V)
@@ -64,11 +58,9 @@ Transformer còn sử dụng cơ chế Multi-Head Attention. Thay vì chỉ tín
 \end{aligned}
 \end{equation}
 
-trong đó $h$ là số lượng Attention Head. Việc sử dụng nhiều Head cho phép mô hình đồng thời khai thác các dạng quan hệ khác nhau giữa các token.
+Trong đó $h$ là số lượng Attention Head. Việc sử dụng nhiều Head cho phép mô hình đồng thời khai thác các dạng quan hệ khác nhau giữa các token.
 
-Đối với các mô hình Decoder-only, cơ chế Self-Attention thường được kết hợp với mặt nạ nhân quả. Mặt nạ này ngăn vị trí hiện tại truy cập thông tin từ các token ở phía sau, bảo đảm rằng quá trình dự đoán chỉ dựa trên ngữ cảnh đã có. Cụ thể, các vị trí tương lai được gán giá trị âm rất lớn trước khi áp dụng Softmax, khiến trọng số Attention tương ứng tiến về không.
-
-Bên cạnh Attention, mỗi khối Transformer còn chứa một mạng Feed-Forward Network (FFN). Mạng này thực hiện biến đổi phi tuyến độc lập trên biểu diễn của từng vị trí trong chuỗi. Dạng FFN cơ bản được biểu diễn như sau:
+Đối với các mô hình Decoder-only, cơ chế Self-Attention thường được kết hợp với mặt nạ nhân quả. Mặt nạ này ngăn vị trí hiện tại truy cập thông tin từ các token ở phía sau, bảo đảm rằng quá trình dự đoán chỉ dựa trên ngữ cảnh đã có. Cụ thể, các vị trí tương lai được gán giá trị âm rất lớn trước khi áp dụng Softmax, khiến trọng số Attention tương ứng tiến về không. Bên cạnh Attention, mỗi khối Transformer còn chứa một mạng Feed-Forward Network (FFN). Mạng này thực hiện biến đổi phi tuyến độc lập trên biểu diễn của từng vị trí trong chuỗi. Dạng FFN cơ bản được biểu diễn như sau:
 
 \begin{equation}
     \mathrm{FFN}(x)
@@ -76,17 +68,13 @@ Bên cạnh Attention, mỗi khối Transformer còn chứa một mạng Feed-Fo
     \sigma(xW_1+b_1)W_2+b_2,
 \end{equation}
 
-trong đó $W_1$, $W_2$ là các ma trận trọng số; $b_1$, $b_2$ là các vector độ lệch; và $\sigma$ là hàm kích hoạt phi tuyến. Trong các mô hình hiện đại, FFN có thể sử dụng những biến thể như GELU hoặc SwiGLU.
+Trong đó $W_1$, $W_2$ là các ma trận trọng số; $b_1$, $b_2$ là các vector độ lệch; và $\sigma$ là hàm kích hoạt phi tuyến. Trong các mô hình hiện đại, FFN có thể sử dụng những biến thể như GELU hoặc SwiGLU.
 
-Có thể xem Attention và FFN là hai thành phần thực hiện những chức năng bổ trợ nhau. Attention tổng hợp thông tin giữa các vị trí trong chuỗi, trong khi FFN biến đổi thông tin đã được tổng hợp thành những biểu diễn có tính phi tuyến. Sự kết hợp này giúp Transformer vừa khai thác quan hệ ngữ cảnh, vừa học được những phép biến đổi phức tạp trong không gian biểu diễn.
-
-Đối với nghiên cứu về cơ chế xử lý đa ngôn ngữ, cả Attention Head và các lớp Feed-Forward đều là những thành phần đáng quan tâm. Một số nghiên cứu đã chỉ ra rằng các thành phần bên trong LLM có thể tham gia vào những chức năng khác nhau liên quan đến xử lý ngôn ngữ, biểu diễn thông tin và dịch máy \cite{tang-etal-2024-language,zhang2026exploring}. Đây cũng là cơ sở để xem xét khả năng tác động trực tiếp lên biểu diễn nội tại của mô hình thay vì chỉ điều chỉnh nội dung đầu vào.
+Có thể xem Attention và FFN là hai thành phần thực hiện những chức năng bổ trợ nhau. Attention tổng hợp thông tin giữa các vị trí trong chuỗi, trong khi FFN biến đổi thông tin đã được tổng hợp thành những biểu diễn có tính phi tuyến. Sự kết hợp này giúp Transformer vừa khai thác quan hệ ngữ cảnh, vừa học được những phép biến đổi phức tạp trong không gian biểu diễn. Đối với nghiên cứu về cơ chế xử lý đa ngôn ngữ, cả Attention Head và các lớp Feed-Forward đều là những thành phần đáng quan tâm. Một số nghiên cứu đã chỉ ra rằng các thành phần bên trong LLM có thể tham gia vào những chức năng khác nhau liên quan đến xử lý ngôn ngữ, biểu diễn thông tin và dịch máy \cite{tang-etal-2024-language,zhang2026exploring}. Đây cũng là cơ sở để xem xét khả năng tác động trực tiếp lên biểu diễn nội tại của mô hình thay vì chỉ điều chỉnh nội dung đầu vào.
 
 \subsubsection{Quá trình sinh văn bản tự hồi quy}
 
-Các mô hình ngôn ngữ lớn sử dụng kiến trúc Decoder-only thường sinh văn bản theo cơ chế tự hồi quy (Autoregressive Generation). Theo cơ chế này, mô hình dự đoán token tiếp theo dựa trên chuỗi token đã được cung cấp hoặc sinh ra trước đó.
-
-Cho chuỗi token đầu vào $x=(x_1,x_2,\ldots,x_n)$, xác suất của một chuỗi đầu ra $y=(y_1,y_2,\ldots,y_m)$ được phân rã theo quy tắc xác suất có điều kiện:
+Các mô hình ngôn ngữ lớn sử dụng kiến trúc Decoder-only thường sinh văn bản theo cơ chế tự hồi quy (Autoregressive Generation). Theo cơ chế này, mô hình dự đoán token tiếp theo dựa trên chuỗi token đã được cung cấp hoặc sinh ra trước đó. Cho chuỗi token đầu vào $x=(x_1,x_2,\ldots,x_n)$, xác suất của một chuỗi đầu ra $y=(y_1,y_2,\ldots,y_m)$ được phân rã theo quy tắc xác suất có điều kiện:
 
 \begin{equation}
     P(y\mid x)
@@ -97,31 +85,17 @@ Cho chuỗi token đầu vào $x=(x_1,x_2,\ldots,x_n)$, xác suất của một 
 
 Tại mỗi bước sinh, mô hình nhận ngữ cảnh hiện tại và dự đoán phân phối xác suất trên toàn bộ từ vựng. Token tiếp theo được lựa chọn từ phân phối này theo một chiến lược giải mã cụ thể. Token vừa được sinh sẽ được nối vào ngữ cảnh để tiếp tục dự đoán token ở bước kế tiếp.
 
-Quá trình này có thể được mô tả qua các bước:
+%Quá trình này có thể được mô tả qua các bước:
+%%%
 
-\begin{enumerate}
-    \item Tiếp nhận chuỗi đầu vào và chuyển đổi thành các token.
-    \item Xử lý chuỗi token thông qua các lớp Transformer để tạo biểu diễn ngữ cảnh.
-    \item Tính toán phân phối xác suất của token tiếp theo.
-    \item Lựa chọn token theo chiến lược giải mã.
-    \item Bổ sung token vừa sinh vào chuỗi hiện tại và lặp lại quá trình cho đến khi gặp token kết thúc hoặc đạt giới hạn độ dài.
-\end{enumerate}
-
+%
 Một số chiến lược giải mã thường được sử dụng bao gồm Greedy Decoding, Beam Search, Top-$k$ Sampling và Top-$p$ Sampling. Greedy Decoding lựa chọn token có xác suất cao nhất tại mỗi bước. Beam Search duy trì nhiều chuỗi ứng viên nhằm tìm kiếm chuỗi có xác suất tổng thể cao. Trong khi đó, Top-$k$ và Top-$p$ Sampling lựa chọn token từ một tập con của phân phối xác suất, qua đó tạo ra sự đa dạng trong kết quả sinh.
 
-Trong bài toán dịch máy, quá trình sinh tự hồi quy cho phép LLM tạo bản dịch từng token dựa trên câu nguồn và phần bản dịch đã được sinh trước đó. Tuy nhiên, sai sót ở một bước có thể ảnh hưởng đến các bước tiếp theo vì token được sinh ra sẽ trở thành một phần của ngữ cảnh. Do đó, chất lượng bản dịch không chỉ phụ thuộc vào khả năng hiểu câu nguồn mà còn chịu ảnh hưởng bởi quá trình tích lũy thông tin trong quá trình giải mã.
-
-Cơ chế tự hồi quy cũng có ý nghĩa đối với các phương pháp can thiệp biểu diễn. Do mô hình thực hiện dự đoán lặp lại tại từng bước sinh, những thay đổi trên biểu diễn nội tại có thể tác động đến phân phối xác suất của token tiếp theo. Đây là cơ sở để nghiên cứu các phương pháp điều hướng hoạt động của LLM trong quá trình suy luận mà không nhất thiết phải thay đổi toàn bộ tham số của mô hình.
+Trong bài toán dịch máy, quá trình sinh tự hồi quy cho phép LLM tạo bản dịch từng token dựa trên câu nguồn và phần bản dịch đã được sinh trước đó. Tuy nhiên, sai sót ở một bước có thể ảnh hưởng đến các bước tiếp theo vì token được sinh ra sẽ trở thành một phần của ngữ cảnh. Do đó, chất lượng bản dịch không chỉ phụ thuộc vào khả năng hiểu câu nguồn mà còn chịu ảnh hưởng bởi quá trình tích lũy thông tin trong quá trình giải mã. Cơ chế tự hồi quy cũng có ý nghĩa đối với các phương pháp can thiệp biểu diễn. Do mô hình thực hiện dự đoán lặp lại tại từng bước sinh, những thay đổi trên biểu diễn nội tại có thể tác động đến phân phối xác suất của token tiếp theo. Đây là cơ sở để nghiên cứu các phương pháp điều hướng hoạt động của LLM trong quá trình suy luận mà không nhất thiết phải thay đổi toàn bộ tham số của mô hình.
 
 \subsubsection{Prompting và In-Context Learning}
 
-Prompting là phương pháp cung cấp chỉ dẫn hoặc thông tin bổ sung cho mô hình thông qua chuỗi đầu vào nhằm định hướng hành vi và kết quả sinh. Đối với LLM, prompt có thể bao gồm chỉ dẫn về nhiệm vụ, dữ liệu đầu vào, ví dụ minh họa và những ràng buộc đối với định dạng đầu ra.
-
-Trong bài toán dịch máy, một prompt cơ bản thường bao gồm yêu cầu dịch, ngôn ngữ nguồn, ngôn ngữ đích và câu cần dịch. Chẳng hạn, mô hình có thể nhận được chỉ dẫn yêu cầu chuyển một câu từ tiếng Pháp sang tiếng Đức. Mô hình dựa trên nội dung prompt để xác định nhiệm vụ và sinh ra bản dịch tương ứng.
-
-Một ưu điểm quan trọng của LLM là khả năng thực hiện nhiệm vụ thông qua In-Context Learning (ICL). Thay vì cập nhật tham số mô hình bằng một quá trình huấn luyện bổ sung, ICL cung cấp một hoặc nhiều ví dụ trực tiếp trong ngữ cảnh đầu vào. Mô hình sử dụng những ví dụ này để suy luận về cấu trúc nhiệm vụ và tạo ra kết quả phù hợp \cite{brown2020language}.
-
-Dựa trên số lượng ví dụ được cung cấp, prompting thường được chia thành ba hình thức chính:
+Prompting là phương pháp cung cấp chỉ dẫn hoặc thông tin bổ sung cho mô hình thông qua chuỗi đầu vào nhằm định hướng hành vi và kết quả sinh. Đối với LLM, prompt có thể bao gồm chỉ dẫn về nhiệm vụ, dữ liệu đầu vào, ví dụ minh họa và những ràng buộc đối với định dạng đầu ra. Trong bài toán dịch máy, một prompt cơ bản thường bao gồm yêu cầu dịch, ngôn ngữ nguồn, ngôn ngữ đích và câu cần dịch. Chẳng hạn, mô hình có thể nhận được chỉ dẫn yêu cầu chuyển một câu từ tiếng Pháp sang tiếng Đức. Mô hình dựa trên nội dung prompt để xác định nhiệm vụ và sinh ra bản dịch tương ứng. Một ưu điểm quan trọng của LLM là khả năng thực hiện nhiệm vụ thông qua In-Context Learning (ICL). Thay vì cập nhật tham số mô hình bằng một quá trình huấn luyện bổ sung, ICL cung cấp một hoặc nhiều ví dụ trực tiếp trong ngữ cảnh đầu vào. Mô hình sử dụng những ví dụ này để suy luận về cấu trúc nhiệm vụ và tạo ra kết quả phù hợp \cite{brown2020language}. Dựa trên số lượng ví dụ được cung cấp, prompting thường được chia thành ba hình thức chính:
 
 \begin{itemize}
     \item \textbf{Zero-shot prompting:} Chỉ cung cấp hướng dẫn về nhiệm vụ mà không đưa ra ví dụ minh họa.
@@ -131,15 +105,11 @@ Dựa trên số lượng ví dụ được cung cấp, prompting thường đư
 
 Đối với dịch máy, các ví dụ trong prompt thường bao gồm câu nguồn và bản dịch tương ứng. Việc bổ sung ví dụ có thể cung cấp thông tin về cách diễn đạt, thuật ngữ và cấu trúc ngôn ngữ đích. Tuy nhiên, hiệu quả của ICL còn phụ thuộc vào chất lượng, số lượng và mức độ liên quan của các ví dụ được đưa vào ngữ cảnh.
 
-Ngoài việc cung cấp ví dụ song ngữ, prompt còn có thể được mở rộng bằng các thông tin trung gian nhằm hỗ trợ quá trình dịch. Chẳng hạn, Chain-of-Dictionary Prompting bổ sung thông tin từ các từ điển đa ngôn ngữ để hỗ trợ mô hình xử lý những từ hoặc cụm từ khó dịch \cite{lu-etal-2024-chain}. Các phương pháp prompting khác cũng khai thác thông tin bổ sung và cơ chế tự đánh giá nhằm cải thiện chất lượng bản dịch \cite{feng-etal-2025-tear,he-etal-2024-exploring}.
-
-Mặc dù prompting có ưu điểm là không yêu cầu cập nhật tham số mô hình, việc bổ sung quá nhiều thông tin vào ngữ cảnh có thể làm tăng chi phí suy luận và độ trễ. Ngoài ra, thông tin bổ sung không phải lúc nào cũng hữu ích và có thể làm mô hình bị ảnh hưởng bởi những ví dụ hoặc bản dịch có chất lượng thấp. Những hạn chế này đặt ra yêu cầu nghiên cứu các phương pháp khai thác thông tin trung gian hiệu quả hơn, đồng thời giảm chi phí phát sinh trong quá trình sinh.
+Ngoài việc cung cấp ví dụ song ngữ, prompt còn có thể được mở rộng bằng các thông tin trung gian nhằm hỗ trợ quá trình dịch. Chẳng hạn, Chain-of-Dictionary Prompting bổ sung thông tin từ các từ điển đa ngôn ngữ để hỗ trợ mô hình xử lý những từ hoặc cụm từ khó dịch \cite{lu-etal-2024-chain}. Các phương pháp prompting khác cũng khai thác thông tin bổ sung và cơ chế tự đánh giá nhằm cải thiện chất lượng bản dịch \cite{feng-etal-2025-tear,he-etal-2024-exploring}. Mặc dù prompting có ưu điểm là không yêu cầu cập nhật tham số mô hình, việc bổ sung quá nhiều thông tin vào ngữ cảnh có thể làm tăng chi phí suy luận và độ trễ. Ngoài ra, thông tin bổ sung không phải lúc nào cũng hữu ích và có thể làm mô hình bị ảnh hưởng bởi những ví dụ hoặc bản dịch có chất lượng thấp. Những hạn chế này đặt ra yêu cầu nghiên cứu các phương pháp khai thác thông tin trung gian hiệu quả hơn, đồng thời giảm chi phí phát sinh trong quá trình sinh.
 
 \subsection{Các phương pháp dịch máy sử dụng mô hình ngôn ngữ lớn}
 
-Sự phát triển của LLM đã mở rộng cách tiếp cận đối với bài toán dịch máy. Khác với các hệ thống dịch máy nơ-ron truyền thống thường được huấn luyện chuyên biệt trên dữ liệu song ngữ, LLM có thể thực hiện dịch máy thông qua các chỉ dẫn bằng ngôn ngữ tự nhiên. Khả năng này xuất phát từ việc mô hình được huấn luyện trên lượng lớn dữ liệu văn bản đa dạng và có thể thực hiện nhiều nhiệm vụ thông qua prompt \cite{info16090723}.
-
-Các phương pháp dịch máy sử dụng LLM có thể được phân thành hai nhóm lớn: phương pháp dựa trên prompting và phương pháp dựa trên huấn luyện hoặc tinh chỉnh mô hình.
+Sự phát triển của LLM đã mở rộng cách tiếp cận đối với bài toán dịch máy. Khác với các hệ thống dịch máy nơ-ron truyền thống thường được huấn luyện chuyên biệt trên dữ liệu song ngữ, LLM có thể thực hiện dịch máy thông qua các chỉ dẫn bằng ngôn ngữ tự nhiên. Khả năng này xuất phát từ việc mô hình được huấn luyện trên lượng lớn dữ liệu văn bản đa dạng và có thể thực hiện nhiều nhiệm vụ thông qua prompt \cite{info16090723}. Các phương pháp dịch máy sử dụng LLM có thể được phân thành hai nhóm lớn: phương pháp dựa trên prompting và phương pháp dựa trên huấn luyện hoặc tinh chỉnh mô hình.
 
 \textbf{Nhóm phương pháp dựa trên prompting.}
 
@@ -157,9 +127,7 @@ Các nghiên cứu về dịch máy sử dụng nhiều ngôn ngữ trung gian �
 
 Khác với prompting, nhóm phương pháp này trực tiếp cập nhật tham số mô hình thông qua dữ liệu huấn luyện bổ sung. Mục tiêu là giúp LLM cải thiện năng lực dịch, đặc biệt đối với những ngôn ngữ hoặc hướng dịch chưa được hỗ trợ tốt.
 
-Một hướng tiếp cận là tinh chỉnh đa ngôn ngữ bằng các chỉ dẫn dịch máy. Phương pháp này sử dụng dữ liệu song ngữ kết hợp với chỉ dẫn nhiệm vụ để giúp mô hình học cách thực hiện dịch máy trên nhiều cặp ngôn ngữ. Nghiên cứu về multilingual fine-tuning cho thấy việc huấn luyện với các chỉ dẫn dịch có thể cải thiện khả năng thực hiện nhiệm vụ dịch máy và hỗ trợ khái quát hóa sang những cặp ngôn ngữ chưa xuất hiện trong giai đoạn tinh chỉnh \cite{li-etal-2024-eliciting}.
-
-Bên cạnh đó, EnAnchored-X2X khai thác năng lực dịch liên quan đến tiếng Anh để cải thiện dịch máy nhiều-ngôn-ngữ sang nhiều-ngôn-ngữ. Phương pháp này xây dựng dữ liệu tổng hợp dựa trên các cặp dịch có liên quan đến tiếng Anh, sau đó sử dụng các chiến lược tối ưu hóa nhằm cải thiện khả năng dịch giữa những ngôn ngữ không phải tiếng Anh \cite{yang-etal-2025-enanchored}.
+Một hướng tiếp cận là tinh chỉnh đa ngôn ngữ bằng các chỉ dẫn dịch máy. Phương pháp này sử dụng dữ liệu song ngữ kết hợp với chỉ dẫn nhiệm vụ để giúp mô hình học cách thực hiện dịch máy trên nhiều cặp ngôn ngữ. Nghiên cứu về multilingual fine-tuning cho thấy việc huấn luyện với các chỉ dẫn dịch có thể cải thiện khả năng thực hiện nhiệm vụ dịch máy và hỗ trợ khái quát hóa sang những cặp ngôn ngữ chưa xuất hiện trong giai đoạn tinh chỉnh \cite{li-etal-2024-eliciting}. Bên cạnh đó, EnAnchored-X2X khai thác năng lực dịch liên quan đến tiếng Anh để cải thiện dịch máy nhiều-ngôn-ngữ sang nhiều-ngôn-ngữ. Phương pháp này xây dựng dữ liệu tổng hợp dựa trên các cặp dịch có liên quan đến tiếng Anh, sau đó sử dụng các chiến lược tối ưu hóa nhằm cải thiện khả năng dịch giữa những ngôn ngữ không phải tiếng Anh \cite{yang-etal-2025-enanchored}.
 
 Nhìn chung, các phương pháp tinh chỉnh có khả năng cải thiện trực tiếp năng lực của mô hình nhưng thường yêu cầu dữ liệu huấn luyện và tài nguyên tính toán đáng kể. Trong khi đó, prompting có ưu điểm không cần cập nhật tham số nhưng có thể phát sinh chi phí suy luận khi sử dụng nhiều bước tạo nội dung trung gian. Sự khác biệt này tạo động lực cho các phương pháp vừa khai thác được thông tin bổ sung, vừa hạn chế chi phí phát sinh trong quá trình suy luận.
 
@@ -169,9 +137,7 @@ Khả năng xử lý đa ngôn ngữ của LLM không chỉ phụ thuộc vào d
 
 Một hướng nghiên cứu quan trọng tập trung vào việc phân tích các neuron có vai trò trong xử lý đa ngôn ngữ. Các nghiên cứu đã chỉ ra sự tồn tại của những neuron có mức độ chuyên biệt đối với một ngôn ngữ nhất định, bên cạnh những neuron có liên quan đến nhiều ngôn ngữ khác nhau \cite{tang-etal-2024-language}. Những phát hiện này cho thấy biểu diễn đa ngôn ngữ trong LLM có thể bao gồm cả các thành phần chuyên biệt và các thành phần được chia sẻ giữa nhiều ngôn ngữ.
 
-Mở rộng hướng nghiên cứu trên, một số công trình phân loại neuron thành các nhóm có chức năng khác nhau, bao gồm neuron đặc thù ngôn ngữ, neuron liên quan đến nhiều ngôn ngữ và neuron dùng chung. Cách phân loại này cung cấp thêm góc nhìn về quá trình xử lý đa ngôn ngữ, từ việc hiểu đầu vào, hình thành biểu diễn ngữ nghĩa đến chuyển đổi sang không gian đầu ra của ngôn ngữ đích \cite{Zhang_Lai_Liu_She_Liu_Gong_Huang_Chen_2026}.
-
-Bên cạnh phân tích ở cấp độ neuron, một số nghiên cứu tập trung vào vai trò của Attention Head và các lớp MLP trong quá trình dịch máy. Các thành phần này có thể tham gia vào việc xử lý tín hiệu liên quan đến dịch thuật và chuyển đổi thông tin giữa các ngôn ngữ. Những phân tích cơ chế cho thấy một số thành phần bên trong mô hình có mức độ ảnh hưởng đáng kể đến quá trình tạo bản dịch \cite{binbinliu2026token,zhang2026exploring}.
+Mở rộng hướng nghiên cứu trên, một số công trình phân loại neuron thành các nhóm có chức năng khác nhau, bao gồm neuron đặc thù ngôn ngữ, neuron liên quan đến nhiều ngôn ngữ và neuron dùng chung. Cách phân loại này cung cấp thêm góc nhìn về quá trình xử lý đa ngôn ngữ, từ việc hiểu đầu vào, hình thành biểu diễn ngữ nghĩa đến chuyển đổi sang không gian đầu ra của ngôn ngữ đích \cite{Zhang_Lai_Liu_She_Liu_Gong_Huang_Chen_2026}. Bên cạnh phân tích ở cấp độ neuron, một số nghiên cứu tập trung vào vai trò của Attention Head và các lớp MLP trong quá trình dịch máy. Các thành phần này có thể tham gia vào việc xử lý tín hiệu liên quan đến dịch thuật và chuyển đổi thông tin giữa các ngôn ngữ. Những phân tích cơ chế cho thấy một số thành phần bên trong mô hình có mức độ ảnh hưởng đáng kể đến quá trình tạo bản dịch \cite{binbinliu2026token,zhang2026exploring}.
 
 Một khía cạnh khác là vai trò của tiếng Anh trong không gian biểu diễn đa ngôn ngữ. Do dữ liệu huấn luyện của nhiều LLM có sự mất cân bằng giữa các ngôn ngữ, tiếng Anh có thể đóng vai trò như một không gian trung gian trong quá trình xử lý thông tin. Nghiên cứu về không gian biểu diễn tiềm ẩn của các mô hình Transformer đa ngôn ngữ cho thấy biểu diễn qua các lớp có thể trải qua những giai đoạn khác nhau, trong đó không gian khái niệm có xu hướng gần với tiếng Anh hơn so với một số ngôn ngữ đầu vào khác \cite{wendler-etal-2024-llamas}.
 
@@ -191,15 +157,16 @@ Inference-Time Intervention cũng khai thác sự khác biệt giữa các biể
 
 Ngoài các phương pháp điều hướng bằng vector, những nghiên cứu gần đây còn khảo sát các cơ chế can thiệp linh hoạt hơn. Chẳng hạn, các phương pháp điều hướng đa thuộc tính xem xét khả năng điều chỉnh nhiều đặc tính của đầu ra, trong khi những phương pháp dựa trên nhiều không gian con hướng đến việc kiểm soát các nhóm biểu diễn khác nhau \cite{nguyen2025multi,jiang2026msrs,Wang_2025}.
 
-Trong lĩnh vực dịch máy, điều hướng biểu diễn cũng đã được nghiên cứu nhằm kiểm soát phong cách dịch. SAE Steering sử dụng các đặc trưng được trích xuất từ Sparse Autoencoder để điều chỉnh phong cách bản dịch theo đặc điểm của người dịch \cite{scalena2026steering}. Hướng tiếp cận này cho thấy activation steering có thể được áp dụng cho các thuộc tính cụ thể của đầu ra dịch máy.
+%Bên cạnh việc điều hướng hành vi của mô hình , các nghiên cứu gần đây đã mở rộng activation steering sang các bài toán xử lý đa ngôn ngữ. \cite{mahmoud-etal-2026-improving} đề xuất phương pháp điều hướng biểu diễn nhằm căn chỉnh biểu diễn tiềm ẩn giữa các ngôn ngữ thông qua những phép biến đổi có kiểm soát trên hidden representations. Kết quả nghiên cứu cho thấy việc can thiệp vào biểu diễn nội tại có thể cải thiện khả năng xử lý đa ngôn ngữ mà không cần tinh chỉnh toàn bộ tham số của mô hình \cite{mahmoud-etal-2026-improving}. Một hướng tiếp cận khác được đề xuất trong ShifCon, sử dụng cơ chế dịch chuyển biểu diễn để đưa các ngôn ngữ không chiếm ưu thế vào không gian con của ngôn ngữ chiếm ưu thế, qua đó khai thác tốt hơn tri thức đã được mã hóa trong mô hình. Sau khi tiếp nhận thông tin từ không gian biểu diễn này, các biểu diễn được dịch chuyển trở lại không gian con ban đầu nhằm duy trì thông tin đặc thù của ngôn ngữ trước khi sinh đầu ra \cite{zhang-etal-2025-shifcon}. Những nghiên cứu này cho thấy activation steering không chỉ có tiềm năng điều khiển các thuộc tính đầu ra mà còn có thể được sử dụng để điều chỉnh quan hệ giữa các không gian biểu diễn ngôn ngữ, từ đó cải thiện khả năng khai thác tri thức đa ngôn ngữ của LLM.
 
-Tuy nhiên, điều hướng phong cách dịch và cải thiện trực tiếp chất lượng dịch là hai mục tiêu khác nhau. Một bản dịch có thể tuân theo phong cách mong muốn nhưng vẫn chứa lỗi về ngữ nghĩa hoặc thiếu thông tin. Vì vậy, việc sử dụng activation steering để cải thiện độ chính xác và chất lượng dịch cần xác định được những thành phần biểu diễn có liên quan trực tiếp đến quá trình xử lý thông tin dịch thuật.
+
+Trong lĩnh vực dịch máy, điều hướng biểu diễn cũng đã được nghiên cứu nhằm kiểm soát phong cách dịch. SAE Steering sử dụng các đặc trưng được trích xuất từ Sparse Autoencoder để điều chỉnh phong cách bản dịch theo đặc điểm của người dịch \cite{scalena2026steering}. Hướng tiếp cận này cho thấy activation steering có thể được áp dụng cho các thuộc tính cụ thể của đầu ra dịch máy. Tuy nhiên, điều hướng phong cách dịch và cải thiện trực tiếp chất lượng dịch là hai mục tiêu khác nhau. Một bản dịch có thể tuân theo phong cách mong muốn nhưng vẫn chứa lỗi về ngữ nghĩa hoặc thiếu thông tin. Vì vậy, việc sử dụng activation steering để cải thiện độ chính xác và chất lượng dịch cần xác định được những thành phần biểu diễn có liên quan trực tiếp đến quá trình xử lý thông tin dịch thuật.
 
 Trong bối cảnh đó, việc kết hợp phân tích cơ chế với điều hướng biểu diễn là một hướng tiếp cận đáng quan tâm. Trước tiên, cần xác định những Attention Head hoặc lớp MLP có ảnh hưởng đến quá trình dịch. Sau đó, có thể xây dựng các phép biến đổi biểu diễn nhằm hướng hoạt động của những thành phần này đến trạng thái có lợi cho chất lượng bản dịch. Cách tiếp cận này tạo cơ sở lý thuyết cho việc nghiên cứu các phương pháp điều hướng biểu diễn chuyên biệt cho dịch máy.
 
 \subsection{Phân tích hạn chế của các nghiên cứu hiện tại}
 
-Từ những nghiên cứu đã trình bày, có thể nhận thấy các phương pháp sử dụng LLM cho dịch máy đã đạt được nhiều tiến bộ. Tuy nhiên, vẫn còn một số hạn chế đáng chú ý, đặc biệt trong bối cảnh dịch máy nhiều-ngôn-ngữ sang nhiều-ngôn-ngữ.
+Từ những nghiên cứu đã trình bày, có thể nhận thấy các phương pháp sử dụng LLM cho dịch máy đã đạt được nhiều tiến bộ. Tuy nhiên, vẫn còn một số hạn chế đáng chú ý, đặc biệt trong bối cảnh dịch máy đa ngôn ngữ
 
 Thứ nhất, hiệu năng dịch máy của LLM chưa đồng đều giữa các cặp ngôn ngữ. Nhiều mô hình thể hiện năng lực tốt hơn trên những hướng dịch có liên quan đến tiếng Anh, trong khi các hướng dịch không sử dụng tiếng Anh ở cả hai phía vẫn gặp nhiều khó khăn \cite{zhu-etal-2024-multilingual,yang-etal-2025-enanchored}. Điều này cho thấy việc mở rộng số lượng ngôn ngữ được hỗ trợ không đồng nghĩa với việc mô hình có khả năng dịch tốt trên tất cả các hướng dịch.
 
@@ -213,6 +180,4 @@ Thứ năm, mặc dù các nghiên cứu về cơ chế đa ngôn ngữ đã xá
 
 Cuối cùng, các phương pháp activation steering hiện nay chủ yếu được khảo sát trong những nhiệm vụ điều khiển hành vi, thuộc tính hoặc phong cách đầu ra. Việc áp dụng chúng để cải thiện trực tiếp chất lượng dịch máy, đặc biệt trên nhiều hướng dịch không có tiếng Anh, vẫn cần được nghiên cứu sâu hơn \cite{rimsky-etal-2024-steering,li2023inference,scalena2026steering}.
 
-Từ những hạn chế trên, có thể xác định nhu cầu về một phương pháp vừa khai thác được thông tin bổ trợ từ nhiều ngôn ngữ trung gian, vừa hạn chế chi phí suy luận phát sinh khi tạo các bản dịch trung gian. Đồng thời, phương pháp cần tận dụng hiểu biết về các thành phần xử lý bên trong LLM để cải thiện chất lượng dịch trực tiếp.
-
-Đây là cơ sở cho hướng tiếp cận được nghiên cứu trong đồ án. Cụ thể, Multi-Pivot Prompting khai thác nhiều ngôn ngữ trung gian để tạo ra các bản dịch tham chiếu bổ trợ cho quá trình sinh bản dịch cuối cùng. Trên cơ sở đó, Multi-Pivot Representation Steering hướng đến việc chuyển hóa lợi ích từ các bản dịch đa pivot vào không gian biểu diễn nội tại của mô hình, qua đó giảm sự phụ thuộc vào việc tạo các bản dịch trung gian trong quá trình suy luận.
+Từ những hạn chế trên, có thể xác định nhu cầu về một phương pháp vừa khai thác được thông tin bổ trợ từ nhiều ngôn ngữ trung gian, vừa hạn chế chi phí suy luận phát sinh khi tạo các bản dịch trung gian. Đồng thời, phương pháp cần tận dụng hiểu biết về các thành phần xử lý bên trong LLM để cải thiện chất lượng dịch trực tiếp. Đây là cơ sở cho hướng tiếp cận được nghiên cứu trong đồ án. Cụ thể, Multi-Pivot Prompting khai thác nhiều ngôn ngữ trung gian để tạo ra các bản dịch tham chiếu bổ trợ cho quá trình sinh bản dịch cuối cùng. Trên cơ sở đó, Multi-Pivot Representation Steering hướng đến việc chuyển hóa lợi ích từ các bản dịch đa pivot vào không gian biểu diễn nội tại của mô hình, qua đó giảm sự phụ thuộc vào việc tạo các bản dịch trung gian trong quá trình suy luận.

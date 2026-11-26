@@ -1,6 +1,7 @@
 """Minimal document OCR and translation demo."""
 
 import os
+import shutil
 import tempfile
 from pathlib import Path
 
@@ -20,7 +21,30 @@ TARGET_LANGUAGES = {"Tiếng Việt": "Vietnamese", "English": "English"}
 load_dotenv(Path(__file__).with_name(".env"))
 
 
+def configure_tessdata(language: str) -> None:
+    """Point both Tesseract callers at an installed language data directory."""
+    candidates = []
+    configured = os.getenv("TESSDATA_PREFIX")
+    if configured:
+        candidates.append(Path(configured))
+    executable = shutil.which("tesseract")
+    if executable:
+        candidates.append(Path(executable).parent / "tessdata")
+
+    for candidate in candidates:
+        directories = (candidate, candidate / "tessdata")
+        for directory in directories:
+            if (directory / f"{language}.traineddata").is_file():
+                os.environ["TESSDATA_PREFIX"] = str(directory)
+                return
+    raise ValueError(
+        f"Không tìm thấy dữ liệu OCR '{language}'. Cài ngôn ngữ này cho Tesseract "
+        "và kiểm tra TESSDATA_PREFIX hoặc đường dẫn tesseract trong Path."
+    )
+
+
 def extract_pages(path: Path, ocr_language: str) -> list[str]:
+    configure_tessdata(ocr_language)
     if path.suffix.lower() == ".pdf":
         try:
             document = pymupdf.open(path)

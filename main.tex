@@ -66,6 +66,7 @@ bottom=2cm
 % 6. OTHER PACKAGES
 % ==========================================
 \usepackage{graphicx}
+\let\chapterfigure\includegraphics
 
 % Tạm thời vô hiệu hóa toàn bộ ảnh
 % Bỏ dòng dưới đây khi muốn hiển thị hình ảnh
@@ -184,7 +185,8 @@ urlcolor=blue
 	
 	\input{chapters/chapter3.tex}
 	
-	\input{chapters/chapter4.tex}
+	\setcounter{section}{4}
+	\input{chapters/chapter5.tex}
 	
 	% ------------------------------------------
 	% TÀI LIỆU THAM KHẢO

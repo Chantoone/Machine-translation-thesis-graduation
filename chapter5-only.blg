@@ -1,0 +1,9 @@
+[0] Config.pm:328> INFO - This is Biber 2.21
+[0] Config.pm:331> INFO - Logfile is 'chapter5-only.blg'
+[192] biber-MSWIN64:342> INFO - === 
+[258] Biber.pm:421> INFO - Reading 'chapter5-only.bcf'
+[579] Biber.pm:1002> INFO - Found 0 citekeys in bib section 0
+[662] bbl.pm:676> INFO - Writing 'chapter5-only.bbl' with encoding 'UTF-8'
+[663] bbl.pm:779> INFO - Output to chapter5-only.bbl
+[665] Biber.pm:132> WARN - The file 'chapter5-only.bcf' does not contain any citations!
+[666] Biber.pm:134> INFO - WARNINGS: 1

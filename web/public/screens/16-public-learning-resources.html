@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {"darkMode":"class","theme":{"extend":{"colors":{"tertiary-fixed":"#e2dfff","on-surface-variant":"#47464b","surface":"#f9f9fa","on-secondary-fixed":"#1a1b22","surface-bright":"#f9f9fa","primary-container":"#1b1b1e","background":"#f9f9fa","surface-container-highest":"#e2e2e3","surface-tint":"#5f5e61","primary-fixed":"#e4e1e6","on-tertiary":"#ffffff","error-container":"#ffdad6","on-secondary":"#ffffff","on-primary-fixed-variant":"#47464a","inverse-on-surface":"#f0f1f2","surface-container":"#eeeeef","on-secondary-fixed-variant":"#46464e","primary":"#000000","tertiary-fixed-dim":"#c3c0ff","surface-container-lowest":"#ffffff","surface-variant":"#e2e2e3","outline-variant":"#c8c5cb","secondary-fixed-dim":"#c6c5cf","tertiary-container":"#0f0069","on-primary-fixed":"#1b1b1e","on-primary":"#ffffff","tertiary":"#000000","on-error":"#ffffff","surface-dim":"#dadadb","outline":"#77767b","on-background":"#1a1c1d","inverse-primary":"#c8c5ca","error":"#ba1a1a","primary-fixed-dim":"#c8c5ca","on-tertiary-fixed":"#0f0069","secondary-container":"#e3e1ec","surface-container-low":"#f3f3f4","on-primary-container":"#858387","on-error-container":"#93000a","secondary":"#5d5e66","on-tertiary-fixed-variant":"#3323cc","on-surface":"#1a1c1d","inverse-surface":"#2f3132","on-tertiary-container":"#7671ff","secondary-fixed":"#e3e1ec","surface-container-high":"#e8e8e9","on-secondary-container":"#63646c"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xl":"2rem","margin":"2rem","space-lg":"1.5rem","gutter":"1.5rem","space-md":"1rem","space-xs":"0.25rem","space-sm":"0.5rem"},"fontFamily":{"headline-lg":["Inter"],"headline-sm":["Inter"],"headline-md":["Inter"],"body-sm":["Inter"],"headline-lg-mobile":["Inter"],"label-sm":["Inter"],"label-md":["Inter"],"body-md":["Inter"],"body-lg":["Inter"],"title-md":["Inter"],"title-lg":["Inter"]},"fontSize":{"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"500"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"22px","letterSpacing":"0em","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"26px","letterSpacing":"0em","fontWeight":"400"}],"title-md":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"500"}],"title-lg":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"500"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between py-space-md"><div class="flex flex-col"><div class="px-space-md h-16 flex items-center gap-space-sm mb-space-sm"><div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[20px]">auto_stories</span></div><span class="font-title-lg text-title-lg text-on-surface tracking-tight font-semibold">StudySpace</span></div><nav class="flex flex-col gap-1 px-space-sm" data-active-classes="bg-surface-container text-on-surface font-medium"><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md" data-path="home" href="#"><span class="material-symbols-outlined text-[20px]">home</span><span>Home</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md" data-path="my-subjects" href="#"><span class="material-symbols-outlined text-[20px]">menu_book</span><span>My Subjects</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md" data-path="study-calendar" href="#"><span class="material-symbols-outlined text-[20px]">calendar_today</span><span>Study Calendar</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg transition-colors bg-surface-container text-on-surface font-medium" data-path="public-resources" href="#"><span class="material-symbols-outlined text-[20px]">public</span><span>Public Resources</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md" data-path="saved-resources" href="#"><span class="material-symbols-outlined text-[20px]">bookmark</span><span>Saved Resources</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span>Settings</span></a></nav></div><div class="px-space-md"><div class="bg-surface-container-low rounded-xl p-space-sm flex flex-col gap-space-xs"><div class="flex items-center justify-between"><span class="font-label-md text-label-md text-on-surface-variant">Workspace Storage</span><span class="font-label-sm text-label-sm text-on-surface font-semibold">7.4 / 10 GB</span></div><div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden"><div class="bg-primary h-1.5 rounded-full w-[74%]"></div></div><div class="flex items-center justify-between pt-1"><span class="font-label-sm text-label-sm text-on-surface-variant">Academic Plan</span><a class="font-label-sm text-label-sm text-on-surface hover:text-primary font-semibold" data-path="upgrade-plan" href="#">Upgrade</a></div></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center w-96"><div class="flex items-center w-full bg-surface-container-low rounded-lg px-space-sm py-1.5"><span class="material-symbols-outlined text-on-surface-variant text-[18px] mr-space-xs">search</span><input class="w-full bg-transparent border-0 focus:outline-none font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant" placeholder="Search papers, translations, glossary..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="flex items-center bg-surface-container rounded-lg p-space-xs"><button class="px-space-sm py-0.5 rounded font-label-md text-label-md bg-surface-container-lowest text-on-surface shadow-[0_1px_4px_rgba(0,0,0,0.04)]" type="button">EN</button><button class="px-space-sm py-0.5 rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface" type="button">VI</button></div><button aria-label="Notifications" class="w-9 h-9 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-16 bg-surface px-space-lg py-space-lg"><div class="flex flex-col w-full">
+<!-- Top Command & Breadcrumb Strip -->
+<div class="flex items-center justify-between gap-space-md mb-space-md">
+<div class="flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant">
+<span class="hover:text-on-surface cursor-pointer transition-colors">StudySpace</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface font-semibold">Public Resources</span>
+<span class="ml-space-sm px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm uppercase tracking-wider">Community Open Access</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="hidden xl:flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md bg-surface-container-low px-space-sm py-1 rounded-lg">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span>Peer Verification Engine Active</span>
+<span class="text-outline mx-1">•</span>
+<span class="font-semibold text-on-surface">98.4% Accuracy Index</span>
+</div>
+<button class="inline-flex items-center gap-space-xs bg-primary hover:bg-neutral-800 text-on-primary px-space-md py-2 rounded-lg font-title-md text-title-md shadow-sm transition-all duration-150" onclick="toggleShareDrawer(true)" type="button">
+<span class="material-symbols-outlined text-[18px]">publish</span>
+<span>Share a Resource</span>
+</button>
+</div>
+</div>
+<!-- Header Title & Editorial Lead -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md mb-space-lg">
+<div class="max-w-3xl">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight text-balance">
+        Public Learning Resources
+      </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-space-xs leading-relaxed">
+        Discover community-verified academic translations, annotated paper guides, and generated question banks shared by researchers and students.
+      </p>
+</div>
+<!-- Metric Badges Group -->
+<div class="flex items-center gap-space-sm self-start lg:self-end">
+<div class="bg-surface-container-lowest px-space-md py-space-sm rounded-xl shadow-sm flex flex-col justify-center min-w-[130px]">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider">Curated Papers</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">1,420+</span>
+</div>
+<div class="bg-surface-container-lowest px-space-md py-space-sm rounded-xl shadow-sm flex flex-col justify-center min-w-[130px]">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider">Translation Match</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">98.4%</span>
+</div>
+<div class="bg-surface-container-lowest px-space-md py-space-sm rounded-xl shadow-sm flex flex-col justify-center min-w-[130px]">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider">Open Disciplines</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">5 Fields</span>
+</div>
+</div>
+</div>
+<!-- Disciplines / Tonal Bar -->
+<div class="bg-surface-container-low rounded-xl p-space-md mb-space-lg flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant font-semibold">Active Vaults</span>
+<span class="bg-surface-container-lowest text-on-surface px-space-sm py-1 rounded-md font-label-md text-label-md">Computer Science (682)</span>
+<span class="bg-surface-container-lowest text-on-surface px-space-sm py-1 rounded-md font-label-md text-label-md">Economics & Finance (314)</span>
+<span class="bg-surface-container-lowest text-on-surface px-space-sm py-1 rounded-md font-label-md text-label-md">Law & Jurisprudence (189)</span>
+<span class="bg-surface-container-lowest text-on-surface px-space-sm py-1 rounded-md font-label-md text-label-md">Life Sciences (142)</span>
+<span class="bg-surface-container-lowest text-on-surface px-space-sm py-1 rounded-md font-label-md text-label-md">Engineering (93)</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Double-blind moderation protocol enforced</span>
+</div>
+</div>
+<!-- Search & Category Control Strip -->
+<div class="flex flex-col gap-space-md mb-space-lg">
+<!-- Big Search Input with Command Palette Hint -->
+<div class="relative w-full">
+<div class="absolute inset-y-0 left-0 pl-space-md flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[22px]">search</span>
+</div>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-lg text-body-lg pl-12 pr-28 py-3.5 rounded-xl shadow-sm focus:outline-none placeholder:text-on-surface-variant transition-all" id="searchInput" placeholder="Search by paper title, topic, author, or institution..." type="text"/>
+<div class="absolute inset-y-0 right-0 pr-space-md flex items-center gap-space-xs">
+<kbd class="px-2 py-1 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm shadow-[0_1px_2px_rgba(0,0,0,0.06)] font-mono">⌘K</kbd>
+<span class="text-on-surface-variant font-label-sm text-label-sm hidden sm:inline">to focus</span>
+</div>
+</div>
+<!-- Category Pills & Sort Bar -->
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<!-- Scrollable pills -->
+<div class="flex items-center gap-space-xs overflow-x-auto w-full md:w-auto pb-1 md:pb-0" id="filterPills">
+<button class="filter-btn active px-space-md py-1.5 rounded-full font-label-md text-label-md bg-primary text-on-primary whitespace-nowrap transition-colors" data-field="all" type="button">
+          All Fields (Selected)
+        </button>
+<button class="filter-btn px-space-md py-1.5 rounded-full font-label-md text-label-md bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors" data-field="cs" type="button">
+          Computer Science & AI
+        </button>
+<button class="filter-btn px-space-md py-1.5 rounded-full font-label-md text-label-md bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors" data-field="econ" type="button">
+          Economics & Finance
+        </button>
+<button class="filter-btn px-space-md py-1.5 rounded-full font-label-md text-label-md bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors" data-field="law" type="button">
+          Constitutional Law
+        </button>
+<button class="filter-btn px-space-md py-1.5 rounded-full font-label-md text-label-md bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors" data-field="chem" type="button">
+          Organic Chemistry
+        </button>
+<button class="filter-btn px-space-md py-1.5 rounded-full font-label-md text-label-md bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors" data-field="math" type="button">
+          Mathematics
+        </button>
+</div>
+<!-- Sorting Select & View Toggles -->
+<div class="flex items-center gap-space-sm self-end md:self-auto">
+<span class="font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap">Sort by:</span>
+<div class="relative inline-block text-left">
+<select class="bg-surface-container-lowest text-on-surface font-label-md text-label-md py-1.5 pl-3 pr-8 rounded-lg shadow-sm focus:outline-none cursor-pointer appearance-none" id="sortSelect">
+<option value="bookmarked">Most Bookmarked</option>
+<option value="recent">Recently Added</option>
+<option value="accuracy">Highest Accuracy</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Resource Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg mb-space-xl">
+<!-- CARD 1: Attention Is All You Need (Featured High-Density Card) -->
+<div class="group bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<!-- Card Top Bar: Badges + Bookmark Count -->
+<div class="flex items-start justify-between gap-space-sm mb-space-sm">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm font-semibold text-on-surface">Computer Science</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant">15 pages</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-low text-on-surface font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+              Verified by Academic Reviewer
+            </span>
+</div>
+<button class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" onclick="toggleBookmark(this)" title="Bookmark paper" type="button">
+<span class="material-symbols-outlined text-[16px]">bookmark_border</span>
+<span class="font-label-sm text-label-sm font-semibold bookmark-count">342</span>
+</button>
+</div>
+<!-- Title & Translation Indicator -->
+<div class="mb-space-md">
+<h2 class="font-title-lg text-title-lg text-on-surface font-semibold group-hover:text-primary transition-colors">
+            Attention Is All You Need — Bilingual Annotated Guide (EN ↔ VI)
+          </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+            Vaswani et al. (Google Brain / Research). Complete mathematical alignment with Vietnamese terminology glossary and side-by-side architecture breakdown.
+          </p>
+</div>
+<!-- Visual Micro-Asset: Dual Pane Spark Matrix & Feature Pill List -->
+<div class="bg-surface-container-low rounded-lg p-space-sm mb-space-md">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm uppercase font-semibold text-on-surface-variant tracking-wider">Package Deliverables</span>
+<span class="font-label-sm text-label-sm text-on-surface font-mono">99.1% Confidence Score</span>
+</div>
+<div class="grid grid-cols-3 gap-space-xs text-center">
+<div class="bg-surface-container-lowest p-2 rounded flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-on-surface mb-0.5">translate</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Dual-Pane Sync</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">EN ↔ VI 100% matched</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-on-surface mb-0.5">notes</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">18 Margin Notes</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Formal proof caveats</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-on-surface mb-0.5">quiz</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">24 Questions</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">With step-by-step rubrics</span>
+</div>
+</div>
+</div>
+<!-- Academic Contributor Meta -->
+<div class="flex items-center gap-space-sm mb-space-md">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center font-label-sm text-label-sm text-on-primary">
+            LT
+          </div>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="text-on-surface font-medium">Shared by Le Tuong, PhD Candidate</span>
+<span>•</span>
+<span>Dept. of NLP, VNU</span>
+<span>•</span>
+<span>CC BY 4.0</span>
+</div>
+</div>
+</div>
+<!-- Action Cluster -->
+<div class="flex items-center justify-between pt-space-sm bg-surface-container-lowest">
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1" onclick="openPreviewModal('Attention Is All You Need')" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Preview Resource</span>
+</button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1" onclick="showFeedbackToast('Saved to your Workspace!')" type="button">
+<span class="material-symbols-outlined text-[16px]">library_add</span>
+<span>Save to Library</span>
+</button>
+</div>
+<button class="p-2 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" onclick="showFeedbackToast('Study Pack (.zip with questions & notes) queued')" title="Download Full Study Pack" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+<!-- CARD 2: Keynes General Theory -->
+<div class="group bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-space-sm">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm font-semibold text-on-surface">Economics</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant">32 pages</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-low text-on-surface font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">groups</span>
+              Community Reviewed
+            </span>
+</div>
+<button class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" onclick="toggleBookmark(this)" title="Bookmark paper" type="button">
+<span class="material-symbols-outlined text-[16px]">bookmark_border</span>
+<span class="font-label-sm text-label-sm font-semibold bookmark-count">186</span>
+</button>
+</div>
+<div class="mb-space-md">
+<h2 class="font-title-lg text-title-lg text-on-surface font-semibold group-hover:text-primary transition-colors">
+            The General Theory of Employment, Interest and Money (Ch. 1–4)
+          </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+            John Maynard Keynes. Foundational macroeconomics text aligned with modern post-Keynesian vocabulary, equation derivations, and classical rebuttal annotations.
+          </p>
+</div>
+<!-- Inline Visual Element: Spark Progress Breakdown -->
+<div class="bg-surface-container-low rounded-lg p-space-sm mb-space-md">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm mb-1">
+<span>Vocabulary Synthesis (EN ↔ VI)</span>
+<span class="font-semibold text-on-surface">142 Macro Terms Indexed</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 mb-2 overflow-hidden">
+<div class="bg-primary h-1.5 rounded-full w-[88%]"></div>
+</div>
+<div class="flex items-center gap-space-sm text-on-surface-variant font-label-sm text-label-sm">
+<span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>12 Margin Notes</span>
+<span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>16 Problem-set Questions</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm mb-space-md">
+<div class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center font-label-sm text-label-sm text-on-surface font-medium">
+            DA
+          </div>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="text-on-surface font-medium">Prof. D. Anh & Seminar Group</span>
+<span>•</span>
+<span>Faculty of Economics</span>
+<span>•</span>
+<span>CC BY-NC 4.0</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-sm bg-surface-container-lowest">
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1" onclick="openPreviewModal('The General Theory of Employment')" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Preview Resource</span>
+</button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1" onclick="showFeedbackToast('Saved to your Workspace!')" type="button">
+<span class="material-symbols-outlined text-[16px]">library_add</span>
+<span>Save to Library</span>
+</button>
+</div>
+<button class="p-2 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" onclick="showFeedbackToast('Study Pack (.zip) queued')" title="Download Study Pack" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+<!-- CARD 3: CS231n Synthesis -->
+<div class="group bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-space-sm">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm font-semibold text-on-surface">Deep Learning</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant">48 pages</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-low text-on-surface font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">stars</span>
+              High Citation Count
+            </span>
+</div>
+<button class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" onclick="toggleBookmark(this)" title="Bookmark paper" type="button">
+<span class="material-symbols-outlined text-[16px]">bookmark_border</span>
+<span class="font-label-sm text-label-sm font-semibold bookmark-count">512</span>
+</button>
+</div>
+<div class="mb-space-md">
+<h2 class="font-title-lg text-title-lg text-on-surface font-semibold group-hover:text-primary transition-colors">
+            Convolutional Neural Networks for Visual Recognition (CS231n Synthesis)
+          </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+            Complete syllabus distillation including backpropagation calculus, convolution arithmetic diagrams, and PyTorch reference implementations.
+          </p>
+</div>
+<!-- Inline Visual Element: Coverage Matrix SVG Chart -->
+<div class="bg-surface-container-low rounded-lg p-space-sm mb-space-md flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">12 Lecture Modules Covered</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">32 Interactive practice derivations included</span>
+</div>
+<svg class="w-24 h-6 text-on-surface" fill="none" viewbox="0 0 96 24">
+<rect fill="currentColor" fill-opacity="0.3" height="14" rx="2" width="10" x="2" y="10"></rect>
+<rect fill="currentColor" fill-opacity="0.5" height="18" rx="2" width="10" x="18" y="6"></rect>
+<rect fill="currentColor" fill-opacity="0.7" height="22" rx="2" width="10" x="34" y="2"></rect>
+<rect fill="currentColor" fill-opacity="0.5" height="16" rx="2" width="10" x="50" y="8"></rect>
+<rect fill="currentColor" fill-opacity="0.8" height="20" rx="2" width="10" x="66" y="4"></rect>
+<rect fill="currentColor" height="24" rx="2" width="10" x="82" y="0"></rect>
+</svg>
+</div>
+<div class="flex items-center gap-space-sm mb-space-md">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center font-label-sm text-label-sm text-on-primary">
+            SV
+          </div>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="text-on-surface font-medium">Stanford Vision Study Circle</span>
+<span>•</span>
+<span>AI Lab Notes</span>
+<span>•</span>
+<span>CC BY 4.0</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-sm bg-surface-container-lowest">
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1" onclick="openPreviewModal('Convolutional Neural Networks Synthesis')" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Preview Resource</span>
+</button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1" onclick="showFeedbackToast('Saved to your Workspace!')" type="button">
+<span class="material-symbols-outlined text-[16px]">library_add</span>
+<span>Save to Library</span>
+</button>
+</div>
+<button class="p-2 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" onclick="showFeedbackToast('Study Pack (.zip) queued')" title="Download Study Pack" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+<!-- CARD 4: Constitutional Law -->
+<div class="group bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-space-sm mb-space-sm">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm font-semibold text-on-surface">Constitutional Law</span>
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface-variant">28 pages</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-low text-on-surface font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">gavel</span>
+              Jurisprudence Verified
+            </span>
+</div>
+<button class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" onclick="toggleBookmark(this)" title="Bookmark paper" type="button">
+<span class="material-symbols-outlined text-[16px]">bookmark_border</span>
+<span class="font-label-sm text-label-sm font-semibold bookmark-count">94</span>
+</button>
+</div>
+<div class="mb-space-md">
+<h2 class="font-title-lg text-title-lg text-on-surface font-semibold group-hover:text-primary transition-colors">
+            Constitutional Law: Judicial Review & Separation of Powers Precedents
+          </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+            Comparative analysis of Marbury v. Madison jurisprudence with Civil Law constitutional council models. Annotated bilingual legal taxonomy.
+          </p>
+</div>
+<!-- Inline Visual Element: Legal Checklist Matrix -->
+<div class="bg-surface-container-low rounded-lg p-space-sm mb-space-md">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm mb-1.5">
+<span>Precedent Cross-References</span>
+<span class="font-semibold text-on-surface">14 Landmark Decisions</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest font-label-sm text-[11px] text-on-surface font-mono">Art. III Standing</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest font-label-sm text-[11px] text-on-surface font-mono">Certiorari</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest font-label-sm text-[11px] text-on-surface font-mono">Strict Scrutiny</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm mb-space-md">
+<div class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center font-label-sm text-label-sm text-on-surface font-medium">
+            MN
+          </div>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="text-on-surface font-medium">Mai Nguyen, LL.M.</span>
+<span>•</span>
+<span>Comparative Law Review</span>
+<span>•</span>
+<span>CC BY-ND 4.0</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-sm bg-surface-container-lowest">
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1" onclick="openPreviewModal('Constitutional Law: Judicial Review')" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Preview Resource</span>
+</button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1" onclick="showFeedbackToast('Saved to your Workspace!')" type="button">
+<span class="material-symbols-outlined text-[16px]">library_add</span>
+<span>Save to Library</span>
+</button>
+</div>
+<button class="p-2 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" onclick="showFeedbackToast('Study Pack (.zip) queued')" title="Download Study Pack" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Resource Contribution Banner (Call to action) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-space-lg">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px] text-on-surface">shield_with_heart</span>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold">Institutional Academic Integrity</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mt-0.5">
+          All shared public documents undergo automated citation verification and PII scrubbing before community publication. Your personal private margin memos remain strictly confidential.
+        </p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="bg-primary hover:bg-neutral-800 text-on-primary px-space-md py-2 rounded-lg font-title-md text-title-md transition-colors shadow-sm" onclick="toggleShareDrawer(true)" type="button">
+        Publish My Translation
+      </button>
+</div>
+</div>
+<!-- DRAWER / MODAL: Explicit Sharing Controls Modal -->
+<div class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-50 hidden transition-opacity flex justify-end" id="shareDrawerBackdrop">
+<div class="w-full max-w-xl bg-surface-container-lowest h-full shadow-2xl flex flex-col justify-between overflow-y-auto transform translate-x-full transition-transform duration-200 ease-in-out p-space-lg" id="shareDrawerPanel">
+<div>
+<!-- Drawer Header -->
+<div class="flex items-center justify-between pb-space-md mb-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[20px]">share</span>
+</div>
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface font-semibold">Share Resource to Public Library</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Step 1 of 2: Privacy & Scope Sanitization</span>
+</div>
+</div>
+<button aria-label="Close drawer" class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" onclick="toggleShareDrawer(false)" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Privacy & Copyright Guard Disclosure Card -->
+<div class="bg-surface-container-low rounded-xl p-space-md mb-space-lg">
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-on-surface mt-0.5">lock</span>
+<div>
+<h4 class="font-title-md text-title-md text-on-surface font-semibold">Privacy & Copyright Guard</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Personal study notes and private annotations are stripped unless explicitly checked. Our automated sanitization strips highlights, personal bookmarks, and exam deadline markers.
+              </p>
+</div>
+</div>
+</div>
+<!-- Document Selector -->
+<div class="mb-space-lg">
+<label class="block font-label-md text-label-md uppercase tracking-wider text-on-surface-variant font-semibold mb-1.5">
+            Select Workspace Document
+          </label>
+<div class="relative">
+<select class="w-full bg-surface-container text-on-surface font-body-md text-body-md p-space-sm rounded-lg focus:outline-none appearance-none cursor-pointer">
+<option value="vaswani">Attention Is All You Need — Final Clean Bilingual Draft</option>
+<option value="crypto">Zero-Knowledge Proofs: An Algorithmic Survey (2024)</option>
+<option value="neuro">Synaptic Plasticity & LTP in Hippocampal Slices (Annotated)</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-space-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">unfold_more</span>
+</div>
+</div>
+</div>
+<!-- Scope Checklist Section -->
+<div class="mb-space-lg">
+<label class="block font-label-md text-label-md uppercase tracking-wider text-on-surface-variant font-semibold mb-space-sm">
+            Scope Verification Checklist
+          </label>
+<div class="flex flex-col gap-space-sm">
+<!-- Item 1: Checked -->
+<label class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container-low cursor-pointer hover:bg-surface-container transition-colors">
+<input checked="" class="mt-1 w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer accent-black" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface font-medium">Translated document content and mathematical alignments</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Dual-pane bilingual segments verified against original LaTeX source.</span>
+</div>
+</label>
+<!-- Item 2: Checked -->
+<label class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container-low cursor-pointer hover:bg-surface-container transition-colors">
+<input checked="" class="mt-1 w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer accent-black" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface font-medium">AI-generated practice question bank (10 questions)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Includes step-by-step reasoning solutions and glossary terms.</span>
+</div>
+</label>
+<!-- Item 3: Excluded / Unchecked by default -->
+<label class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container-low cursor-pointer hover:bg-surface-container transition-colors">
+<input class="mt-1 w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer accent-black" type="checkbox"/>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-body-md text-body-md text-on-surface font-medium">Personal student notes & exam margin memos</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container font-label-sm text-[10px] uppercase font-semibold text-on-surface-variant">Kept Private</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Keep unchecked to protect private thoughts and unpolished course notes.</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Attribution & License Selector -->
+<div class="mb-space-lg">
+<label class="block font-label-md text-label-md uppercase tracking-wider text-on-surface-variant font-semibold mb-1.5">
+            Attribution & License
+          </label>
+<div class="relative">
+<select class="w-full bg-surface-container text-on-surface font-body-md text-body-md p-space-sm rounded-lg focus:outline-none appearance-none cursor-pointer">
+<option value="cc-by">Academic Open Sharing / Attribution (CC BY 4.0)</option>
+<option value="cc-by-nc">Non-Commercial Academic (CC BY-NC 4.0)</option>
+<option value="cc0">Public Domain Dedication (CC0)</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-space-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1.5">
+            CC BY 4.0 permits anyone to study, reproduce, and adapt with credit to your StudySpace profile.
+          </p>
+</div>
+<!-- Unpublish Notice Card -->
+<div class="p-space-sm rounded-lg bg-surface-container flex items-start gap-space-sm mb-space-lg">
+<span class="material-symbols-outlined text-[18px] text-on-surface mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+<strong class="text-on-surface font-semibold">Unpublish Policy Notice:</strong> You can unpublish or revoke public access to this shared resource at any time from your <span class="text-on-surface font-medium underline">Saved Resources</span> tab.
+          </p>
+</div>
+</div>
+<!-- Action Cluster -->
+<div class="pt-space-md bg-surface-container-lowest flex items-center justify-end gap-space-sm">
+<button class="px-space-md py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-title-md transition-colors" onclick="toggleShareDrawer(false)" type="button">
+          Cancel
+        </button>
+<button class="px-space-md py-2 rounded-lg bg-primary hover:bg-neutral-800 text-on-primary font-title-md text-title-md transition-colors shadow-sm flex items-center gap-1.5" onclick="handlePublishSubmit()" type="button">
+<span class="material-symbols-outlined text-[18px]">publish</span>
+<span>Publish to Public Library</span>
+</button>
+</div>
+</div>
+</div>
+<!-- MODAL: Resource Quick-Preview -->
+<div class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-50 hidden items-center justify-center p-space-lg" id="previewModalBackdrop">
+<div class="bg-surface-container-lowest w-full max-w-4xl max-h-[870px] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+<!-- Modal Header -->
+<div class="px-space-lg py-space-md bg-surface-container-low flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Resource Preview</span>
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold" id="previewTitle">Paper Title</h3>
+</div>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" onclick="closePreviewModal()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Dual Pane Simulated Preview Body -->
+<div class="p-space-lg overflow-y-auto flex-1 grid grid-cols-1 md:grid-cols-2 gap-space-md bg-surface-container-lowest">
+<!-- Original Column -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex flex-col">
+<div class="flex items-center justify-between pb-2 mb-2">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Original English Text</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">Sec 3.2</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface space-y-3 leading-relaxed">
+<p>
+              "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism."
+            </p>
+<p class="text-on-surface-variant">
+              "We propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output."
+            </p>
+</div>
+</div>
+<!-- Translated & Annotated Column -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex flex-col">
+<div class="flex items-center justify-between pb-2 mb-2">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Bilingual Vietnamese & Margin Notes</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest font-label-sm text-[10px] text-on-surface">Verified Alignment</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface space-y-3 leading-relaxed">
+<p>
+              "Các mô hình chuyển đổi chuỗi (sequence transduction) chủ đạo dựa trên mạng nơ-ron hồi quy hoặc tích chập phức hợp gồm bộ mã hóa (encoder) và giải mã (decoder). Các mô hình đạt hiệu năng tốt nhất kết nối thông qua cơ chế chú ý (attention mechanism)."
+            </p>
+<div class="p-2 rounded bg-surface-container font-label-sm text-label-sm text-on-surface">
+<span class="font-semibold block mb-0.5">💡 Margin Note #1:</span>
+<span>"Cơ chế chú ý" giải quyết nút thắt cổ chai thông tin (bottleneck) của vector ngữ cảnh cố định trong LSTM/GRU.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="px-space-lg py-space-sm bg-surface-container-low flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Full study pack contains 15 pages + question banks</span>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors" onclick="closePreviewModal()" type="button">
+            Close
+          </button>
+<button class="px-space-md py-1.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md transition-colors" onclick="showFeedbackToast('Saved to your Library!'); closePreviewModal();" type="button">
+            Open in Dual-Pane Workspace
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Toast Notification -->
+<div class="fixed bottom-6 right-6 bg-primary text-on-primary px-space-md py- space-sm rounded-xl shadow-xl flex items-center gap-space-sm transform translate-y-20 opacity-0 pointer-events-none transition-all duration-200 z-50" id="feedbackToast">
+<span class="material-symbols-outlined text-[18px]">info</span>
+<span class="font-body-md text-body-md" id="feedbackToastText">Action completed successfully</span>
+</div>
+</div>
+<!-- Interactive Logic for Drawer, Modal, Search & Filters -->
+<script>
+  function toggleShareDrawer(open) {
+    const backdrop = document.getElementById('shareDrawerBackdrop');
+    const panel = document.getElementById('shareDrawerPanel');
+    if (open) {
+      backdrop.classList.remove('hidden');
+      setTimeout(() => {
+        panel.classList.remove('translate-x-full');
+      }, 10);
+    } else {
+      panel.classList.add('translate-x-full');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 200);
+    }
+  }
+
+  function handlePublishSubmit() {
+    toggleShareDrawer(false);
+    showFeedbackToast('Published to Public Library! Community reviewers notified.');
+  }
+
+  function openPreviewModal(title) {
+    document.getElementById('previewTitle').innerText = title;
+    const modal = document.getElementById('previewModalBackdrop');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  function closePreviewModal() {
+    const modal = document.getElementById('previewModalBackdrop');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+
+  function toggleBookmark(btn) {
+    const icon = btn.querySelector('.material-symbols-outlined');
+    const countSpan = btn.querySelector('.bookmark-count');
+    let current = parseInt(countSpan.innerText, 10);
+
+    if (icon.innerText === 'bookmark_border') {
+      icon.innerText = 'bookmark';
+      icon.style.fontVariationSettings = "'FILL' 1";
+      countSpan.innerText = current + 1;
+      btn.classList.add('bg-surface-container', 'text-on-surface');
+      showFeedbackToast('Resource saved to bookmarks');
+    } else {
+      icon.innerText = 'bookmark_border';
+      icon.style.fontVariationSettings = "'FILL' 0";
+      countSpan.innerText = current - 1;
+      btn.classList.remove('bg-surface-container', 'text-on-surface');
+      showFeedbackToast('Resource removed from bookmarks');
+    }
+  }
+
+  function showFeedbackToast(msg) {
+    const toast = document.getElementById('feedbackToast');
+    const toastText = document.getElementById('feedbackToastText');
+    toastText.innerText = msg;
+    toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+    setTimeout(() => {
+      toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+    }, 2800);
+  }
+
+  // Keyboard shortcut: CMD+K or CTRL+K focuses search
+  window.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      const input = document.getElementById('searchInput');
+      if (input) input.focus();
+    }
+    if (e.key === 'Escape') {
+      toggleShareDrawer(false);
+      closePreviewModal();
+    }
+  });
+
+  // Category Pill Filter Switching
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.remove('bg-primary', 'text-on-primary');
+        b.classList.add('bg-surface-container', 'text-on-surface-variant');
+      });
+      btn.classList.remove('bg-surface-container', 'text-on-surface-variant');
+      btn.classList.add('bg-primary', 'text-on-primary');
+    });
+  });
+</script></main></div></body></html>

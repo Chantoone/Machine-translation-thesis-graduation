@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>StudySpace</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-secondary-fixed":"#1a1b22","surface-dim":"#dadadb","surface-container-high":"#e8e8e9","primary-container":"#1b1b1e","on-error-container":"#93000a","surface-tint":"#5f5e61","surface-bright":"#f9f9fa","error":"#ba1a1a","primary-fixed-dim":"#c8c5ca","surface-container":"#eeeeef","on-tertiary-fixed-variant":"#3323cc","outline":"#77767b","inverse-primary":"#c8c5ca","tertiary-fixed-dim":"#c3c0ff","on-surface-variant":"#47464b","on-surface":"#1a1c1d","secondary-container":"#e3e1ec","background":"#f9f9fa","inverse-on-surface":"#f0f1f2","on-background":"#1a1c1d","inverse-surface":"#2f3132","surface-container-low":"#f3f3f4","on-error":"#ffffff","outline-variant":"#c8c5cb","tertiary":"#000000","secondary-fixed-dim":"#c6c5cf","on-primary":"#ffffff","on-primary-fixed":"#1b1b1e","primary-fixed":"#e4e1e6","error-container":"#ffdad6","on-primary-container":"#858387","secondary-fixed":"#e3e1ec","on-tertiary":"#ffffff","on-secondary":"#ffffff","tertiary-fixed":"#e2dfff","on-primary-fixed-variant":"#47464a","primary":"#000000","on-tertiary-container":"#7671ff","on-tertiary-fixed":"#0f0069","surface-variant":"#e2e2e3","secondary":"#5d5e66","tertiary-container":"#0f0069","on-secondary-container":"#63646c","surface":"#f9f9fa","surface-container-highest":"#e2e2e3","surface-container-lowest":"#ffffff","on-secondary-fixed-variant":"#46464e"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter":"1.5rem","space-xl":"2rem","space-md":"1rem","space-xs":"0.25rem","space-sm":"0.5rem","space-lg":"1.5rem","margin":"2rem"},"fontFamily":{"title-md":["Inter"],"headline-sm":["Inter"],"label-sm":["Inter"],"body-md":["Inter"],"headline-lg-mobile":["Inter"],"body-lg":["Inter"],"title-lg":["Inter"],"headline-lg":["Inter"],"headline-md":["Inter"],"label-md":["Inter"],"body-sm":["Inter"]},"fontSize":{"title-md":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"500"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"22px","letterSpacing":"0em","fontWeight":"400"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","letterSpacing":"0em","fontWeight":"400"}],"title-lg":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"500"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}],"body-sm":["13px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-60 bg-surface-container-low border-r border-outline-variant z-50 flex flex-col justify-between py-space-md px-space-sm"><div class="flex flex-col gap-space-lg"><div class="flex items-center justify-between px-space-sm h-10"><div class="flex items-center gap-space-sm"><img alt="StudySpace Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBW10hYIP5unaVFy-qlIp0uni_8DXsiIzjw0Mt4SF1_ttJZYQQpA8YrUkjN1Zj3PgFWj7UQunJE_FfOF4q_ic1FNKclWwQfKFLrEbX_rKcmdtUKivOWbft_SXqpC7HF_45Do1PnMuetTSYwC7XCNQ4bsQQy0sn85t8ZRyJqsZvulp7OXEBjfCXP1sKcJCmdaIYuXXMPLbc-Nbb-zXZ_pnO3yUZcmqTGtZQGy1Qovq-QQw"/><span class="font-title-md text-title-md text-on-surface tracking-tight">StudySpace</span></div><button aria-label="Collapse sidebar" class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">dock_to_right</span></button></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-surface-container-high text-on-surface font-medium"><a class="flex items-center gap-space-sm px-space-sm h-9 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="home" href="#"><span class="material-symbols-outlined text-[18px]">home</span><span>Home</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-sm h-9 rounded-lg transition-colors bg-surface-container-high text-on-surface font-medium" data-path="my-subjects" href="#"><span class="material-symbols-outlined text-[18px]">menu_book</span><span>My Subjects</span></a><a class="flex items-center gap-space-sm px-space-sm h-9 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="study-calendar" href="#"><span class="material-symbols-outlined text-[18px]">calendar_today</span><span>Study Calendar</span></a><a class="flex items-center gap-space-sm px-space-sm h-9 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="public-resources" href="#"><span class="material-symbols-outlined text-[18px]">public</span><span>Public Resources</span></a><a class="flex items-center gap-space-sm px-space-sm h-9 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="saved-resources" href="#"><span class="material-symbols-outlined text-[18px]">bookmark</span><span>Saved Resources</span></a><a class="flex items-center gap-space-sm px-space-sm h-9 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span>Settings</span></a></nav></div><div class="px-space-sm pt-space-md border-t border-outline-variant"><div class="flex items-center justify-between mb-space-xs"><span class="font-label-sm text-label-sm text-on-surface-variant">Workspace Storage</span><span class="font-label-sm text-label-sm text-on-surface">2.4 / 5 GB</span></div><div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full w-1/2 bg-primary rounded-full"></div></div></div></aside><div class="pl-60"><header class="fixed top-0 left-60 right-0 h-14 bg-surface-container-lowest/90 backdrop-blur-xl border-b border-outline-variant z-40 px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant"><span>StudySpace</span><span class="material-symbols-outlined text-[16px]">chevron_right</span><span class="text-on-surface font-medium">Workspace</span></div><div class="flex items-center gap-space-md"><div class="relative hidden md:flex items-center"><span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-2.5 pointer-events-none">search</span><input class="h-9 w-64 pl-8 pr-space-sm rounded-lg bg-surface-container-lowest border border-outline-variant font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary transition-colors" placeholder="Search documents, terms..." type="search"/></div><div aria-label="Language switcher" class="flex items-center p-0.5 rounded-lg bg-surface-container border border-outline-variant" role="group"><button aria-pressed="true" class="px-2 py-1 rounded font-label-sm text-label-sm bg-surface-container-lowest text-on-surface shadow-none" type="button">EN</button><button aria-pressed="false" class="px-2 py-1 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" type="button">VI</button></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBK83t7Q_r9e2vC26D5pbitgi8k-ljWrib_Dt0v0nkxPT927QcG_QUp62I2_ggBjlzQHQdovhk7aVimdcsStbiAov0OjKjmgIytJObO0KhFmBLdeMD9fH4dy7kPINx80BT-GPEs1Gwy_nsvBgU99cK1zmYdkO1vtcJy-BTHUGZMfIXDRqevMa9FP8FAex_-jlLKgzrAfMup7GO66P4B89xb8TaeCaD9MvOVqlmPriTW"/></div></header><main class="pt-14 w-full px-margin bg-surface min-h-screen"><div class="flex flex-col w-full pb-space-xl">
+<!-- Breadcrumb -->
+<div class="flex items-center gap-space-xs pt-space-lg pb-space-sm font-label-md text-label-md text-on-surface-variant">
+<a class="hover:text-on-surface transition-colors" href="#">My Subjects</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-on-surface font-medium">Neural Networks &amp; Deep Learning</span>
+</div>
+<!-- Subject Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md pb-space-lg">
+<div class="flex flex-col gap-space-xs min-w-0">
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high font-label-sm text-label-sm text-on-surface tracking-wide uppercase">CS-402</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed font-label-sm text-label-sm text-on-tertiary-fixed-variant">
+<span>EN</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>VI</span>
+</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Fall Semester · 142 Total Pages</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight truncate">Neural Networks &amp; Deep Learning</h1>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="inline-flex items-center gap-space-xs h-9 px-space-md rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors shadow-sm cursor-pointer" id="open-import-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Import Document</span>
+</button>
+</div>
+</div>
+<!-- Contextual Horizontal Sub-Navigation Tabs -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-space-lg">
+<a class="px-space-md h-9 inline-flex items-center rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors whitespace-nowrap" href="#">Overview</a>
+<a aria-current="page" class="px-space-md h-9 inline-flex items-center gap-1.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md whitespace-nowrap shadow-sm" href="#">
+<span class="material-symbols-outlined text-[16px]">description</span>
+<span>Documents</span>
+<span class="ml-1 px-1.5 py-0.5 rounded-full bg-on-primary/20 font-label-sm text-label-sm">6</span>
+</a>
+<a class="px-space-md h-9 inline-flex items-center gap-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[16px]">smart_toy</span>
+<span>AI Assistant</span>
+</a>
+<a class="px-space-md h-9 inline-flex items-center gap-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[16px]">edit_note</span>
+<span>Notes &amp; Highlights</span>
+</a>
+<a class="px-space-md h-9 inline-flex items-center gap-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[16px]">quiz</span>
+<span>Practice</span>
+</a>
+<a class="px-space-md h-9 inline-flex items-center gap-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[16px]">analytics</span>
+<span>Learning Analytics</span>
+</a>
+<a class="px-space-md h-9 inline-flex items-center gap-1.5 rounded-lg font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[16px]">event_note</span>
+<span>Study Planner</span>
+</a>
+</div>
+<!-- Asymmetric Bento Summary Strip -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter pb-space-xl">
+<!-- Translation Coverage Ring -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex items-center justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Translation Coverage</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-md text-headline-md text-on-surface">111</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ 142 pages</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">4 of 6 documents fully translated to Vietnamese.</p>
+</div>
+<div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+<svg class="w-20 h-20 -rotate-90 text-primary" viewbox="0 0 80 80">
+<circle class="text-surface-container-high" cx="40" cy="40" fill="none" r="32" stroke="currentColor" stroke-width="6"></circle>
+<circle cx="40" cy="40" fill="none" r="32" stroke="currentColor" stroke-dasharray="201" stroke-dashoffset="44" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<span class="absolute font-label-md text-label-md text-on-surface">78%</span>
+</div>
+</div>
+<!-- Active Translation Job -->
+<div class="lg:col-span-4 bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Active Job</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed font-label-sm text-label-sm text-on-tertiary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-fixed-variant animate-pulse"></span>
+<span>Translating 68%</span>
+</span>
+</div>
+<div class="flex flex-col gap-space-xs min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Lecture_04_Backpropagation.pptx</span>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-on-tertiary-fixed-variant rounded-full transition-all duration-500" style="width: 68%;"></div>
+</div>
+</div>
+</div>
+<!-- Quick Study Metrics -->
+<div class="lg:col-span-3 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">This Week</span>
+<div class="flex items-end justify-between">
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-on-surface">4.2h</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Deep reading</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-title-md text-title-md text-on-surface">48</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">AI highlights</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Document List Controls -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md pb-space-md">
+<div class="flex items-center gap-space-xs flex-wrap" id="doc-filter-group">
+<button class="filter-btn px-space-md h-8 rounded-full bg-primary text-on-primary font-label-md text-label-md transition-colors cursor-pointer" data-filter="all" type="button">All Files (6)</button>
+<button class="filter-btn px-space-md h-8 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-md text-label-md transition-colors cursor-pointer" data-filter="PDF" type="button">PDF</button>
+<button class="filter-btn px-space-md h-8 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-md text-label-md transition-colors cursor-pointer" data-filter="PPTX" type="button">PPTX</button>
+<button class="filter-btn px-space-md h-8 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-md text-label-md transition-colors cursor-pointer" data-filter="DOCX" type="button">DOCX</button>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sorted by:</span>
+<button class="inline-flex items-center gap-1 px-space-sm h-8 rounded-lg bg-surface-container-lowest shadow-sm font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors cursor-pointer" type="button">
+<span>Last Studied</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Document List Table / Cards -->
+<div class="flex flex-col gap-space-sm" id="document-list">
+<!-- Column Header (Desktop) -->
+<div class="hidden lg:grid lg:grid-cols-12 gap-space-md px-space-lg py-space-xs font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+<div class="col-span-5">Document</div>
+<div class="col-span-2">Length</div>
+<div class="col-span-2">Translation Status</div>
+<div class="col-span-3 text-right">Actions</div>
+</div>
+<!-- Row 1: Attention_Is_All_You_Need.pdf -->
+<div class="doc-row grid grid-cols-1 lg:grid-cols-12 items-center gap-space-md bg-surface-container-lowest rounded-xl p-space-md lg:px-space-lg shadow-sm hover:bg-surface-container-low transition-colors" data-type="PDF">
+<div class="lg:col-span-5 flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0 font-label-sm text-label-sm font-semibold">PDF</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Attention_Is_All_You_Need.pdf</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Last studied Oct 24, 2024</span>
+</div>
+</div>
+<div class="lg:col-span-2 flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">auto_stories</span>
+<span>15 pages</span>
+</div>
+<div class="lg:col-span-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high font-label-sm text-label-sm text-on-surface">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span>Completed</span>
+</span>
+</div>
+<div class="lg:col-span-3 flex items-center lg:justify-end gap-space-xs flex-wrap">
+<button class="inline-flex items-center gap-1.5 h-8 px-space-sm rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+<span>Open Reader</span>
+</button>
+<button class="inline-flex items-center gap-1 h-8 px-space-sm rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors cursor-pointer" title="Generate Practice" type="button">
+<span class="material-symbols-outlined text-[16px]">quiz</span>
+<span class="hidden xl:inline">Generate Practice</span>
+</button>
+<button aria-label="Download" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors cursor-pointer" title="Download" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+<!-- Row 2: Lecture_04_Backpropagation.pptx -->
+<div class="doc-row grid grid-cols-1 lg:grid-cols-12 items-center gap-space-md bg-surface-container-lowest rounded-xl p-space-md lg:px-space-lg shadow-sm hover:bg-surface-container-low transition-colors" data-type="PPTX">
+<div class="lg:col-span-5 flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center shrink-0 font-label-sm text-label-sm font-semibold">PPTX</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Lecture_04_Backpropagation.pptx</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Last studied Today, 10:15 AM</span>
+</div>
+</div>
+<div class="lg:col-span-2 flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">slideshow</span>
+<span>42 slides</span>
+</div>
+<div class="lg:col-span-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed font-label-sm text-label-sm text-on-tertiary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-fixed-variant animate-pulse"></span>
+<span>Translating 68%</span>
+</span>
+</div>
+<div class="lg:col-span-3 flex items-center lg:justify-end gap-space-xs flex-wrap">
+<button class="inline-flex items-center gap-1.5 h-8 px-space-sm rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+<span>Open Reader</span>
+</button>
+<button class="inline-flex items-center gap-1 h-8 px-space-sm rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors cursor-pointer" title="Generate Practice" type="button">
+<span class="material-symbols-outlined text-[16px]">quiz</span>
+<span class="hidden xl:inline">Generate Practice</span>
+</button>
+<button aria-label="Download" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors cursor-pointer" title="Download" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+<!-- Row 3: Optimization_Notes.docx -->
+<div class="doc-row grid grid-cols-1 lg:grid-cols-12 items-center gap-space-md bg-surface-container-lowest rounded-xl p-space-md lg:px-space-lg shadow-sm hover:bg-surface-container-low transition-colors" data-type="DOCX">
+<div class="lg:col-span-5 flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-fixed-variant flex items-center justify-center shrink-0 font-label-sm text-label-sm font-semibold">DOCX</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Optimization_Notes.docx</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Last studied Oct 22, 2024</span>
+</div>
+</div>
+<div class="lg:col-span-2 flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">auto_stories</span>
+<span>18 pages</span>
+</div>
+<div class="lg:col-span-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high font-label-sm text-label-sm text-on-surface">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span>Completed</span>
+</span>
+</div>
+<div class="lg:col-span-3 flex items-center lg:justify-end gap-space-xs flex-wrap">
+<button class="inline-flex items-center gap-1.5 h-8 px-space-sm rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+<span>Open Reader</span>
+</button>
+<button class="inline-flex items-center gap-1 h-8 px-space-sm rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors cursor-pointer" title="Generate Practice" type="button">
+<span class="material-symbols-outlined text-[16px]">quiz</span>
+<span class="hidden xl:inline">Generate Practice</span>
+</button>
+<button aria-label="Download" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors cursor-pointer" title="Download" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+<!-- Row 4: Convolutional_Architectures_Survey.pdf -->
+<div class="doc-row grid grid-cols-1 lg:grid-cols-12 items-center gap-space-md bg-surface-container-lowest rounded-xl p-space-md lg:px-space-lg shadow-sm hover:bg-surface-container-low transition-colors" data-type="PDF">
+<div class="lg:col-span-5 flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0 font-label-sm text-label-sm font-semibold">PDF</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Convolutional_Architectures_Survey.pdf</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Last studied Oct 19, 2024</span>
+</div>
+</div>
+<div class="lg:col-span-2 flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">auto_stories</span>
+<span>34 pages</span>
+</div>
+<div class="lg:col-span-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high font-label-sm text-label-sm text-on-surface">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span>Completed</span>
+</span>
+</div>
+<div class="lg:col-span-3 flex items-center lg:justify-end gap-space-xs flex-wrap">
+<button class="inline-flex items-center gap-1.5 h-8 px-space-sm rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+<span>Open Reader</span>
+</button>
+<button class="inline-flex items-center gap-1 h-8 px-space-sm rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors cursor-pointer" title="Generate Practice" type="button">
+<span class="material-symbols-outlined text-[16px]">quiz</span>
+<span class="hidden xl:inline">Generate Practice</span>
+</button>
+<button aria-label="Download" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors cursor-pointer" title="Download" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+<!-- Row 5: Lab_03_PyTorch_Autograd.docx -->
+<div class="doc-row grid grid-cols-1 lg:grid-cols-12 items-center gap-space-md bg-surface-container-lowest rounded-xl p-space-md lg:px-space-lg shadow-sm hover:bg-surface-container-low transition-colors" data-type="DOCX">
+<div class="lg:col-span-5 flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-fixed-variant flex items-center justify-center shrink-0 font-label-sm text-label-sm font-semibold">DOCX</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Lab_03_PyTorch_Autograd.docx</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Last studied Oct 15, 2024</span>
+</div>
+</div>
+<div class="lg:col-span-2 flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">auto_stories</span>
+<span>11 pages</span>
+</div>
+<div class="lg:col-span-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high font-label-sm text-label-sm text-on-surface">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span>Completed</span>
+</span>
+</div>
+<div class="lg:col-span-3 flex items-center lg:justify-end gap-space-xs flex-wrap">
+<button class="inline-flex items-center gap-1.5 h-8 px-space-sm rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+<span>Open Reader</span>
+</button>
+<button class="inline-flex items-center gap-1 h-8 px-space-sm rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors cursor-pointer" title="Generate Practice" type="button">
+<span class="material-symbols-outlined text-[16px]">quiz</span>
+<span class="hidden xl:inline">Generate Practice</span>
+</button>
+<button aria-label="Download" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors cursor-pointer" title="Download" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+<!-- Row 6: Transformer_Scaling_Laws.pdf -->
+<div class="doc-row grid grid-cols-1 lg:grid-cols-12 items-center gap-space-md bg-surface-container-lowest rounded-xl p-space-md lg:px-space-lg shadow-sm hover:bg-surface-container-low transition-colors" data-type="PDF">
+<div class="lg:col-span-5 flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0 font-label-sm text-label-sm font-semibold">PDF</div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Transformer_Scaling_Laws.pdf</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Last studied Oct 12, 2024</span>
+</div>
+</div>
+<div class="lg:col-span-2 flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">auto_stories</span>
+<span>22 pages</span>
+</div>
+<div class="lg:col-span-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span>Queued</span>
+</span>
+</div>
+<div class="lg:col-span-3 flex items-center lg:justify-end gap-space-xs flex-wrap">
+<button class="inline-flex items-center gap-1.5 h-8 px-space-sm rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+<span>Open Reader</span>
+</button>
+<button class="inline-flex items-center gap-1 h-8 px-space-sm rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors cursor-pointer" title="Generate Practice" type="button">
+<span class="material-symbols-outlined text-[16px]">quiz</span>
+<span class="hidden xl:inline">Generate Practice</span>
+</button>
+<button aria-label="Download" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors cursor-pointer" title="Download" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Import Document Modal (Hidden by default) -->
+<div class="hidden fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-sm flex items-center justify-center p-space-md" id="import-modal">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg w-full max-w-md shadow-xl flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Import Document</h2>
+<button class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors cursor-pointer" id="close-import-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Upload PDF, PPTX, or DOCX files to automatically translate from English to Vietnamese.</p>
+<div class="bg-surface-container-low rounded-xl p-space-xl flex flex-col items-center justify-center text-center gap-space-sm cursor-pointer hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[32px] text-on-surface-variant">cloud_upload</span>
+<span class="font-title-md text-title-md text-on-surface">Drop file here or click to browse</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Supports PDF, PPTX, DOCX up to 50MB</span>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="h-9 px-space-md rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors cursor-pointer" id="cancel-import-btn" type="button">Cancel</button>
+<button class="h-9 px-space-md rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors cursor-pointer" id="confirm-import-btn" type="button">Start Translation</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const docRows = document.querySelectorAll('.doc-row');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-primary', 'text-on-primary');
+          b.classList.add('bg-surface-container', 'text-on-surface-variant');
+        });
+        btn.classList.remove('bg-surface-container', 'text-on-surface-variant');
+        btn.classList.add('bg-primary', 'text-on-primary');
+
+        docRows.forEach((row) => {
+          if (filter === 'all' || row.getAttribute('data-type') === filter) {
+            row.classList.remove('hidden');
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    const modal = document.getElementById('import-modal');
+    const openBtn = document.getElementById('open-import-btn');
+    const closeBtn = document.getElementById('close-import-btn');
+    const cancelBtn = document.getElementById('cancel-import-btn');
+    const confirmBtn = document.getElementById('confirm-import-btn');
+
+    const closeModal = () => modal.classList.add('hidden');
+    openBtn.addEventListener('click', () => modal.classList.remove('hidden'));
+    closeBtn.addEventListener('click', closeModal);
+    cancelBtn.addEventListener('click', closeModal);
+    confirmBtn.addEventListener('click', closeModal);
+  })();
+</script></main></div></body></html>

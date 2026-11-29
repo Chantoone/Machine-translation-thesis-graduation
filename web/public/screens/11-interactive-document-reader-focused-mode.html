@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-secondary-fixed-variant":"#46464e","error":"#ba1a1a","primary":"#000000","on-tertiary":"#ffffff","on-primary-fixed":"#1b1b1e","background":"#f9f9fa","surface-variant":"#e2e2e3","on-secondary-fixed":"#1a1b22","surface-tint":"#5f5e61","on-secondary-container":"#63646c","on-error":"#ffffff","surface-container-highest":"#e2e2e3","tertiary-fixed":"#e2dfff","tertiary-fixed-dim":"#c3c0ff","on-primary-fixed-variant":"#47464a","surface-container-low":"#f3f3f4","on-secondary":"#ffffff","primary-fixed-dim":"#c8c5ca","secondary-container":"#e3e1ec","surface":"#f9f9fa","surface-bright":"#f9f9fa","on-surface":"#1a1c1d","on-tertiary-fixed":"#0f0069","secondary-fixed":"#e3e1ec","primary-fixed":"#e4e1e6","on-background":"#1a1c1d","inverse-surface":"#2f3132","error-container":"#ffdad6","primary-container":"#1b1b1e","on-primary-container":"#858387","on-surface-variant":"#47464b","surface-container":"#eeeeef","surface-container-high":"#e8e8e9","outline":"#77767b","tertiary-container":"#0f0069","secondary-fixed-dim":"#c6c5cf","surface-container-lowest":"#ffffff","tertiary":"#000000","on-tertiary-fixed-variant":"#3323cc","on-tertiary-container":"#7671ff","on-primary":"#ffffff","secondary":"#5d5e66","surface-dim":"#dadadb","outline-variant":"#c8c5cb","inverse-primary":"#c8c5ca","inverse-on-surface":"#f0f1f2","on-error-container":"#93000a"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xl":"2rem","space-xs":"0.25rem","space-lg":"1.5rem","space-md":"1rem","margin":"2rem","gutter":"1.5rem","space-sm":"0.5rem"},"fontFamily":{"headline-lg-mobile":["Inter"],"label-md":["Inter"],"headline-sm":["Inter"],"body-md":["Inter"],"body-lg":["Inter"],"label-sm":["Inter"],"title-md":["Inter"],"body-sm":["Inter"],"headline-md":["Inter"],"title-lg":["Inter"],"headline-lg":["Inter"]},"fontSize":{"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"22px","letterSpacing":"0em","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"26px","letterSpacing":"0em","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"500"}],"title-md":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"500"}],"body-sm":["13px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"title-lg":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"500"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full h-14 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50"><div class="w-full px-space-lg h-14 flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-primary text-[20px]">auto_stories</span><span class="font-title-md text-title-md font-semibold tracking-tight text-on-surface">StudySpace</span></div><div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md"><span class="text-outline-variant">/</span><a class="hover:text-on-surface transition-colors" href="#">Reader</a><span class="text-outline-variant">/</span><span class="text-on-surface font-medium">Dual Canvas</span></div></div><nav class="hidden md:flex items-center gap-space-lg" data-active-classes="text-on-surface font-title-md"><a aria-current="page" class="transition-colors text-on-surface font-title-md" data-path="document-reader" href="#">Reader Canvas</a><a class="text-on-surface-variant font-body-md text-body-md hover:text-on-surface transition-colors" data-path="academic-library" href="#">Repository</a><a class="text-on-surface-variant font-body-md text-body-md hover:text-on-surface transition-colors" data-path="translation-workbench" href="#">Translations</a></nav><div class="flex items-center gap-space-md"><div class="relative hidden sm:flex items-center w-64"><span class="material-symbols-outlined absolute left-space-sm text-on-surface-variant text-[18px]">search</span><input class="w-full h-8 pl-8 pr-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm placeholder:text-on-surface-variant focus:outline-none focus:bg-surface-container-lowest transition-colors" placeholder="Search references..." type="text"/></div><div class="flex items-center bg-surface-container-low rounded-lg p-0.5 text-on-surface font-label-sm text-label-sm"><button class="px-space-sm py-0.5 rounded-DEFAULT bg-surface-container-lowest shadow-[0_1px_3px_rgba(0,0,0,0.05)] font-semibold text-on-surface" type="button">EN</button><button class="px-space-sm py-0.5 text-on-surface-variant hover:text-on-surface transition-colors" type="button">VI</button></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-14 bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- Sub-Header & Controls Bar -->
+<section class="w-full bg-surface-container-lowest shadow-[0_1px_4px_rgba(0,0,0,0.03)] px-space-lg py-space-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-md flex-wrap">
+<!-- Breadcrumbs & Status Badges -->
+<div class="flex items-center gap-space-sm min-w-0">
+<nav class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<a class="hover:text-on-surface transition-colors" href="#">My Subjects</a>
+<span class="text-outline-variant font-body-sm">/</span>
+<a class="hover:text-on-surface transition-colors truncate max-w-[160px]" href="#">Neural Networks & Deep Learning</a>
+<span class="text-outline-variant font-body-sm">/</span>
+<span class="text-on-surface font-title-md font-semibold truncate max-w-[200px]">Attention_Is_All_You_Need.pdf</span>
+</nav>
+<div class="hidden sm:flex items-center gap-space-xs pl-space-xs">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+            EN → VI Machine Translated
+          </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-low font-label-sm text-label-sm text-on-surface-variant" title="Automated translation verified by academic engine heuristics">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+            Auto-Verified
+          </span>
+</div>
+</div>
+<!-- Mode Switcher Tabs -->
+<div class="flex items-center bg-surface-container-low p-0.5 rounded-lg shadow-inner">
+<button class="px-space-md py-1 rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" type="button">Original</button>
+<button class="px-space-md py-1 rounded bg-surface-container-lowest text-on-surface font-label-md text-label-md font-semibold shadow-[0_1px_3px_rgba(0,0,0,0.06)]" type="button">Side-by-Side</button>
+<button class="px-space-md py-1 rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" type="button">Translated</button>
+</div>
+<!-- Quick Action Utilities -->
+<div class="flex items-center gap-space-xs">
+<div class="flex items-center bg-surface-container-low rounded-lg p-0.5">
+<button class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-colors" id="toggleThumbnailsBtn" title="Toggle Thumbnails" type="button">
+<span class="material-symbols-outlined text-[18px]">view_sidebar</span>
+</button>
+<button class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-colors" id="toggleFocusBtn" title="Focus Mode" type="button">
+<span class="material-symbols-outlined text-[18px]">fit_screen</span>
+</button>
+</div>
+<div class="h-4 w-px bg-surface-variant mx-1"></div>
+<!-- Zoom Controls -->
+<div class="flex items-center bg-surface-container-low rounded-lg px-space-xs h-8">
+<button class="w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="font-label-md text-label-md text-on-surface px-space-xs select-none">100%</span>
+<button class="w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<!-- Page Navigator -->
+<div class="flex items-center bg-surface-container-low rounded-lg px-space-xs h-8 gap-1">
+<button class="w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<span class="font-label-md text-label-md text-on-surface font-medium select-none whitespace-nowrap">Page 4 of 15</span>
+<button class="w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+<!-- Sync Scroll Status Pill -->
+<div class="hidden lg:flex items-center gap-1.5 px-space-sm h-8 rounded-lg bg-surface-container-low font-label-sm text-label-sm text-on-surface font-medium">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+          Sync Scroll: ON
+        </div>
+<!-- Download Action -->
+<button class="h-8 px-space-sm rounded-lg bg-primary text-on-primary font-label-md text-label-md font-medium hover:bg-on-primary-fixed transition-colors flex items-center gap-1 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span class="hidden xl:inline">Download Translated PDF</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Document Summary Academic Card -->
+<section class="w-full px-space-lg pt-space-md">
+<div class="w-full rounded-xl bg-surface-container-lowest p-space-md shadow-[0_2px_8px_rgba(0,0,0,0.03)] transition-all" id="summaryCard">
+<div class="flex items-start justify-between gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">auto_awesome</span>
+<h2 class="font-title-md text-title-md font-semibold text-on-surface tracking-tight">Executive Academic Abstract</h2>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Transformer Architecture</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-colors" onclick="navigator.clipboard.writeText(document.getElementById('summaryText').innerText)" type="button">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+            Copy Summary
+          </button>
+<button class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">quiz</span>
+            Generate Flashcards
+          </button>
+<button class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">bookmark_add</span>
+            Add to Notes
+          </button>
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" id="toggleSummaryBtn" type="button">
+<span class="material-symbols-outlined text-[18px]" id="summaryChevron">keyboard_arrow_up</span>
+</button>
+</div>
+</div>
+<p class="mt-space-xs font-body-sm text-body-sm text-on-surface-variant leading-relaxed max-w-6xl" id="summaryText">
+        This foundational paper introduces the Transformer, an architecture relying entirely on an attention mechanism to model dependencies between input and output without recurrent or convolutional neural networks. By employing Multi-Head Self-Attention and sinusoidal positional encodings, the model achieves unprecedented parallelizability in machine translation while setting state-of-the-art benchmarks on WMT 2014 English-to-German and English-to-French tasks.
+      </p>
+</div>
+</section>
+<!-- 3-Pane Resizable Academic Workspace -->
+<section class="w-full px-space-lg py-space-md grid grid-cols-12 gap-space-md items-start">
+<!-- Left Column: Collapsible Page Thumbnails (2 cols on desktop) -->
+<aside class="col-span-12 md:col-span-2 xl:col-span-2 flex flex-col gap-space-sm bg-surface-container-lowest p-space-sm rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.02)]" id="thumbnailCol">
+<div class="flex items-center justify-between px-space-xs pb-space-xs">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant font-semibold">Thumbnails</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">15 Pages</span>
+</div>
+<div class="flex flex-row md:flex-col gap-space-sm overflow-x-auto md:overflow-y-auto max-h-[760px] pr-0.5">
+<!-- Thumbnail 1 -->
+<div class="cursor-pointer group flex flex-col items-center gap-1 shrink-0 w-24 md:w-full">
+<div class="w-full aspect-[3/4] rounded-lg bg-surface-container-low p-2 shadow-sm group-hover:bg-surface-container transition-colors relative flex flex-col justify-between overflow-hidden">
+<div class="w-full space-y-1">
+<div class="w-3/4 h-1.5 bg-on-surface-variant/30 rounded"></div>
+<div class="w-1/2 h-1 bg-on-surface-variant/20 rounded"></div>
+</div>
+<div class="space-y-1">
+<div class="w-full h-1 bg-on-surface-variant/15 rounded"></div>
+<div class="w-full h-1 bg-on-surface-variant/15 rounded"></div>
+<div class="w-2/3 h-1 bg-on-surface-variant/15 rounded"></div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-on-surface font-medium">Page 1</span>
+</div>
+<!-- Thumbnail 2 -->
+<div class="cursor-pointer group flex flex-col items-center gap-1 shrink-0 w-24 md:w-full">
+<div class="w-full aspect-[3/4] rounded-lg bg-surface-container-low p-2 shadow-sm group-hover:bg-surface-container transition-colors relative flex flex-col justify-between overflow-hidden">
+<div class="w-full space-y-1">
+<div class="w-2/3 h-1.5 bg-on-surface-variant/30 rounded"></div>
+<div class="w-full h-1 bg-on-surface-variant/15 rounded"></div>
+</div>
+<div class="w-full h-10 bg-surface-container-high/60 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-outline text-[16px]">account_tree</span>
+</div>
+<div class="w-4/5 h-1 bg-on-surface-variant/15 rounded"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-on-surface font-medium">Page 2</span>
+</div>
+<!-- Thumbnail 3 -->
+<div class="cursor-pointer group flex flex-col items-center gap-1 shrink-0 w-24 md:w-full">
+<div class="w-full aspect-[3/4] rounded-lg bg-surface-container-low p-2 shadow-sm group-hover:bg-surface-container transition-colors relative flex flex-col justify-between overflow-hidden">
+<div class="w-full space-y-1">
+<div class="w-1/2 h-1 bg-on-surface-variant/20 rounded"></div>
+<div class="w-full h-1 bg-on-surface-variant/15 rounded"></div>
+</div>
+<div class="w-full h-14 bg-surface-container-high/60 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-outline text-[16px]">schema</span>
+</div>
+<div class="w-3/4 h-1 bg-on-surface-variant/15 rounded"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-on-surface font-medium">Page 3</span>
+</div>
+<!-- Thumbnail 4 (Active/Highlighted) -->
+<div class="cursor-pointer group flex flex-col items-center gap-1 shrink-0 w-24 md:w-full">
+<div class="w-full aspect-[3/4] rounded-lg bg-surface-container-lowest p-2 shadow-md ring-2 ring-primary relative flex flex-col justify-between overflow-hidden">
+<div class="flex items-center justify-between">
+<div class="w-2/3 h-1.5 bg-primary/70 rounded"></div>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+<div class="w-full h-10 bg-secondary-container/40 rounded flex items-center justify-center">
+<span class="font-label-sm text-label-sm text-on-secondary-fixed font-semibold">Eq. (1)</span>
+</div>
+<div class="space-y-1">
+<div class="w-full h-1 bg-primary/30 rounded"></div>
+<div class="w-4/5 h-1 bg-primary/30 rounded"></div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-bold">Page 4 (Current)</span>
+</div>
+<!-- Thumbnail 5 -->
+<div class="cursor-pointer group flex flex-col items-center gap-1 shrink-0 w-24 md:w-full">
+<div class="w-full aspect-[3/4] rounded-lg bg-surface-container-low p-2 shadow-sm group-hover:bg-surface-container transition-colors relative flex flex-col justify-between overflow-hidden">
+<div class="w-full space-y-1">
+<div class="w-3/5 h-1.5 bg-on-surface-variant/30 rounded"></div>
+<div class="w-full h-1 bg-on-surface-variant/15 rounded"></div>
+</div>
+<div class="w-full h-8 bg-surface-container-high/60 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-outline text-[16px]">bar_chart</span>
+</div>
+<div class="w-2/3 h-1 bg-on-surface-variant/15 rounded"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-on-surface font-medium">Page 5</span>
+</div>
+</div>
+</aside>
+<!-- Center Double-Canvas (Split Panes) -->
+<div class="col-span-12 md:col-span-10 xl:col-span-7 grid grid-cols-1 xl:grid-cols-2 gap-space-md relative" id="dualReadingCanvas">
+<!-- Middle-Left Pane (Original English) -->
+<article class="w-full bg-surface-container-lowest rounded-xl p-space-lg shadow-[0_2px_12px_rgba(0,0,0,0.03)] flex flex-col relative min-h-[760px]">
+<!-- Pane Header -->
+<div class="flex items-center justify-between pb-space-sm border-b border-surface-variant/50">
+<div class="flex items-center gap-space-xs">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm font-semibold uppercase tracking-wider text-on-surface">Original English</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">ArXiv:1706.03762v7</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<button class="w-7 h-7 flex items-center justify-center rounded hover:bg-surface-container-low hover:text-on-surface transition-colors" title="Copy raw text" type="button">
+<span class="material-symbols-outlined text-[16px]">copy_all</span>
+</button>
+<button class="w-7 h-7 flex items-center justify-center rounded hover:bg-surface-container-low hover:text-on-surface transition-colors" title="Bookmark section" type="button">
+<span class="material-symbols-outlined text-[16px]">bookmark_border</span>
+</button>
+</div>
+</div>
+<!-- Academic Document Body -->
+<div class="mt-space-md flex flex-col font-body-md text-body-md text-on-surface leading-relaxed select-text space-y-4">
+<div class="flex items-baseline justify-between">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface">3.2 Attention</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest font-mono">[SECTION 03.2]</span>
+</div>
+<h4 class="font-title-md text-title-md font-medium text-on-surface">3.2.1 Scaled Dot-Product Attention</h4>
+<p>
+            An attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors. The output is computed as a weighted sum of the values, where the weight assigned to each value is computed by a compatibility function of the query with the corresponding key.
+          </p>
+<!-- LaTeX Style Equation Box -->
+<div class="my-space-md p-space-md rounded-lg bg-surface-container-low shadow-inner flex flex-col items-center justify-center text-center">
+<div class="font-mono text-[15px] font-semibold text-on-surface tracking-wide">
+              Attention(Q, K, V) = softmax(<span class="inline-flex flex-col items-center align-middle mx-1"><span class="border-b border-on-surface px-1 pb-0.5">Q K<sup>T</sup></span><span class="text-xs pt-0.5">√d<sub>k</sub></span></span>) V
+            </div>
+<span class="mt-space-xs font-label-sm text-label-sm text-on-surface-variant font-mono">(Equation 1)</span>
+</div>
+<p>
+            We compute the attention function on a set of queries simultaneously, packed together into a matrix <span class="font-mono font-medium">Q</span>. The keys and values are also packed together into matrices <span class="font-mono font-medium">K</span> and <span class="font-mono font-medium">V</span>.
+          </p>
+<!-- Highlighted Passage & Context Trigger Target -->
+<div class="relative group/highlight p-2 rounded-lg bg-secondary-container/40">
+<p class="font-medium text-on-surface">
+              "<mark class="bg-secondary-container text-on-surface font-semibold rounded px-1">We suspect that for large values of d<sub>k</sub>, the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients.</mark>"
+            </p>
+<div class="mt-2 flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-on-secondary-container font-mono">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Active selection • 26 words
+              </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Hovered for alternative phrasing</span>
+</div>
+</div>
+<p>
+            To counteract this effect, we scale the dot products by <span class="font-mono text-xs bg-surface-container px-1 py-0.5 rounded">1/√d<sub>k</sub></span>. To illustrate why the dot products get large, assume that the components of <span class="font-mono">q</span> and <span class="font-mono">k</span> are independent random variables with mean 0 and variance 1. Then their dot product has mean 0 and variance <span class="font-mono">d<sub>k</sub></span>.
+          </p>
+<!-- Margin Annotation Sticky Pill -->
+<div class="mt-space-md p-space-sm rounded-lg bg-surface-container flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px] mt-0.5">sticky_note_2</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface uppercase tracking-wider">Exam Revision Note • Prof. Harrison</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Crucial exam concept for why 1/√d<sub>k</sub> scaling factor is applied: eliminates vanishing gradients in high-dimensional softmax computation.</p>
+</div>
+</div>
+</div>
+</article>
+<!-- Middle-Right Pane (Translated Vietnamese) -->
+<article class="w-full bg-surface-container-lowest rounded-xl p-space-lg shadow-[0_2px_12px_rgba(0,0,0,0.03)] flex flex-col relative min-h-[760px]">
+<!-- Pane Header -->
+<div class="flex items-center justify-between pb-space-sm border-b border-surface-variant/50">
+<div class="flex items-center gap-space-xs">
+<span class="px-2 py-0.5 rounded bg-primary text-on-primary font-label-sm text-label-sm font-semibold uppercase tracking-wider">Bản dịch Tiếng Việt</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Học thuật (Toán & AI)</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<button class="w-7 h-7 flex items-center justify-center rounded hover:bg-surface-container-low hover:text-on-surface transition-colors" title="Sao chép toàn bộ bản dịch" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+<button class="w-7 h-7 flex items-center justify-center rounded hover:bg-surface-container-low hover:text-on-surface transition-colors" title="Báo lỗi dịch thuật" type="button">
+<span class="material-symbols-outlined text-[16px]">flag</span>
+</button>
+</div>
+</div>
+<!-- Academic Document Body (Vietnamese) -->
+<div class="mt-space-md flex flex-col font-body-md text-body-md text-on-surface leading-relaxed select-text space-y-4">
+<div class="flex items-baseline justify-between">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface">Mục 3.2 Cơ chế Attention</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest font-mono">[PHẦN 03.2]</span>
+</div>
+<h4 class="font-title-md text-title-md font-medium text-on-surface">3.2.1 Scaled Dot-Product Attention</h4>
+<p>
+            Hàm attention có thể được miêu tả như sự ánh xạ một truy vấn (query) và một tập các cặp khóa-giá trị (key-value) tới một đầu ra, trong đó query, key, value và output đều là các vector. Đầu ra được tính toán dưới dạng tổng có trọng số của các value, trong đó trọng số gán cho mỗi value được tính bởi hàm tương thích giữa query với key tương ứng.
+          </p>
+<!-- LaTeX Style Equation Box (Identical Notations) -->
+<div class="my-space-md p-space-md rounded-lg bg-surface-container-low shadow-inner flex flex-col items-center justify-center text-center">
+<div class="font-mono text-[15px] font-semibold text-on-surface tracking-wide">
+              Attention(Q, K, V) = softmax(<span class="inline-flex flex-col items-center align-middle mx-1"><span class="border-b border-on-surface px-1 pb-0.5">Q K<sup>T</sup></span><span class="text-xs pt-0.5">√d<sub>k</sub></span></span>) V
+            </div>
+<span class="mt-space-xs font-label-sm text-label-sm text-on-surface-variant font-mono">(Phương trình 1)</span>
+</div>
+<p>
+            Chúng tôi tính toán hàm attention đồng thời trên một tập hợp các truy vấn, được xếp cùng nhau thành ma trận <span class="font-mono font-medium">Q</span>. Các khóa và giá trị cũng được xếp cùng nhau vào các ma trận <span class="font-mono font-medium">K</span> và <span class="font-mono font-medium">V</span>.
+          </p>
+<!-- Vietnamese Active Corresponding Section -->
+<div class="relative p-2 rounded-lg bg-secondary-container/40">
+<p class="font-medium text-on-surface">
+              "<mark class="bg-secondary-container text-on-surface font-semibold rounded px-1" id="translatedPassageTarget">Chúng tôi nghi ngờ rằng đối với các giá trị lớn của d<sub>k</sub>, tích vô hướng sẽ tăng lên rất nhiều về độ lớn, đẩy hàm softmax vào các vùng có gradient cực kỳ nhỏ.</mark>"
+            </p>
+<div class="mt-2 flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-on-secondary-container font-mono">
+<span class="material-symbols-outlined text-[13px]">translate</span>
+                Khớp ngữ nghĩa 98.4%
+              </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Bản dịch hiện tại</span>
+</div>
+</div>
+<p>
+            Để triệt tiêu hiệu ứng bất lợi này, chúng tôi chia tỷ lệ các tích vô hướng theo hệ số <span class="font-mono text-xs bg-surface-container px-1 py-0.5 rounded">1/√d<sub>k</sub></span>. Nhằm giải thích nguyên do tích vô hướng nhận giá trị lớn, giả định rằng các thành phần của <span class="font-mono">q</span> và <span class="font-mono">k</span> là các biến ngẫu nhiên độc lập có kỳ vọng bằng 0 và phương sai bằng 1. Khi đó tích vô hướng của chúng có kỳ vọng bằng 0 và phương sai bằng <span class="font-mono">d<sub>k</sub></span>.
+          </p>
+<!-- Synchronized Reference Pill -->
+<div class="mt-space-md p-space-sm rounded-lg bg-surface-container flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px] mt-0.5">sync_alt</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-semibold text-on-surface uppercase tracking-wider">Ghi chú đối chiếu tự động</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Thuật ngữ "Scaled Dot-Product" được chuẩn hóa theo từ điển Học thuật Trí tuệ Nhân tạo VAST.</p>
+</div>
+</div>
+</div>
+</article>
+<!-- Retranslation Comparison Popover & Contextual Floating Toolbar (Docked over middle area) -->
+<div class="absolute z-30 left-6 right-6 top-[370px] bg-surface-container-lowest rounded-xl shadow-[0_12px_36px_rgba(0,0,0,0.12)] p-space-md flex flex-col gap-space-sm transition-all" id="retranslatePopover">
+<!-- Floating Contextual Toolbar -->
+<div class="flex items-center justify-between pb-space-xs border-b border-surface-variant flex-wrap gap-2">
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm font-medium flex items-center gap-1 hover:bg-on-primary-fixed transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">g_translate</span>
+              Retranslate
+            </button>
+<button class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">ink_highlighter</span>
+              Highlight
+            </button>
+<button class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">edit_note</span>
+              Add Note
+            </button>
+<button class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">neurology</span>
+              Explain with AI
+            </button>
+<button class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">forum</span>
+              Discuss with AI
+            </button>
+<button class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+              Copy
+            </button>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">Selected: §3.2 Line 18</span>
+</div>
+<!-- Comparison Header -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">sync</span>
+<span class="font-title-md text-title-md font-semibold text-on-surface">Retranslate Passage Comparison</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm font-mono">Academic Engine v2.4</span>
+</div>
+<!-- Two Proposed Options Comparison Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-sm">
+<!-- Current Option -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm font-semibold uppercase text-on-surface-variant tracking-wider">Current Translation</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Default</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface leading-relaxed">
+                "Chúng tôi nghi ngờ rằng đối với các giá trị lớn của d_k, tích vô hướng sẽ tăng lên rất nhiều về độ lớn, đẩy hàm softmax vào các vùng có gradient cực kỳ nhỏ."
+              </p>
+</div>
+<span class="mt-2 text-label-sm font-label-sm text-on-surface-variant italic">Giọng văn tổng quan</span>
+</div>
+<!-- Alternative Option (Targeted for mathematical precision) -->
+<div class="p-space-sm rounded-lg bg-secondary-container/30 ring-1 ring-primary flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm font-semibold uppercase text-on-secondary-fixed tracking-wider">Proposed Alternative</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-surface-container-lowest font-label-sm text-label-sm text-on-surface font-semibold shadow-xs">Recommended</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface font-medium leading-relaxed">
+                "Chúng tôi phỏng đoán rằng với các giá trị d_k lớn, tích vô hướng sẽ tăng mạnh về mặt biên độ, khiến hàm softmax bị đẩy vào các vùng có đạo hàm cực kỳ triệt tiêu."
+              </p>
+</div>
+<span class="mt-2 text-label-sm font-label-sm text-on-secondary-fixed-variant italic">Chuẩn hóa học thuật toán học sâu ("đạo hàm cực kỳ triệt tiêu")</span>
+</div>
+</div>
+<!-- Popover Actions -->
+<div class="flex items-center justify-end gap-space-xs pt-space-xs">
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-medium transition-colors" onclick="document.getElementById('retranslatePopover').classList.add('hidden')" type="button">
+            Dismiss
+          </button>
+<button class="px-space-md py-1.5 rounded-lg bg-primary hover:bg-on-primary-fixed text-on-primary font-label-md text-label-md font-semibold transition-colors flex items-center gap-1 shadow-sm" onclick="applyAlternativeTranslation()" type="button">
+<span class="material-symbols-outlined text-[16px]">check</span>
+            Accept Alternative
+          </button>
+</div>
+</div>
+</div>
+<!-- Right Column: Collapsible AI Assistant Panel (3 cols on desktop) -->
+<aside class="col-span-12 xl:col-span-3 flex flex-col gap-space-sm bg-surface-container-lowest rounded-xl p-space-md shadow-[0_2px_12px_rgba(0,0,0,0.03)] min-h-[760px]" id="aiAssistantCol">
+<!-- Panel Header -->
+<div class="flex items-center justify-between pb-space-xs border-b border-surface-variant/50">
+<div class="flex items-center gap-space-xs">
+<div class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></div>
+<h3 class="font-title-md text-title-md font-semibold text-on-surface">AI Learning Assistant</h3>
+</div>
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" title="Settings" type="button">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+<!-- Scope Pill -->
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-1.5 truncate">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">description</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface truncate">Attention_Is_All_You_Need.pdf (p. 4)</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant px-1.5 py-0.5 rounded bg-surface-container">Strict Grounding</span>
+</div>
+<!-- Compact Context Prompt Callout -->
+<div class="p-space-sm rounded-lg bg-surface-container flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0">help_center</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ask anything about this document or highlighted text. External hallucination filter active.</p>
+</div>
+<!-- Grounded Q&A Chat Feed -->
+<div class="flex-1 flex flex-col gap-space-sm overflow-y-auto pr-1">
+<!-- User Query Bubble -->
+<div class="flex flex-col items-end">
+<div class="max-w-[90%] p-space-sm rounded-2xl rounded-tr-xs bg-primary text-on-primary">
+<p class="font-body-sm text-body-sm leading-snug">Explain why scaling by 1/√d<sub>k</sub> prevents vanishing gradients.</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1 mr-1">11:42 AM</span>
+</div>
+<!-- Grounded Assistant Response -->
+<div class="flex flex-col items-start">
+<div class="max-w-[95%] p-space-sm rounded-2xl rounded-tl-xs bg-surface-container-low text-on-surface shadow-xs space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-on-surface-variant">StudySpace Engine</span>
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">verified</span>
+</div>
+<p class="font-body-sm text-body-sm leading-relaxed text-on-surface">
+              For large <span class="font-mono font-semibold">d<sub>k</sub></span>, dot products grow in magnitude because variance scales with <span class="font-mono font-semibold">d<sub>k</sub></span>. This pushes softmax into saturation where gradients approach zero.
+            </p>
+<!-- Clickable Citation Badge -->
+<div class="pt-1">
+<button class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-container hover:bg-surface-container-high transition-colors font-label-sm text-label-sm text-on-surface font-medium group" type="button">
+<span class="material-symbols-outlined text-primary text-[14px]">link</span>
+<span>p. 4, §3.2 Attention_Is_All_You_Need.pdf</span>
+<span class="material-symbols-outlined text-[12px] opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</button>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1 ml-1">Document Grounded</span>
+</div>
+<!-- Secondary Grounding Pill -->
+<div class="flex items-center justify-between px-space-xs py-1 rounded bg-surface-container-lowest">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span> External Knowledge Toggle
+          </span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface-variant">Disabled (Strict Paper Only)</span>
+</div>
+</div>
+<!-- Question Input Box Dock -->
+<div class="pt-space-xs">
+<form class="flex flex-col gap-1.5" onsubmit="event.preventDefault();">
+<div class="relative flex items-center">
+<input class="w-full h-10 pl-3 pr-10 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm placeholder:text-on-surface-variant focus:outline-none focus:bg-surface-container-lowest transition-colors shadow-inner" placeholder="Ask about this passage..." type="text"/>
+<button class="absolute right-1.5 w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center hover:bg-on-primary-fixed transition-colors" type="submit">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+</button>
+</div>
+<div class="flex items-center justify-between px-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Press Return to send</span>
+<div class="flex items-center gap-2">
+<button class="text-on-surface-variant hover:text-on-surface text-[12px] font-label-sm flex items-center gap-0.5" type="button">
+<span class="material-symbols-outlined text-[13px]">mic</span> Voice
+              </button>
+<button class="text-on-surface-variant hover:text-on-surface text-[12px] font-label-sm flex items-center gap-0.5" type="button">
+<span class="material-symbols-outlined text-[13px]">attach_file</span> Attach
+              </button>
+</div>
+</div>
+</form>
+</div>
+</aside>
+</section>
+</div>
+<script>
+  // Dynamic UI Interactions
+  const toggleThumbnailsBtn = document.getElementById('toggleThumbnailsBtn');
+  const thumbnailCol = document.getElementById('thumbnailCol');
+  const toggleFocusBtn = document.getElementById('toggleFocusBtn');
+  const aiAssistantCol = document.getElementById('aiAssistantCol');
+  const dualReadingCanvas = document.getElementById('dualReadingCanvas');
+  const toggleSummaryBtn = document.getElementById('toggleSummaryBtn');
+  const summaryText = document.getElementById('summaryText');
+  const summaryChevron = document.getElementById('summaryChevron');
+
+  if (toggleThumbnailsBtn && thumbnailCol) {
+    toggleThumbnailsBtn.addEventListener('click', () => {
+      thumbnailCol.classList.toggle('hidden');
+    });
+  }
+
+  if (toggleFocusBtn && aiAssistantCol && thumbnailCol) {
+    toggleFocusBtn.addEventListener('click', () => {
+      const isAssistantHidden = aiAssistantCol.classList.contains('hidden');
+      if (isAssistantHidden) {
+        aiAssistantCol.classList.remove('hidden');
+        thumbnailCol.classList.remove('hidden');
+        dualReadingCanvas.className = "col-span-12 md:col-span-10 xl:col-span-7 grid grid-cols-1 xl:grid-cols-2 gap-space-md relative";
+      } else {
+        aiAssistantCol.classList.add('hidden');
+        thumbnailCol.classList.add('hidden');
+        dualReadingCanvas.className = "col-span-12 grid grid-cols-1 xl:grid-cols-2 gap-space-md relative";
+      }
+    });
+  }
+
+  if (toggleSummaryBtn && summaryText && summaryChevron) {
+    toggleSummaryBtn.addEventListener('click', () => {
+      summaryText.classList.toggle('hidden');
+      if (summaryText.classList.contains('hidden')) {
+        summaryChevron.innerText = 'keyboard_arrow_down';
+      } else {
+        summaryChevron.innerText = 'keyboard_arrow_up';
+      }
+    });
+  }
+
+  function applyAlternativeTranslation() {
+    const target = document.getElementById('translatedPassageTarget');
+    const popover = document.getElementById('retranslatePopover');
+    if (target) {
+      target.innerText = "Chúng tôi phỏng đoán rằng với các giá trị d_k lớn, tích vô hướng sẽ tăng mạnh về mặt biên độ, khiến hàm softmax bị đẩy vào các vùng có đạo hàm cực kỳ triệt tiêu.";
+    }
+    if (popover) {
+      popover.classList.add('hidden');
+    }
+  }
+</script></main><footer class="w-full bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] py-space-md"><div class="w-full px-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-sm font-label-md text-label-md text-on-surface-variant"><span>StudySpace Academic Engine © 2025</span><div class="flex items-center gap-space-md"><a class="hover:text-on-surface transition-colors" href="#">Privacy Policy</a><a class="hover:text-on-surface transition-colors" href="#">Citation Standards</a><a class="hover:text-on-surface transition-colors" href="#">Keyboard Shortcuts</a></div></div></footer></body></html>

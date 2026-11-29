@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {"darkMode":"class","theme":{"extend":{"colors":{"tertiary-fixed":"#e2dfff","on-surface-variant":"#47464b","surface":"#f9f9fa","on-secondary-fixed":"#1a1b22","surface-bright":"#f9f9fa","primary-container":"#1b1b1e","background":"#f9f9fa","surface-container-highest":"#e2e2e3","surface-tint":"#5f5e61","primary-fixed":"#e4e1e6","on-tertiary":"#ffffff","error-container":"#ffdad6","on-secondary":"#ffffff","on-primary-fixed-variant":"#47464a","inverse-on-surface":"#f0f1f2","surface-container":"#eeeeef","on-secondary-fixed-variant":"#46464e","primary":"#000000","tertiary-fixed-dim":"#c3c0ff","surface-container-lowest":"#ffffff","surface-variant":"#e2e2e3","outline-variant":"#c8c5cb","secondary-fixed-dim":"#c6c5cf","tertiary-container":"#0f0069","on-primary-fixed":"#1b1b1e","on-primary":"#ffffff","tertiary":"#000000","on-error":"#ffffff","surface-dim":"#dadadb","outline":"#77767b","on-background":"#1a1c1d","inverse-primary":"#c8c5ca","error":"#ba1a1a","primary-fixed-dim":"#c8c5ca","on-tertiary-fixed":"#0f0069","secondary-container":"#e3e1ec","surface-container-low":"#f3f3f4","on-primary-container":"#858387","on-error-container":"#93000a","secondary":"#5d5e66","on-tertiary-fixed-variant":"#3323cc","on-surface":"#1a1c1d","inverse-surface":"#2f3132","on-tertiary-container":"#7671ff","secondary-fixed":"#e3e1ec","surface-container-high":"#e8e8e9","on-secondary-container":"#63646c"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xl":"2rem","margin":"2rem","space-lg":"1.5rem","gutter":"1.5rem","space-md":"1rem","space-xs":"0.25rem","space-sm":"0.5rem"},"fontFamily":{"headline-lg":["Inter"],"headline-sm":["Inter"],"headline-md":["Inter"],"body-sm":["Inter"],"headline-lg-mobile":["Inter"],"label-sm":["Inter"],"label-md":["Inter"],"body-md":["Inter"],"body-lg":["Inter"],"title-md":["Inter"],"title-lg":["Inter"]},"fontSize":{"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"500"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"22px","letterSpacing":"0em","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"26px","letterSpacing":"0em","fontWeight":"400"}],"title-md":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"500"}],"title-lg":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"500"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[20px]">auto_stories</span></div><span class="font-title-lg text-title-lg text-on-surface tracking-tight font-semibold">StudySpace</span></div><nav class="hidden md:flex items-center gap-space-lg" data-active-classes="text-on-surface font-title-md"><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="features" href="#">Features</a><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="curriculum" href="#">Curriculum</a><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="translations" href="#">Translation Workspace</a><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="pricing" href="#">Pricing</a></nav><div class="flex items-center gap-space-md"><div class="flex items-center bg-surface-container rounded-lg p-space-xs"><button class="px-space-sm py-0.5 rounded font-label-md text-label-md bg-surface-container-lowest text-on-surface shadow-[0_1px_4px_rgba(0,0,0,0.04)]" type="button">EN</button><button class="px-space-sm py-0.5 rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface" type="button">VI</button></div><button aria-label="Toggle theme" class="w-9 h-9 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">dark_mode</span></button><a class="font-title-md text-title-md text-on-surface-variant hover:text-on-surface px-space-sm py-2 transition-colors" data-path="sign-in" href="#">Sign In</a><a class="font-title-md text-title-md bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container px-space-md py-2 rounded-lg transition-colors" data-path="get-started" href="#">Get Started</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- Minimalist Hero Section -->
+<section class="w-full px-margin py-space-xl md:py-24 bg-surface max-w-7xl mx-auto">
+<div class="flex flex-col max-w-4xl">
+
+<h1 class="font-headline-lg text-headline-lg md:text-[52px] md:leading-[60px] text-on-surface tracking-tight mb-space-md font-semibold">
+        Learn without language barriers.
+      </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-space-xl max-w-3xl">
+        Transform complex foreign-language academic papers, slides, and research into high-fidelity bilingual study spaces with grounded AI explanations, interactive practice, and feasibility-checked study plans.
+      </p>
+<div class="flex flex-wrap items-center gap-space-md">
+<a class="px-space-lg py-3 rounded bg-primary text-on-primary font-title-md text-title-md hover:bg-neutral-800 transition-all flex items-center gap-space-xs shadow-sm" href="#workspace">
+<span>Get Started Free</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="px-space-lg py-3 rounded bg-surface-container-lowest text-on-surface font-title-md text-title-md hover:bg-surface-container transition-all flex items-center gap-space-xs shadow-sm" href="#resources">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">library_books</span>
+<span>Explore Public Resources</span>
+</a>
+</div>
+<!-- Quick Telemetry Bar -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-md mt-space-xl pt-space-md text-on-surface-variant">
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface">99.4%</div>
+<div class="font-label-sm text-label-sm mt-0.5">LaTeX Equation Retention</div>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface">&lt; 140ms</div>
+<div class="font-label-sm text-label-sm mt-0.5">Dual-Pane Sync Latency</div>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface">100%</div>
+<div class="font-label-sm text-label-sm mt-0.5">Line-Grounded Citations</div>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface">Zero</div>
+<div class="font-label-sm text-label-sm mt-0.5">Hallucinated References</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Authentic UI Preview Component: Dual-Pane Academic Reader -->
+<section class="w-full px-margin pb-space-xl max-w-7xl mx-auto" id="workspace">
+<div class="bg-surface-container-lowest rounded-xl shadow-md overflow-hidden">
+<!-- Workspace Top Control Strip -->
+<div class="px-space-md py-space-sm bg-surface-container-low flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">description</span>
+<span class="font-label-md text-label-md font-medium text-on-surface">Vaswani_et_al_2017_Attention_Is_All_You_Need.pdf</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-[10px]">SECTION 3.2</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+
+<div class="h-3 w-[1px] bg-surface-container-highest mx-1"></div>
+
+<div class="h-3 w-[1px] bg-surface-container-highest mx-1"></div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-on-surface">Zoom: 100%</span>
+</div>
+</div>
+<!-- Split Layout & Assistant Drawer -->
+<div class="grid grid-cols-1 lg:grid-cols-12 min-h-[580px]">
+<!-- Left Pane: Source Text (EN) -->
+<div class="lg:col-span-5 p-space-lg bg-surface-container-lowest flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Source • English (Original)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Page 4 • Paragraph 3</span>
+</div>
+<div class="space-y-space-md font-body-md text-body-md text-on-surface leading-relaxed select-text">
+<p>
+                An attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors. The output is computed as a weighted sum of the values, where the weight assigned to each value is computed by a compatibility function of the query with the corresponding key.
+              </p>
+<!-- Formula Block -->
+<div class="p-space-md bg-surface-container-low rounded-lg text-center font-mono text-[13px] tracking-tight my-space-md shadow-sm">
+                Attention(Q, K, V) = softmax( (Q K<sup>T</sup>) / √d<sub>k</sub> ) V
+              </div>
+<p class="p-2 rounded bg-tertiary-fixed/30 text-on-surface transition-colors">
+                We compute the attention function on a set of queries simultaneously, packed together into a matrix Q. The keys and values are also packed into matrices K and V.
+              </p>
+</div>
+</div>
+
+</div>
+<!-- Middle Pane: Academic Target Text (VI) -->
+<div class="lg:col-span-4 p-space-lg bg-surface-container-lowest flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Target • Tiếng Việt (Học thuật)</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">Grounded</span>
+</div>
+<div class="space-y-space-md font-body-md text-body-md text-on-surface leading-relaxed select-text">
+<p>
+                Một hàm attention có thể được mô tả như một phép ánh xạ từ một query và một tập hợp các cặp key-value đến một output, trong đó query, keys, values và output đều là các vector. Output được tính toán dưới dạng tổng có trọng số của các values, trong đó trọng số gán cho mỗi value được xác định bằng một hàm tương thích giữa query với key tương ứng.
+              </p>
+<!-- Formula Mirror -->
+<div class="p-space-md bg-surface-container-low rounded-lg text-center font-mono text-[13px] tracking-tight my-space-md shadow-sm">
+                Attention(Q, K, V) = softmax( (Q K<sup>T</sup>) / √d<sub>k</sub> ) V
+              </div>
+<p class="p-2 rounded bg-tertiary-fixed/30 text-on-surface transition-colors">
+                Chúng tôi tính toán hàm attention đồng thời trên một tập hợp các queries được gom lại thành ma trận Q. Các keys và values cũng được gom tương tự vào các ma trận K và V.
+              </p>
+</div>
+</div>
+
+</div>
+<!-- Right Pane: Grounded AI Assistant & Context Inspector -->
+<div class="lg:col-span-3 p-space-md bg-surface-container-low flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-space-xs mb-space-md text-on-surface font-title-md text-title-md">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+<span>Grounded Assistant</span>
+</div>
+<!-- Context Inspector Card -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm mb-space-md">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-sm text-label-sm uppercase tracking-wide text-on-surface-variant font-semibold">Active Selection</span>
+<span class="font-label-sm text-[11px] px-1.5 py-0.5 rounded bg-surface-container text-on-surface">Ref [3.2.1]</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface font-medium leading-snug">
+                Why scale by √d<sub>k</sub> in dot-product attention?
+              </p>
+<div class="mt-2 text-on-surface-variant font-body-sm text-body-sm leading-normal">
+                To prevent softmax from entering regions with extremely small gradients when d<sub>k</sub> is large (magnitude pushes softmax into saturation).
+              </div>
+<div class="mt-space-sm pt-space-xs flex items-center gap-1 text-[11px] text-on-surface-variant font-mono">
+<span class="material-symbols-outlined text-[14px]">link</span>
+<span>Vaswani et al., Section 3.2.1, Line 12</span>
+</div>
+</div>
+<!-- Alternative Retranslations Selector -->
+<div class="space-y-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Terminology Context</span>
+<div class="p-2 rounded bg-surface-container-lowest text-body-sm text-body-sm flex justify-between items-center shadow-sm">
+<div>
+<div class="font-medium text-on-surface">Compatibility function</div>
+<div class="text-on-surface-variant text-[11px]">Hàm tương thích (Toán học / Học máy)</div>
+</div>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Quick Action Bar -->
+<div class="pt-space-md">
+<button class="w-full py-2 rounded bg-primary text-on-primary font-label-md text-label-md hover:bg-neutral-800 transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">quiz</span>
+<span>Generate 3 Practice Questions</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Concise 5-Step Learning Workflow Section -->
+<section class="w-full px-margin py-space-xl bg-surface-container-low">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-xl gap-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant font-semibold">Workflow Engine</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-1">Five steps from foreign source to exam readiness.</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+          A disciplined, reproducible loop engineered around cognitive science principles and automated translation validation.
+        </p>
+</div>
+<!-- 5-Step Horizontal Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md">
+<!-- Step 1 -->
+<div class="p-space-lg bg-surface-container-lowest rounded-xl flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-mono text-label-sm text-on-surface-variant font-semibold">01</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface">upload_file</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold mb-space-xs">Import</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              PDF, PPTX, DOCX, and high-resolution scans. Structural hierarchy, multi-column tables, and LaTeX equations are isolated and maintained.
+            </p>
+</div>
+<div class="mt-space-lg pt-space-sm font-label-sm text-label-sm text-on-surface-variant">
+            Format Preservation ≥ 99%
+          </div>
+</div>
+<!-- Step 2 -->
+<div class="p-space-lg bg-surface-container-lowest rounded-xl flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-mono text-label-sm text-on-surface-variant font-semibold">02</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface">translate</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold mb-space-xs">Translate</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Dual-pane synchronized academic translation engine. Mathematical formulas and code blocks remain completely unmutated.
+            </p>
+</div>
+<div class="mt-space-lg pt-space-sm font-label-sm text-label-sm text-on-surface-variant">
+            Domain-Specific Lexicons
+          </div>
+</div>
+<!-- Step 3 -->
+<div class="p-space-lg bg-surface-container-lowest rounded-xl flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-mono text-label-sm text-on-surface-variant font-semibold">03</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface">psychology_alt</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold mb-space-xs">Understand</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Grounded AI assistant with exact line-level references. Inquire about theorems, derive proofs, or compare nuanced terminology.
+            </p>
+</div>
+<div class="mt-space-lg pt-space-sm font-label-sm text-label-sm text-on-surface-variant">
+            Direct Line-Level Grounding
+          </div>
+</div>
+<!-- Step 4 -->
+<div class="p-space-lg bg-surface-container-lowest rounded-xl flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-mono text-label-sm text-on-surface-variant font-semibold">04</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface">quiz</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold mb-space-xs">Practice</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Synthesize active recall drills, conceptual MCQs, and open-ended verification rubrics directly derived from source materials.
+            </p>
+</div>
+<div class="mt-space-lg pt-space-sm font-label-sm text-label-sm text-on-surface-variant">
+            Cognitive Diagnostics
+          </div>
+</div>
+<!-- Step 5 -->
+<div class="p-space-lg bg-surface-container-lowest rounded-xl flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-mono text-label-sm text-on-surface-variant font-semibold">05</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface">calendar_month</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-semibold mb-space-xs">Plan</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Feasibility-checked review calendar balancing daily reading bandwidth against examination and submission deadlines.
+            </p>
+</div>
+<div class="mt-space-lg pt-space-sm font-label-sm text-label-sm text-on-surface-variant">
+            Workload Balancing Engine
+          </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Key Academic Features Grid (4 Cards) -->
+<section class="w-full px-margin py-space-xl max-w-7xl mx-auto">
+<div class="max-w-2xl mb-space-xl">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant font-semibold">Architecture</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-1">Rigorous standards for university-grade study.</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Card 1 -->
+<div class="p-space-xl bg-surface-container-lowest rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center mb-space-md text-on-surface">
+<span class="material-symbols-outlined text-[22px]">data_object</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-sm">
+            Document Structure &amp; Formula Preservation
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Multi-column academic layouts, complex inline matrices, subfigures, and formal bibliographic citation indexes remain perfectly aligned across panes. The dual reader preserves reading flow without broken formula artifacts.
+          </p>
+</div>
+<div class="mt-space-lg pt-space-md flex items-center gap-space-md font-mono text-label-sm text-on-surface-variant">
+<span>LaTeX syntax verified</span>
+<span>•</span>
+<span>Matrix parity check: OK</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="p-space-xl bg-surface-container-lowest rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center mb-space-md text-on-surface">
+<span class="material-symbols-outlined text-[22px]">fact_check</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-sm">
+            Zero-Hallucination AI Grounding
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Every explanatory paragraph, summary, and definition generated by the assistant is strictly anchored to line numbers and slide coordinates. Clicking any citation instantly refocuses both panes to the primary source snippet.
+          </p>
+</div>
+<div class="mt-space-lg pt-space-md flex items-center gap-space-md font-mono text-label-sm text-on-surface-variant">
+<span>Deterministic retrieval</span>
+<span>•</span>
+<span>Provenance transparency</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="p-space-xl bg-surface-container-lowest rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center mb-space-md text-on-surface">
+<span class="material-symbols-outlined text-[22px]">troubleshoot</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-sm">
+            Knowledge Gap Diagnostics
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Practice questions evaluate conceptual mastery, not rote memorization. Missed questions produce an automated forensic diagnostic identifying precisely where your conceptual chain broke down in the source text.
+          </p>
+</div>
+<div class="mt-space-lg pt-space-md flex items-center gap-space-md font-mono text-label-sm text-on-surface-variant">
+<span>Targeted remedial loops</span>
+<span>•</span>
+<span>Concept node mapping</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="p-space-xl bg-surface-container-lowest rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center mb-space-md text-on-surface">
+<span class="material-symbols-outlined text-[22px]">speed</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-sm">
+            Adaptive Workload Feasibility
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            StudySpace calculates token density, paper difficulty, and your personal reading pace to produce realistic completion schedules. If your target timeline is mathematically unfeasible, it alerts you before deadlines compound.
+          </p>
+</div>
+<div class="mt-space-lg pt-space-md flex items-center gap-space-md font-mono text-label-sm text-on-surface-variant">
+<span>Pace telemetry</span>
+<span>•</span>
+<span>Capacity overload warning</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Editorial Research Discipline Section -->
+<section class="w-full px-margin py-space-xl bg-surface-container-low" id="resources">
+<div class="max-w-7xl mx-auto">
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col md:flex-row items-center justify-between gap-space-xl">
+<div class="max-w-2xl">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant font-semibold">Integrity By Design</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-1 mb-space-sm">
+            Built for scholars, researchers, and university courses.
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            StudySpace operates as a cognitive amplifier, not an essay generator. Our workspaces are engineered to satisfy strict academic honor codes by preserving source authorship, generating transparent citations, and encouraging deep active reading.
+          </p>
+</div>
+<div class="flex flex-col sm:flex-row gap-space-md w-full md:w-auto shrink-0">
+<a class="px-space-md py-2.5 rounded bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors text-center" href="#">
+            Review Honor Code Policy
+          </a>
+<a class="px-space-md py-2.5 rounded bg-primary text-on-primary font-label-md text-label-md hover:bg-neutral-800 transition-colors text-center" href="#">
+            Faculty &amp; Institution Access
+          </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom CTA Banner -->
+<section class="w-full px-margin py-space-xl max-w-7xl mx-auto">
+<div class="bg-primary text-on-primary rounded-xl p-space-xl md:p-16 flex flex-col items-center text-center shadow-lg">
+<h2 class="font-headline-lg text-headline-lg md:text-[40px] md:leading-[48px] font-semibold max-w-2xl tracking-tight mb-space-sm">
+        Start accelerating your academic research and coursework.
+      </h2>
+<p class="font-body-lg text-body-lg text-on-primary-container max-w-xl mb-space-xl">
+        Import your first paper or lecture deck. Compare translations side-by-side with verified mathematical formulas in seconds.
+      </p>
+<div class="flex flex-wrap items-center justify-center gap-space-md">
+<a class="px-space-xl py-3 rounded bg-surface-container-lowest text-primary font-title-md text-title-md hover:bg-surface-container transition-all shadow-sm" href="#">
+          Create Workspace Now
+        </a>
+<a class="px-space-lg py-3 rounded bg-neutral-900 text-on-primary font-title-md text-title-md hover:bg-neutral-800 transition-all flex items-center gap-space-xs" href="#workspace">
+<span>View Interactive Demo</span>
+</a>
+</div>
+<div class="mt-space-lg text-on-primary-container font-label-sm text-label-sm">
+        No payment method required • Free standard tier for individual students &amp; researchers
+      </div>
+</div>
+</section>
+<!-- Minimal Academic Meta-Footer Extension -->
+<section class="w-full px-margin py-space-md bg-surface border-t-0 text-on-surface-variant font-label-sm text-label-sm max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row items-center justify-between gap-space-md py-space-sm">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Academic Integrity Compliant</span>
+</div>
+<span>•</span>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+<span>APA / IEEE / Chicago Citation Engine</span>
+</div>
+</div>
+<div class="flex items-center gap-space-lg">
+<span class="hover:text-on-surface cursor-pointer">Citation Standards</span>
+<span class="hover:text-on-surface cursor-pointer">Export Formats (.bib, .md)</span>
+<span class="hover:text-on-surface cursor-pointer">Latency Telemetry (US-East: 24ms)</span>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-surface-container-lowest py-space-xl shadow-[0_-1px_8px_rgba(0,0,0,0.02)]"><div class="w-full px-margin flex flex-col md:flex-row items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><div class="w-6 h-6 rounded bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[16px]">auto_stories</span></div><span class="font-title-md text-title-md text-on-surface font-semibold">StudySpace</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 StudySpace Academic Platform. Focused Intelligence.</p><div class="flex items-center gap-space-md"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="terms-of-service" href="#">Terms of Service</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="academic-integrity" href="#">Academic Integrity</a></div></div></footer></body></html>

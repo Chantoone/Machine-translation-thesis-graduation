@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>StudySpace</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-secondary-fixed":"#1a1b22","surface-dim":"#dadadb","surface-container-high":"#e8e8e9","primary-container":"#1b1b1e","on-error-container":"#93000a","surface-tint":"#5f5e61","surface-bright":"#f9f9fa","error":"#ba1a1a","primary-fixed-dim":"#c8c5ca","surface-container":"#eeeeef","on-tertiary-fixed-variant":"#3323cc","outline":"#77767b","inverse-primary":"#c8c5ca","tertiary-fixed-dim":"#c3c0ff","on-surface-variant":"#47464b","on-surface":"#1a1c1d","secondary-container":"#e3e1ec","background":"#f9f9fa","inverse-on-surface":"#f0f1f2","on-background":"#1a1c1d","inverse-surface":"#2f3132","surface-container-low":"#f3f3f4","on-error":"#ffffff","outline-variant":"#c8c5cb","tertiary":"#000000","secondary-fixed-dim":"#c6c5cf","on-primary":"#ffffff","on-primary-fixed":"#1b1b1e","primary-fixed":"#e4e1e6","error-container":"#ffdad6","on-primary-container":"#858387","secondary-fixed":"#e3e1ec","on-tertiary":"#ffffff","on-secondary":"#ffffff","tertiary-fixed":"#e2dfff","on-primary-fixed-variant":"#47464a","primary":"#000000","on-tertiary-container":"#7671ff","on-tertiary-fixed":"#0f0069","surface-variant":"#e2e2e3","secondary":"#5d5e66","tertiary-container":"#0f0069","on-secondary-container":"#63646c","surface":"#f9f9fa","surface-container-highest":"#e2e2e3","surface-container-lowest":"#ffffff","on-secondary-fixed-variant":"#46464e"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter":"1.5rem","space-xl":"2rem","space-md":"1rem","space-xs":"0.25rem","space-sm":"0.5rem","space-lg":"1.5rem","margin":"2rem"},"fontFamily":{"title-md":["Inter"],"headline-sm":["Inter"],"label-sm":["Inter"],"body-md":["Inter"],"headline-lg-mobile":["Inter"],"body-lg":["Inter"],"title-lg":["Inter"],"headline-lg":["Inter"],"headline-md":["Inter"],"label-md":["Inter"],"body-sm":["Inter"]},"fontSize":{"title-md":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"500"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"22px","letterSpacing":"0em","fontWeight":"400"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","letterSpacing":"0em","fontWeight":"400"}],"title-lg":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"500"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}],"body-sm":["13px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-60 bg-surface-container-low border-r border-outline-variant z-50 flex flex-col justify-between py-space-md px-space-sm"><div class="flex flex-col gap-space-lg"><div class="flex items-center justify-between px-space-sm h-10"><div class="flex items-center gap-space-sm"><img alt="StudySpace Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBW10hYIP5unaVFy-qlIp0uni_8DXsiIzjw0Mt4SF1_ttJZYQQpA8YrUkjN1Zj3PgFWj7UQunJE_FfOF4q_ic1FNKclWwQfKFLrEbX_rKcmdtUKivOWbft_SXqpC7HF_45Do1PnMuetTSYwC7XCNQ4bsQQy0sn85t8ZRyJqsZvulp7OXEBjfCXP1sKcJCmdaIYuXXMPLbc-Nbb-zXZ_pnO3yUZcmqTGtZQGy1Qovq-QQw"/><span class="font-title-md text-title-md text-on-surface tracking-tight">StudySpace</span></div><button aria-label="Collapse sidebar" class="p-1 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">dock_to_right</span></button></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-surface-container-high text-on-surface font-medium"><a aria-current="page" class="flex items-center gap-space-sm px-space-sm h-9 rounded-lg transition-colors bg-surface-container-high text-on-surface font-medium" data-path="home" href="#"><span class="material-symbols-outlined text-[18px]">home</span><span>Home</span></a><a class="flex items-center gap-space-sm px-space-sm h-9 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="my-subjects" href="#"><span class="material-symbols-outlined text-[18px]">menu_book</span><span>My Subjects</span></a><a class="flex items-center gap-space-sm px-space-sm h-9 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="study-calendar" href="#"><span class="material-symbols-outlined text-[18px]">calendar_today</span><span>Study Calendar</span></a><a class="flex items-center gap-space-sm px-space-sm h-9 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="public-resources" href="#"><span class="material-symbols-outlined text-[18px]">public</span><span>Public Resources</span></a><a class="flex items-center gap-space-sm px-space-sm h-9 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="saved-resources" href="#"><span class="material-symbols-outlined text-[18px]">bookmark</span><span>Saved Resources</span></a><a class="flex items-center gap-space-sm px-space-sm h-9 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span>Settings</span></a></nav></div><div class="px-space-sm pt-space-md border-t border-outline-variant"><div class="flex items-center justify-between mb-space-xs"><span class="font-label-sm text-label-sm text-on-surface-variant">Workspace Storage</span><span class="font-label-sm text-label-sm text-on-surface">2.4 / 5 GB</span></div><div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full w-1/2 bg-primary rounded-full"></div></div></div></aside><div class="pl-60"><header class="fixed top-0 left-60 right-0 h-14 bg-surface-container-lowest/90 backdrop-blur-xl border-b border-outline-variant z-40 px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant"><span>StudySpace</span><span class="material-symbols-outlined text-[16px]">chevron_right</span><span class="text-on-surface font-medium">Workspace</span></div><div class="flex items-center gap-space-md"><div class="relative hidden md:flex items-center"><span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-2.5 pointer-events-none">search</span><input class="h-9 w-64 pl-8 pr-space-sm rounded-lg bg-surface-container-lowest border border-outline-variant font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary transition-colors" placeholder="Search documents, terms..." type="search"/></div><div aria-label="Language switcher" class="flex items-center p-0.5 rounded-lg bg-surface-container border border-outline-variant" role="group"><button aria-pressed="true" class="px-2 py-1 rounded font-label-sm text-label-sm bg-surface-container-lowest text-on-surface shadow-none" type="button">EN</button><button aria-pressed="false" class="px-2 py-1 rounded font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" type="button">VI</button></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBK83t7Q_r9e2vC26D5pbitgi8k-ljWrib_Dt0v0nkxPT927QcG_QUp62I2_ggBjlzQHQdovhk7aVimdcsStbiAov0OjKjmgIytJObO0KhFmBLdeMD9fH4dy7kPINx80BT-GPEs1Gwy_nsvBgU99cK1zmYdkO1vtcJy-BTHUGZMfIXDRqevMa9FP8FAex_-jlLKgzrAfMup7GO66P4B89xb8TaeCaD9MvOVqlmPriTW"/></div></header><main class="pt-14 w-full px-margin bg-surface min-h-screen"><div class="flex flex-col w-full pb-space-xl">
+<!-- Top Welcome Header -->
+<section class="pt-space-lg pb-space-lg flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Academic Workspace</span>
+<span class="text-outline-variant">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Spring Semester 2025</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Welcome back, Minh</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">You have 2 scheduled study sessions today and 3 newly translated papers ready for review.</p>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="h-9 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm hover:bg-surface-container-low transition-colors flex items-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+<span>AI Study Planner</span>
+</button>
+<button class="h-9 px-space-md rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors flex items-center gap-space-xs shadow-sm" id="import-cta" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Import &amp; Translate Document</span>
+</button>
+</div>
+</section>
+<!-- Quick Stats Row -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-space-xl">
+<!-- Stat 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex items-center justify-between group hover:shadow-md transition-shadow">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Active Subjects</span>
+<div class="flex items-baseline gap-space-sm">
+<span class="font-headline-lg text-headline-lg text-on-surface tabular-nums">4</span>
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant bg-tertiary-fixed px-2 py-0.5 rounded-full">100% on track</span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-low flex items-center justify-center text-on-surface group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">menu_book</span>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex items-center justify-between group hover:shadow-md transition-shadow">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Translated Documents</span>
+<div class="flex items-baseline gap-space-sm">
+<span class="font-headline-lg text-headline-lg text-on-surface tabular-nums">18</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">+3 this week</span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-low flex items-center justify-center text-on-surface group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]">translate</span>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex items-center justify-between group hover:shadow-md transition-shadow">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Study Streak</span>
+<div class="flex items-baseline gap-space-sm">
+<span class="font-headline-lg text-headline-lg text-on-surface tabular-nums">6 days</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Best: 14 days</span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-low flex items-center justify-center text-on-surface group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+</div>
+</section>
+<!-- Main 2-Column Layout (65% / 35%) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column (65% -> 8 cols on 12-col grid) -->
+<div class="lg:col-span-8 flex flex-col gap-space-xl min-w-0">
+<!-- My Subjects Grid -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">My Subjects</h2>
+<span class="font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-2 py-0.5 rounded-full">4</span>
+</div>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1" href="#">
+<span>View all</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Subject Card 1 -->
+<a class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-space-md group" href="#">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface shrink-0">
+<span class="material-symbols-outlined text-[20px]">neurology</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">CS-402</span>
+<h3 class="font-title-md text-title-md text-on-surface truncate group-hover:text-on-tertiary-fixed-variant transition-colors">Neural Networks &amp; Deep Learning</h3>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">arrow_outward</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">7 documents • 124 terms</span>
+<span class="text-on-surface font-medium">78%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-500" style="width: 78%;"></div>
+</div>
+</div>
+</a>
+<!-- Subject Card 2 -->
+<a class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-space-md group" href="#">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface shrink-0">
+<span class="material-symbols-outlined text-[20px]">monitoring</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">ECON-204</span>
+<h3 class="font-title-md text-title-md text-on-surface truncate group-hover:text-on-tertiary-fixed-variant transition-colors">Macroeconomics II</h3>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">arrow_outward</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">5 documents • 86 terms</span>
+<span class="text-on-surface font-medium">64%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-500" style="width: 64%;"></div>
+</div>
+</div>
+</a>
+<!-- Subject Card 3 -->
+<a class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-space-md group" href="#">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface shrink-0">
+<span class="material-symbols-outlined text-[20px]">gavel</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">LAW-310</span>
+<h3 class="font-title-md text-title-md text-on-surface truncate group-hover:text-on-tertiary-fixed-variant transition-colors">Constitutional Law</h3>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">arrow_outward</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">4 documents • 92 terms</span>
+<span class="text-on-surface font-medium">45%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-500" style="width: 45%;"></div>
+</div>
+</div>
+</a>
+<!-- Subject Card 4 -->
+<a class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-space-md group" href="#">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface shrink-0">
+<span class="material-symbols-outlined text-[20px]">science</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">CHEM-215</span>
+<h3 class="font-title-md text-title-md text-on-surface truncate group-hover:text-on-tertiary-fixed-variant transition-colors">Organic Chemistry</h3>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">arrow_outward</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">2 documents • 41 terms</span>
+<span class="text-on-surface font-medium">92%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-500" style="width: 92%;"></div>
+</div>
+</div>
+</a>
+</div>
+</section>
+<!-- Recent Translated Documents List -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Recent Translated Documents</h2>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1" href="#">
+<span>All documents</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Document Row 1 -->
+<div class="p-space-md hover:bg-surface-container-low transition-colors flex items-center justify-between gap-space-md cursor-pointer">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface shrink-0">
+<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+</div>
+<div class="min-w-0">
+<h4 class="font-body-md text-body-md font-medium text-on-surface truncate">Attention Is All You Need (Annotated).pdf</h4>
+<div class="flex items-center gap-space-sm font-label-sm text-label-sm text-on-surface-variant">
+<span>Neural Networks &amp; Deep Learning</span>
+<span>•</span>
+<span>2 hours ago</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">EN → VI</span>
+<span class="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span>Verified</span>
+</span>
+</div>
+</div>
+<!-- Document Row 2 -->
+<div class="p-space-md hover:bg-surface-container-low transition-colors flex items-center justify-between gap-space-md cursor-pointer">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface shrink-0">
+<span class="material-symbols-outlined text-[20px]">description</span>
+</div>
+<div class="min-w-0">
+<h4 class="font-body-md text-body-md font-medium text-on-surface truncate">Monetary_Policy_IS_LM_Model_Ch4.docx</h4>
+<div class="flex items-center gap-space-sm font-label-sm text-label-sm text-on-surface-variant">
+<span>Macroeconomics II</span>
+<span>•</span>
+<span>Yesterday</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">EN → VI</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">done</span>
+<span>Completed</span>
+</span>
+</div>
+</div>
+<!-- Document Row 3 -->
+<div class="p-space-md hover:bg-surface-container-low transition-colors flex items-center justify-between gap-space-md cursor-pointer">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface shrink-0">
+<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+</div>
+<div class="min-w-0">
+<h4 class="font-body-md text-body-md font-medium text-on-surface truncate">Marbury_v_Madison_Case_Brief.pdf</h4>
+<div class="flex items-center gap-space-sm font-label-sm text-label-sm text-on-surface-variant">
+<span>Constitutional Law</span>
+<span>•</span>
+<span>3 days ago</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">EN → VI</span>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-fixed-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] animate-spin">sync</span>
+<span>Translating</span>
+</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column (35% -> 4 cols on 12-col grid) -->
+<div class="lg:col-span-4 flex flex-col gap-space-xl min-w-0">
+<!-- Today's Study Sessions -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Today's Study Sessions</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">AI Planner</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<!-- Session 1 -->
+<div class="flex items-start gap-space-md p-space-sm rounded-lg bg-surface-container-low">
+<div class="flex flex-col items-center shrink-0 w-12 pt-0.5">
+<span class="font-label-md text-label-md text-on-surface font-semibold">14:00</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">45m</span>
+</div>
+<div class="flex flex-col gap-1 min-w-0 flex-1">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant font-medium">Up Next</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">schedule</span>
+</div>
+<h4 class="font-body-md text-body-md font-medium text-on-surface truncate">Backpropagation &amp; Gradient Flow</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Neural Networks &amp; Deep Learning</span>
+</div>
+</div>
+<!-- Session 2 -->
+<div class="flex items-start gap-space-md p-space-sm rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex flex-col items-center shrink-0 w-12 pt-0.5">
+<span class="font-label-md text-label-md text-on-surface-variant font-medium">16:30</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">30m</span>
+</div>
+<div class="flex flex-col gap-1 min-w-0 flex-1">
+<h4 class="font-body-md text-body-md font-medium text-on-surface truncate">IS-LM Equilibrium Flashcards</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Macroeconomics II</span>
+</div>
+</div>
+<button class="w-full h-9 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors flex items-center justify-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span>Open Full Schedule</span>
+</button>
+</div>
+</section>
+<!-- Recommended Review -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Recommended Review</h2>
+<span class="font-label-sm text-label-sm text-error bg-error-container px-2 py-0.5 rounded-full">2 Weak Concepts</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Weak Concept 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Neural Networks &amp; Deep Learning</span>
+<h4 class="font-title-md text-title-md text-on-surface truncate">Vanishing Gradient Problem</h4>
+</div>
+<span class="font-label-sm text-label-sm text-error font-medium shrink-0">42% mastery</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Missed 3 of 5 bilingual terminology checks in yesterday's quiz.</p>
+<div class="pt-space-xs flex items-center justify-end">
+<a class="h-8 px-space-sm rounded-lg bg-primary text-on-primary font-label-sm text-label-sm hover:bg-primary-container transition-colors flex items-center gap-1" href="#">
+<span>Practice Now</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Weak Concept 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Constitutional Law</span>
+<h4 class="font-title-md text-title-md text-on-surface truncate">Judicial Review Doctrine</h4>
+</div>
+<span class="font-label-sm text-label-sm text-error font-medium shrink-0">55% mastery</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Requires review of key legal definitions in EN → VI glossary.</p>
+<div class="pt-space-xs flex items-center justify-end">
+<a class="h-8 px-space-sm rounded-lg bg-primary text-on-primary font-label-sm text-label-sm hover:bg-primary-container transition-colors flex items-center gap-1" href="#">
+<span>Practice Now</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<script>
+  document.getElementById('import-cta')?.addEventListener('click', function () {
+    this.classList.add('scale-95');
+    setTimeout(() => this.classList.remove('scale-95'), 150);
+  });
+</script></main></div></body></html>

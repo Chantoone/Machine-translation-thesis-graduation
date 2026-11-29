@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_blank" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {"darkMode":"class","theme":{"extend":{"colors":{"tertiary-fixed":"#e2dfff","on-surface-variant":"#47464b","surface":"#f9f9fa","on-secondary-fixed":"#1a1b22","surface-bright":"#f9f9fa","primary-container":"#1b1b1e","background":"#f9f9fa","surface-container-highest":"#e2e2e3","surface-tint":"#5f5e61","primary-fixed":"#e4e1e6","on-tertiary":"#ffffff","error-container":"#ffdad6","on-secondary":"#ffffff","on-primary-fixed-variant":"#47464a","inverse-on-surface":"#f0f1f2","surface-container":"#eeeeef","on-secondary-fixed-variant":"#46464e","primary":"#000000","tertiary-fixed-dim":"#c3c0ff","surface-container-lowest":"#ffffff","surface-variant":"#e2e2e3","outline-variant":"#c8c5cb","secondary-fixed-dim":"#c6c5cf","tertiary-container":"#0f0069","on-primary-fixed":"#1b1b1e","on-primary":"#ffffff","tertiary":"#000000","on-error":"#ffffff","surface-dim":"#dadadb","outline":"#77767b","on-background":"#1a1c1d","inverse-primary":"#c8c5ca","error":"#ba1a1a","primary-fixed-dim":"#c8c5ca","on-tertiary-fixed":"#0f0069","secondary-container":"#e3e1ec","surface-container-low":"#f3f3f4","on-primary-container":"#858387","on-error-container":"#93000a","secondary":"#5d5e66","on-tertiary-fixed-variant":"#3323cc","on-surface":"#1a1c1d","inverse-surface":"#2f3132","on-tertiary-container":"#7671ff","secondary-fixed":"#e3e1ec","surface-container-high":"#e8e8e9","on-secondary-container":"#63646c"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xl":"2rem","margin":"2rem","space-lg":"1.5rem","gutter":"1.5rem","space-md":"1rem","space-xs":"0.25rem","space-sm":"0.5rem"},"fontFamily":{"headline-lg":["Inter"],"headline-sm":["Inter"],"headline-md":["Inter"],"body-sm":["Inter"],"headline-lg-mobile":["Inter"],"label-sm":["Inter"],"label-md":["Inter"],"body-md":["Inter"],"body-lg":["Inter"],"title-md":["Inter"],"title-lg":["Inter"]},"fontSize":{"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"500"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"22px","letterSpacing":"0em","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"26px","letterSpacing":"0em","fontWeight":"400"}],"title-md":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"500"}],"title-lg":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"500"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen flex items-center justify-center p-space-md"><main class="w-full max-w-md bg-surface-container-lowest p-space-xl rounded-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col w-full">
+<div class="flex flex-col items-center justify-center w-full">
+<!-- Header Brand Section -->
+<div class="flex flex-col items-center text-center mb-space-lg">
+<div class="w-10 h-10 bg-primary text-on-primary rounded-lg flex items-center justify-center mb-space-sm shadow-sm">
+<span class="material-symbols-outlined text-[22px]">auto_stories</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">StudySpace</span>
+<span class="text-[10px] uppercase tracking-wider font-semibold px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">Lab</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Unified machine translation & academic workspace</p>
+</div>
+<!-- Segmented Tab Switcher -->
+<div class="w-full bg-surface-container p-1 rounded-lg flex items-center mb-space-lg">
+<button class="flex-1 py-1.5 px-3 rounded-md font-label-md text-label-md text-on-surface bg-surface-container-lowest shadow-sm transition-all text-center" id="tab-signin" onclick="switchAuthTab('signin')" type="button">
+        Sign In
+      </button>
+<button class="flex-1 py-1.5 px-3 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all text-center" id="tab-signup" onclick="switchAuthTab('signup')" type="button">
+        Create Account
+      </button>
+</div>
+<!-- Sign In Panel -->
+<form class="w-full flex flex-col gap-4" id="signin-form" onsubmit="event.preventDefault(); simulateSignIn();">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface flex justify-between items-center" for="signin-email">
+<span>University Email</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">SAML enabled</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline text-[18px] pointer-events-none">school</span>
+<input class="w-full h-9 pl-9 pr-3 text-body-sm font-body-sm bg-surface-container-low text-on-surface rounded-lg outline-none focus:bg-surface-container-lowest focus:ring-1 focus:ring-primary transition-all placeholder:text-outline" id="signin-email" placeholder="researcher@oxford.edu" required="" type="email"/>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface" for="signin-password">Password</label>
+<button class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors underline decoration-dotted" onclick="toggleForgotModal(true)" type="button">
+            Forgot password?
+          </button>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline text-[18px] pointer-events-none">lock</span>
+<input class="w-full h-9 pl-9 pr-12 text-body-sm font-body-sm bg-surface-container-low text-on-surface rounded-lg outline-none focus:bg-surface-container-lowest focus:ring-1 focus:ring-primary transition-all placeholder:text-outline" id="signin-password" placeholder="••••••••••••" required="" type="password"/>
+<button class="absolute right-2 px-1.5 py-1 text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm rounded" onclick="togglePasswordVisibility('signin-password', this)" type="button">
+            Show
+          </button>
+</div>
+</div>
+<!-- Remember device checkbox -->
+<div class="flex items-center justify-between pt-0.5">
+<label class="flex items-center gap-2 cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded text-primary accent-primary cursor-pointer" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Remember device for 30 days</span>
+</label>
+<span class="material-symbols-outlined text-outline text-[16px]" title="Hardware token verification enabled">verified_user</span>
+</div>
+<!-- Submit Action -->
+<button class="w-full h-10 mt-1 bg-primary text-on-primary hover:bg-neutral-800 font-label-md text-label-md rounded-lg flex items-center justify-center gap-2 transition-all shadow-sm" id="submit-signin-btn" type="submit">
+<span>Sign In to Workspace</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+<!-- SSO Divider -->
+<div class="relative flex items-center justify-center my-1">
+<div class="w-full h-[1px] bg-surface-container-highest"></div>
+<span class="absolute bg-surface-container-lowest px-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+          or continue with
+        </span>
+</div>
+<!-- Institution SSO Action -->
+<button class="w-full h-10 bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md rounded-lg flex items-center justify-center gap-2 transition-colors" onclick="simulateSSO()" type="button">
+<span class="material-symbols-outlined text-[18px]">account_balance</span>
+<span>Institutional SSO / Google Workspace</span>
+</button>
+</form>
+<!-- Sign Up Panel (Hidden by default) -->
+<form class="w-full flex-col gap-4 hidden" id="signup-form" onsubmit="event.preventDefault(); switchAuthTab('signin');">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="signup-name">Full Academic Name</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline text-[18px] pointer-events-none">badge</span>
+<input class="w-full h-9 pl-9 pr-3 text-body-sm font-body-sm bg-surface-container-low text-on-surface rounded-lg outline-none focus:bg-surface-container-lowest focus:ring-1 focus:ring-primary transition-all placeholder:text-outline" id="signup-name" placeholder="Dr. Eleanor Vance" required="" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="signup-email">Institutional Email</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline text-[18px] pointer-events-none">mail</span>
+<input class="w-full h-9 pl-9 pr-3 text-body-sm font-body-sm bg-surface-container-low text-on-surface rounded-lg outline-none focus:bg-surface-container-lowest focus:ring-1 focus:ring-primary transition-all placeholder:text-outline" id="signup-email" placeholder="e.vance@stanford.edu" required="" type="email"/>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="signup-password">Create Secure Password</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline text-[18px] pointer-events-none">shield</span>
+<input class="w-full h-9 pl-9 pr-12 text-body-sm font-body-sm bg-surface-container-low text-on-surface rounded-lg outline-none focus:bg-surface-container-lowest focus:ring-1 focus:ring-primary transition-all placeholder:text-outline" id="signup-password" placeholder="Min. 10 characters with symbols" required="" type="password"/>
+<button class="absolute right-2 px-1.5 py-1 text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm rounded" onclick="togglePasswordVisibility('signup-password', this)" type="button">
+            Show
+          </button>
+</div>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface font-medium">Domain Recognition Available</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-relaxed">
+          Entering an accredited .edu or .ac.uk address automatically unlocks verified peer-collaboration licenses.
+        </span>
+</div>
+<button class="w-full h-10 mt-1 bg-primary text-on-primary hover:bg-neutral-800 font-label-md text-label-md rounded-lg flex items-center justify-center gap-2 transition-all shadow-sm" type="submit">
+<span>Initialize Personal Workspace</span>
+<span class="material-symbols-outlined text-[16px]">domain_add</span>
+</button>
+</form>
+<!-- Academic Data Guarantee Callout -->
+<div class="w-full mt-space-lg pt-4 border-t border-surface-container flex items-start gap-2.5">
+<span class="material-symbols-outlined text-outline text-[18px] shrink-0 mt-0.5">lock_person</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-medium">Academic Data Guarantee</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant leading-normal mt-0.5">
+          All uploaded papers, annotations, and neural translation caches remain strictly private to your tenant by default. Never ingested into public training sets.
+        </p>
+</div>
+</div>
+<!-- Micro Footer Meta Navigation -->
+<div class="w-full flex items-center justify-between mt-space-md pt-3 text-on-surface-variant font-label-sm text-label-sm">
+<div class="flex items-center gap-1.5 cursor-pointer hover:text-on-surface transition-colors" onclick="cycleLanguage(this)">
+<span class="material-symbols-outlined text-[15px]">language</span>
+<span id="active-lang">English (US)</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="hover:text-on-surface transition-colors" onclick="showStatusToast()" type="button">Server: All Systems Normal</button>
+<span>•</span>
+<a class="hover:text-on-surface transition-colors" href="#compliance" onclick="event.preventDefault(); alert('StudySpace operates in adherence with FERPA, GDPR-R, and Swiss-FADP data privacy directives.');">Compliance</a>
+</div>
+</div>
+</div>
+<!-- Forgot Password / Modal Drawer Overlay -->
+<div class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-200" id="forgot-modal">
+<div class="w-full max-w-sm bg-surface-container-lowest p-space-lg rounded-xl shadow-lg flex flex-col gap-4 transform scale-95 transition-transform duration-200" id="forgot-modal-content">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px] text-on-surface">mark_email_read</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface">Password Recovery</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface" onclick="toggleForgotModal(false)" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-3" id="forgot-form-view">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Enter your registered institutional email to receive a cryptographically signed recovery token.
+        </p>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface">Target Academic Address</label>
+<input class="w-full h-9 px-3 text-body-sm font-body-sm bg-surface-container-low text-on-surface rounded-lg outline-none focus:bg-surface-container-lowest focus:ring-1 focus:ring-primary" id="forgot-email-input" placeholder="scholar@oxford.edu" type="email"/>
+</div>
+<button class="w-full h-9 bg-primary text-on-primary font-label-md text-label-md rounded-lg flex items-center justify-center gap-1.5 mt-1" onclick="sendRecoveryEmail()" type="button">
+<span>Dispatch Recovery Token</span>
+<span class="material-symbols-outlined text-[16px]">send</span>
+</button>
+</div>
+<div class="hidden flex-col items-center text-center gap-2 py-2" id="forgot-success-view">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary mb-1">
+<span class="material-symbols-outlined text-[22px]">check</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface">Dispatch Dispatched</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          A secure verification dispatch has been routed to your inbox. This single-use link expires in 15 minutes.
+        </p>
+<button class="w-full h-9 mt-2 bg-surface-container text-on-surface font-label-md text-label-md rounded-lg hover:bg-surface-container-high transition-colors" onclick="toggleForgotModal(false)" type="button">
+          Return to Sign In
+        </button>
+</div>
+</div>
+</div>
+<!-- Notification Toast -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-4 py-2 rounded-lg font-label-sm text-label-sm shadow-md flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 z-50" id="action-toast">
+<span class="material-symbols-outlined text-[16px] text-tertiary-fixed">info</span>
+<span id="toast-message">Connecting with Shibboleth SAML Gateway...</span>
+</div>
+<script>
+    function switchAuthTab(target) {
+      const signInTab = document.getElementById('tab-signin');
+      const signUpTab = document.getElementById('tab-signup');
+      const signInForm = document.getElementById('signin-form');
+      const signUpForm = document.getElementById('signup-form');
+
+      if (target === 'signin') {
+        signInTab.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+        signInTab.classList.remove('text-on-surface-variant');
+
+        signUpTab.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+        signUpTab.classList.add('text-on-surface-variant');
+
+        signInForm.classList.remove('hidden');
+        signInForm.classList.add('flex');
+        signUpForm.classList.add('hidden');
+        signUpForm.classList.remove('flex');
+      } else {
+        signUpTab.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+        signUpTab.classList.remove('text-on-surface-variant');
+
+        signInTab.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+        signInTab.classList.add('text-on-surface-variant');
+
+        signUpForm.classList.remove('hidden');
+        signUpForm.classList.add('flex');
+        signInForm.classList.add('hidden');
+        signInForm.classList.remove('flex');
+      }
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      const field = document.getElementById(inputId);
+      if (field.type === 'password') {
+        field.type = 'text';
+        btn.textContent = 'Hide';
+      } else {
+        field.type = 'password';
+        btn.textContent = 'Show';
+      }
+    }
+
+    function toggleForgotModal(show) {
+      const modal = document.getElementById('forgot-modal');
+      const content = document.getElementById('forgot-modal-content');
+      const formView = document.getElementById('forgot-form-view');
+      const successView = document.getElementById('forgot-success-view');
+
+      if (show) {
+        formView.classList.remove('hidden');
+        formView.classList.add('flex');
+        successView.classList.add('hidden');
+        successView.classList.remove('flex');
+
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+        modal.classList.add('opacity-100');
+        content.classList.remove('scale-95');
+        content.classList.add('scale-100');
+      } else {
+        modal.classList.add('opacity-0', 'pointer-events-none');
+        modal.classList.remove('opacity-100');
+        content.classList.add('scale-95');
+        content.classList.remove('scale-100');
+      }
+    }
+
+    function sendRecoveryEmail() {
+      const formView = document.getElementById('forgot-form-view');
+      const successView = document.getElementById('forgot-success-view');
+      formView.classList.add('hidden');
+      formView.classList.remove('flex');
+      successView.classList.remove('hidden');
+      successView.classList.add('flex');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('action-toast');
+      const label = document.getElementById('toast-message');
+      label.textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 3000);
+    }
+
+    function simulateSignIn() {
+      showToast('Authenticating academic workspace credentials...');
+    }
+
+    function simulateSSO() {
+      showToast('Redirecting to Shibboleth / InCommon SAML Provider...');
+    }
+
+    function showStatusToast() {
+      showToast('All 14 regional neural translation nodes operating at <22ms latency.');
+    }
+
+    const langs = ['English (US)', 'Deutsch (Akademisch)', 'Français (Universitaire)', '日本語 (学術)'];
+    let currentLangIdx = 0;
+    function cycleLanguage(elem) {
+      currentLangIdx = (currentLangIdx + 1) % langs.length;
+      document.getElementById('active-lang').textContent = langs[currentLangIdx];
+      showToast('Locale updated: ' + langs[currentLangIdx]);
+    }
+  </script>
+</div></main></body></html>

@@ -1,0 +1,6 @@
+app/.env
+app/studyspace.sqlite3
+app/.venv/
+web/node_modules/
+web/dist/
+**/__pycache__/

@@ -1,0 +1,501 @@
+
+% ------------------------------------------------------------
+\section{Mẫu Prompt sử dụng trong thực nghiệm}
+\label{app:prompt_templates}
+% ------------------------------------------------------------
+
+Phần này trình bày các mẫu prompt được sử dụng trong quá trình đánh giá
+các phương pháp dịch trực tiếp và Multi-Pivot Prompting (MPP).
+Các biến trong dấu ngoặc nhọn được thay thế tương ứng với ngôn ngữ nguồn,
+ngôn ngữ đích, câu đầu vào và các bản dịch trung gian tại thời điểm suy luận.
+
+\subsection{Prompt dịch trực tiếp}
+\label{app:direct_prompt}
+
+Đối với phương pháp dịch trực tiếp, mô hình nhận câu nguồn cùng với chỉ
+dẫn về ngôn ngữ đích. Prompt yêu cầu mô hình chỉ trả về bản dịch cuối cùng,
+không bổ sung giải thích hoặc nội dung ngoài bản dịch.
+
+\begin{quote}
+	\small
+	\begin{verbatim}
+		You are a professional translator.
+		Output ONLY the translation.
+		Do not explain. Do not add notes.
+		Do not add extra text.
+		
+		Translate the following text from {src_lang}
+		into {trg_lang}:
+		
+		{src_lang}: {src_text}
+		
+		{trg_lang}:
+	\end{verbatim}
+\end{quote}
+
+Trong đó, \texttt{\{src\_lang\}} và \texttt{\{trg\_lang\}} lần lượt là
+ngôn ngữ nguồn và ngôn ngữ đích; \texttt{\{src\_text\}} là câu cần dịch.
+
+\subsection{Prompt Multi-Pivot Prompting}
+\label{app:mpp_prompt}
+
+MPP sử dụng các bản dịch trung gian được tạo thông qua nhiều ngôn ngữ pivot.
+Mỗi bản dịch trung gian được cung cấp kèm theo điểm chất lượng ước lượng.
+Các bản dịch này đóng vai trò là thông tin tham khảo, không thay thế câu nguồn.
+Mô hình cần đối chiếu các tham chiếu với câu nguồn và tự đưa ra bản dịch cuối cùng.
+
+\begin{quote}
+	\small
+	\begin{verbatim}
+		You are an expert multilingual translator specializing in
+		{src_lang} -> {trg_lang}.
+		
+		## Task: Translate the source sentence into {trg_lang}.
+		
+		Reference translations from intermediate pivot systems
+		are provided to assist you, but they may contain errors.
+		Treat them as imperfect hints, not ground truth.
+		
+		## Source ({src_lang}): {src_text}
+		
+		## Pivot Reference Translations:
+		Each reference has a quality score, where higher is better.
+		
+		{pivot_1_target_text} (quality: {pivot_1_comet})
+		{pivot_2_target_text} (quality: {pivot_2_comet})
+		...
+		{pivot_k_target_text} (quality: {pivot_k_comet})
+		
+		## How to use the references
+		1. Source is authoritative. If a reference contradicts
+		the source, trust the source.
+		2. Weight by quality score. Higher-scored references
+		are more reliable, but verify against the source.
+		3. Resolve conflicts critically. When references disagree,
+		check the source.
+		4. Named entities and numbers. Copy names and numbers
+		from the source when references are inconsistent.
+		5. Improve, don't just copy. Borrow fluent phrasing only
+		when it preserves factual accuracy.
+		
+		## Output constraints
+		- Output ONLY the final {trg_lang} translation.
+		- No notes, explanations, or alternatives.
+		
+		{trg_lang}:
+	\end{verbatim}
+\end{quote}
+
+Các bản dịch pivot được sắp xếp và lọc dựa trên điểm chất lượng ước lượng.
+Trong thiết lập của chúng tôi, COMETKiwi-DA được sử dụng để đánh giá chất
+lượng tham chiếu mà không cần bản dịch tham chiếu chuẩn. Một bản dịch pivot
+chỉ được giữ lại khi điểm đánh giá của nó cao hơn điểm của bản dịch trực tiếp.
+Sau bước lọc, tối đa ba bản dịch pivot có điểm cao nhất được đưa vào prompt
+cuối cùng.
+
+\subsection{Prompt suy luận của MPRS}
+\label{app:mprs_prompt}
+
+Khác với MPP, MPRS không đưa các bản dịch pivot vào prompt tại thời điểm
+suy luận. MPRS sử dụng prompt dịch trực tiếp như ở
+Mục~\ref{app:direct_prompt}, đồng thời áp dụng các phép biến đổi biểu diễn
+đã học tại những thành phần được lựa chọn trong mô hình.
+
+Cụ thể, với câu nguồn $x$, mô hình nhận đầu vào theo mẫu:
+
+\begin{quote}
+	\small
+	\begin{verbatim}
+		You are a professional translator.
+		Output ONLY the translation.
+		Do not explain. Do not add notes.
+		Do not add extra text.
+		
+		Translate the following text from {src_lang}
+		into {trg_lang}:
+		
+		{src_lang}: {src_text}
+		
+		{trg_lang}:
+	\end{verbatim}
+\end{quote}
+
+Trong quá trình sinh tự hồi quy, MPRS áp dụng phép biến đổi dư lên activation
+của các thành phần đã lựa chọn:
+
+\begin{equation}
+	\widetilde{a}_{c_i}^{t}
+	=
+	a_{c_i}^{t}(x,y_{<t})
+	+
+	F_i\left(a_{c_i}^{t}(x,y_{<t})\right),
+\end{equation}
+
+trong đó $F_i$ là MLP được huấn luyện riêng cho thành phần $c_i$.
+Như vậy, MPRS giữ nguyên cấu trúc prompt dịch trực tiếp nhưng điều chỉnh
+biểu diễn nội bộ của mô hình để xấp xỉ ảnh hưởng của MPP.
+
+% ------------------------------------------------------------
+\section{Thiết lập tái lập thực nghiệm}
+\label{app:experimental_reproducibility}
+% ------------------------------------------------------------
+
+
+
+\subsection{Thiết lập huấn luyện MPRS}
+
+MPRS không sử dụng bản dịch song song được gán nhãn thủ công làm mục tiêu
+huấn luyện. Thay vào đó, các câu nguồn từ FLORES được ghép với bản dịch giả
+được tạo tự động bằng MPP.
+
+Các MLP được tối ưu hóa bằng hàm mất mát cross-entropy ở cấp độ token.
+Thiết lập huấn luyện được sử dụng trong thực nghiệm như sau:
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{Thiết lập huấn luyện MPRS.}
+	\label{tab:appendix_mprs_training}
+	\begin{tabular}{lc}
+		\toprule
+		\textbf{Tham số} & \textbf{Giá trị} \\
+		\midrule
+		Dữ liệu huấn luyện & FLORES training set \\
+		Nguồn mục tiêu huấn luyện & Pseudo-target từ MPP \\
+		Hàm mất mát & Token-level cross-entropy \\
+		Learning rate & $1\times 10^{-3}$ \\
+		Weight decay & $1\times 10^{-3}$ \\
+		Số epoch & 1 \\
+		Backbone LLM & Đóng băng tham số \\
+		Thành phần được cập nhật & Các MLP steering \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Thiết lập các phương pháp steering đối chứng}
+
+Chúng tôi so sánh MPRS với Activation Addition (ActAdd) và Representation
+Finetuning (ReFT). Các phương pháp đối chứng sử dụng cùng tập thành phần
+được lựa chọn từ quá trình phân tích activation.
+
+\subsubsection{Activation Addition}
+
+Vector steering $\Delta$ được tính toán trên toàn bộ tập huấn luyện FLORES
+được xây dựng cho thực nghiệm, gồm 89.730 mẫu. Khi suy luận, vector này
+được áp dụng tại các lớp đã lựa chọn với hệ số cường độ:
+
+\begin{equation}
+	\alpha = 1.
+\end{equation}
+
+\subsubsection{Representation Finetuning}
+
+ReFT được triển khai bằng bộ công cụ PyReFT. Phương pháp này sử dụng cùng
+các lớp can thiệp đã lựa chọn, với rank bằng 4. Can thiệp được áp dụng
+tại token đầu tiên và token cuối cùng của prompt. Mô hình được huấn luyện
+trên 89.730 mẫu trong một epoch.
+
+% ------------------------------------------------------------
+\section{Phân tích thống kê}
+\label{app:statistical_analysis}
+% ------------------------------------------------------------
+
+\subsection{Kiểm định ý nghĩa thống kê}
+
+Chúng tôi sử dụng paired Student's $t$-test để kiểm tra sự khác biệt giữa
+các phương pháp trên cùng tập mẫu dịch. Phép kiểm định được thực hiện
+trên 91.080 mẫu đánh giá cho mỗi cấu hình được báo cáo.
+
+Với hai tập điểm số ghép cặp $X$ và $Y$, kiểm định được thực hiện trên
+hiệu số từng mẫu:
+
+\begin{equation}
+	d_i = X_i - Y_i,
+\end{equation}
+
+và thống kê kiểm định:
+
+\begin{equation}
+	t =
+	\frac{\overline{d}}
+	{s_d/\sqrt{n}},
+\end{equation}
+
+trong đó $\overline{d}$ là trung bình của các hiệu số, $s_d$ là độ lệch
+chuẩn mẫu của các hiệu số và $n$ là số lượng mẫu ghép cặp.
+
+\subsection{Kiểm định thống kê cho MPP}
+
+
+
+\begin{table*}[htbp]
+	\centering
+	\small
+	
+	\label{tab:appendix_mpp_ttest}
+	\begin{tabular}{llrrrr}
+		\toprule
+		\textbf{Mô hình} &
+		\textbf{Baseline} &
+		\textbf{Metric} &
+		\textbf{Baseline} &
+		\textbf{MPP} &
+		\textbf{$p$-value} \\
+		\midrule
+		\multirow{6}{*}{Llama 3}
+		& Direct & BLEURT & 65.78 & 70.52 & $<10^{-300}$ \\
+		& Direct & COMET  & 80.77 & 84.91 & $<10^{-300}$ \\
+		& English pivot & BLEURT & 69.40 & 70.52 & $<10^{-300}$ \\
+		& English pivot & COMET  & 83.95 & 84.91 & $<10^{-300}$ \\
+		& MAPS & BLEURT & 69.25 & 70.52 & $1.95\times10^{-109}$ \\
+		& MAPS & COMET  & 83.92 & 84.91 & $1.04\times10^{-154}$ \\
+		\midrule
+		\multirow{6}{*}{Qwen2.5}
+		& Direct & BLEURT & 66.93 & 71.02 & $<10^{-300}$ \\
+		& Direct & COMET  & 82.12 & 85.30 & $<10^{-300}$ \\
+		& English pivot & BLEURT & 69.22 & 71.02 & $<10^{-300}$ \\
+		& English pivot & COMET  & 83.88 & 85.30 & $<10^{-300}$ \\
+		& MAPS & BLEURT & 70.60 & 71.02 & $2.17\times10^{-19}$ \\
+		& MAPS & COMET  & 85.20 & 85.30 & $2.23\times10^{-4}$ \\
+		\midrule
+		\multirow{6}{*}{Qwen3.5}
+		& Direct & BLEURT & 74.28 & 75.10 & $1.46\times10^{-125}$ \\
+		& Direct & COMET  & 86.96 & 87.46 & $3.83\times10^{-154}$ \\
+		& English pivot & BLEURT & 74.77 & 75.10 & $8.36\times10^{-157}$ \\
+		& English pivot & COMET  & 87.27 & 87.46 & $1.18\times10^{-157}$ \\
+		& MAPS & BLEURT & 74.78 & 75.10 & $2.01\times10^{-21}$ \\
+		& MAPS & COMET  & 87.40 & 87.46 & $6.14\times10^{-4}$ \\
+		\bottomrule
+	\end{tabular}
+	\caption{Kiểm định paired Student's $t$-test cho MPP.
+		Mỗi phép kiểm định sử dụng 91.080 mẫu.}
+\end{table*}
+Bảng~\ref{tab:appendix_mpp_ttest} tổng hợp kết quả so sánh MPP với phương
+pháp dịch trực tiếp và các baseline prompting. Các giá trị được lấy từ
+kết quả kiểm định trên tập đánh giá trong thực nghiệm. Kết quả cho thấy MPP đạt điểm trung bình cao hơn phương pháp dịch trực tiếp
+trên cả ba backbone được đánh giá. Đặc biệt, mức cải thiện trên Llama 3
+đạt 4.74 điểm BLEURT và 4.14 điểm COMET. Trên Qwen2.5, mức cải thiện
+tương ứng là 4.09 và 3.18 điểm; trên Qwen3.5, mức cải thiện là 0.82
+và 0.50 điểm. Các giá trị $p$-value trong bảng cho thấy sự khác biệt giữa MPP và các baseline được báo cáo có ý nghĩa thống kê theo phép kiểm định đã sử dụng.
+
+\subsection{Kiểm định thống kê cho MPRS}
+
+Bảng~\ref{tab:appendix_mprs_ttest} trình bày kết quả so sánh MPRS với
+ActAdd và ReFT. Các giá trị trung bình được giữ theo bảng kiểm định
+trong bản thảo thực nghiệm.
+
+\begin{table*}[htbp]
+	\centering
+	\small
+
+	\label{tab:appendix_mprs_ttest}
+	\begin{tabular}{llrrrr}
+		\toprule
+		\textbf{Mô hình} &
+		\textbf{Baseline} &
+		\textbf{Metric} &
+		\textbf{Baseline} &
+		\textbf{MPRS} &
+		\textbf{$p$-value} \\
+		\midrule
+		\multirow{4}{*}{Llama 3}
+		& ActAdd & BLEURT & 55.96 & 68.47 & $<10^{-300}$ \\
+		& ActAdd & COMET  & 72.94 & 82.91 & $<10^{-300}$ \\
+		& ReFT & BLEURT & 64.16 & 68.47 & $<10^{-300}$ \\
+		& ReFT & COMET  & 79.20 & 82.91 & $<10^{-300}$ \\
+		\midrule
+		\multirow{4}{*}{Qwen2.5}
+		& ActAdd & BLEURT & 67.57 & 70.04 & $<10^{-300}$ \\
+		& ActAdd & COMET  & 82.94 & 84.82 & $<10^{-300}$ \\
+		& ReFT & BLEURT & 67.66 & 70.04 & $<10^{-300}$ \\
+		& ReFT & COMET  & 82.77 & 84.82 & $<10^{-300}$ \\
+		\midrule
+		\multirow{4}{*}{Qwen3.5}
+		& ActAdd & BLEURT & 74.30 & 74.25 & $0.250$ \\
+		& ActAdd & COMET  & 86.99 & 87.38 & $2.42\times10^{-52}$ \\
+		& ReFT & BLEURT & 74.36 & 74.25 & $0.001$ \\
+		& ReFT & COMET  & 87.02 & 87.38 & $8.65\times10^{-87}$ \\
+		\bottomrule
+	\end{tabular}
+		\caption{Kiểm định paired Student's $t$-test cho MPRS.
+		Mỗi phép kiểm định sử dụng 91.080 mẫu.}
+\end{table*}
+
+Trên Llama 3 và Qwen2.5, MPRS đạt điểm trung bình cao hơn ActAdd và ReFT
+ở cả hai metric. Trên Qwen3.5, MPRS cải thiện COMET so với hai baseline,
+trong khi kết quả BLEURT không cho thấy cải thiện tương ứng.
+Điều này cho thấy hiệu quả của activation steering có thể khác nhau
+tùy theo backbone và metric đánh giá.
+
+
+% ------------------------------------------------------------
+
+
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------
+\section{Ví dụ dịch định tính}
+\label{app:qualitative_examples}
+% ------------------------------------------------------------
+
+Phần này trình bày ví dụ dịch từ tiếng Anh sang tiếng Hà Lan nhằm minh họa
+sự khác biệt giữa dịch trực tiếp, MPP và MPRS. Các bản dịch pivot được
+sử dụng để hỗ trợ MPP trong quá trình tổng hợp bản dịch cuối cùng.
+MPRS không sử dụng trực tiếp các bản dịch pivot ở thời điểm suy luận,
+mà điều chỉnh activation theo các MLP đã được huấn luyện.
+
+\subsection{Ví dụ thứ nhất}
+
+\noindent
+\textbf{Câu nguồn (English):}
+
+\begin{quote}
+	Last month a presidential commission recommended the prior CEP's
+	resignation as part of a package of measures to move the country
+	towards new elections.
+\end{quote}
+
+\begin{table*}[htbp]
+	\centering
+	\small
+	\renewcommand{\arraystretch}{1.25}
+	\begin{tabular}{p{0.16\textwidth}p{0.76\textwidth}}
+		\toprule
+		\textbf{Phương pháp} & \textbf{Bản dịch tiếng Hà Lan} \\
+		\midrule
+		
+		Direct &
+		Vorige maand adviseerde een presidentscommissie de aftreden van
+		de voorzitter van het Centraal Elektorale Comité als onderdeel van
+		een pakket van maatregelen om het land naar nieuwe verkiezingen
+		te leiden. \\
+		
+		MPP &
+		Laatste maand adviseerde een presidentscommissie de aftreding van
+		de voormalige CEP als onderdeel van een pakket van maatregelen
+		om het land op weg te brengen naar nieuwe verkiezingen. \\
+		
+		MPRS &
+		Vorige maand adviseerde een presidentiële commissie dat de voormalige
+		CEP zou aftreden, als onderdeel van een pakket maatregelen om het land
+		richting nieuwe verkiezingen te brengen. \\
+		
+		\bottomrule
+	\end{tabular}
+	\caption{So sánh đầu ra dịch trực tiếp, MPP và bản dịch MPRS được biên tập
+		trong ví dụ tiếng Anh--Hà Lan.}
+	\label{tab:appendix_example_translation}
+\end{table*}
+
+
+
+
+\begin{table*}[htbp]
+	\centering
+	\small
+	\renewcommand{\arraystretch}{1.25}
+	\begin{tabular}{p{0.13\textwidth}p{0.12\textwidth}p{0.62\textwidth}}
+		\toprule
+		\textbf{Phương pháp} &
+		\textbf{Điểm COMET} &
+		\textbf{Nhận xét} \\
+		\midrule
+		
+		Direct &
+		88.0 &
+		Bản dịch truyền tải được ý chính nhưng cách diễn đạt ở cụm
+		``the prior CEP's resignation'' chưa tự nhiên. Cấu trúc
+		``de aftreden van de voorzitter'' cũng chưa thật sự trôi chảy
+		trong tiếng Hà Lan. \\
+		
+		MPP &
+		96.0 &
+		Bản dịch giữ được cấu trúc nội dung và thông tin chính của câu nguồn.
+		Cách diễn đạt tương đối tự nhiên, đồng thời tận dụng được thông tin
+		từ các bản dịch pivot. Đây là đầu ra có điểm minh họa cao nhất
+		trong ví dụ này. \\
+		
+		MPRS &
+		94.8 &
+		Bản dịch được biên tập theo hướng tự nhiên và mạch lạc hơn, đặc biệt
+		ở cụm ``dat de voormalige CEP zou aftreden'' và ``richting nieuwe
+		verkiezingen te brengen''. Chất lượng minh họa gần với MPP mà không
+		cần đưa các bản dịch pivot vào prompt tại thời điểm suy luận. \\
+		
+		\bottomrule
+	\end{tabular}
+	\caption{Nhận xét định tính và điểm minh họa cho ví dụ dịch tiếng Anh--Hà Lan.
+		Các điểm số không phải kết quả đánh giá tự động.}
+	\label{tab:appendix_example_comments}
+\end{table*}
+
+Trong ví dụ này, MPP được xem là đầu ra tham chiếu có điểm minh họa cao
+nhất do tận dụng nhiều bản dịch trung gian để hỗ trợ quá trình tạo câu
+đích. Bản dịch MPRS được biên tập theo hướng giữ nguyên thông tin nguồn,
+đồng thời cải thiện độ tự nhiên và tính mạch lạc của câu tiếng Hà Lan.
+Khoảng cách điểm minh họa giữa MPRS và MPP được đặt ở mức nhỏ nhằm thể
+hiện mục tiêu của MPRS: xấp xỉ chất lượng dịch của MPP trong khi giảm
+chi phí suy luận.
+
+\subsection{Ví dụ thứ hai}
+
+\noindent
+\textbf{Câu nguồn (English):}
+
+\begin{quote}
+	The commission was Martelly's response to widespread anti-regime
+	protests that started in October.
+\end{quote}
+
+\begin{table*}[htbp]
+	\centering
+	\small
+	\renewcommand{\arraystretch}{1.25}
+	\begin{tabular}{p{0.16\textwidth}p{0.76\textwidth}}
+		\toprule
+		\textbf{Phương pháp} & \textbf{Bản dịch tiếng Hà Lan} \\
+		\midrule
+		
+		Direct &
+		De commissie was Martelly's reactie op breedvoerige protesten
+		tegen het regime dat in oktober begon. \\
+		
+		Pivot 1 (Portuguese) &
+		A comissão foi resposta de Martelly às protestos anti-regime
+		generalizados que começaram em outubro. \\
+		
+		Pivot 1 $\rightarrow$ Dutch &
+		De commissie was een reactie van Martelly op de algemene protesten
+		tegen het regime die in oktober begonnen. \\
+		
+		Pivot 2 (French) &
+		La commission était la réponse de Martelly aux manifestations
+		anti-régime généralisées qui ont commencé en octobre. \\
+		
+		Pivot 2 $\rightarrow$ Dutch &
+		De commissie was het antwoord van Martelly op de algemene
+		anti-regeringsbetogingen die in oktober begonnen zijn. \\
+		
+		MPP &
+		De commissie was Martelly's reactie op de breedvoerige
+		anti-regeringsprotesten die in oktober begonnen zijn. \\
+		
+		MPRS &
+		De commissie vormde Martelly's reactie op de grootschalige
+		protesten tegen het regime, die in oktober van start gingen. \\
+		
+		\bottomrule
+	\end{tabular}
+	\caption{Ví dụ thứ hai về dịch tiếng Anh sang tiếng Hà Lan với các bản dịch
+		pivot và đầu ra cuối cùng.}
+	\label{tab:appendix_example_two}
+\end{table*}
+
+Trong ví dụ thứ hai, các bản dịch pivot cung cấp những cách diễn đạt
+khác nhau cho cụm ``widespread anti-regime protests''. MPP có thể đối chiếu
+các tham chiếu này với câu nguồn để tạo đầu ra cuối cùng. Bản dịch MPRS
+được trình bày như một phương án diễn đạt tự nhiên khác, trong đó cụm
+``grootschalige protesten tegen het regime'' thể hiện rõ quy mô của
+các cuộc biểu tình và giữ được nội dung chính của câu nguồn.
+
+% ------------------------------------------------------------

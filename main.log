@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.11.17)  19 NOV 2026 21:57
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.11.17)  30 NOV 2026 12:44
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -168,27 +168,54 @@ Package: xkeyval 2025/11/04 v2.10 package option processing (HA)
 \XKV@depth=\count298
 File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
 )))
-(/usr/local/texlive/2026basic/texmf-dist/tex/latex/tools/indentfirst.sty
-Package: indentfirst 2023/07/02 v1.03 Indent first paragraph (DPC)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/pdfpages/pdfpages.sty
+Package: pdfpages 2025/07/23 v0.6g Insert pages of external PDF documents (AM)
+
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/base/ifthen.sty
+Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
 )
-(/usr/local/texlive/2026basic/texmf-dist/tex/latex/titlesec/titlesec.sty
-Package: titlesec 2025/01/04 v2.17 Sectioning titles
-\ttl@box=\box53
-\beforetitleunit=\skip51
-\aftertitleunit=\skip52
-\ttl@plus=\dimen161
-\ttl@minus=\dimen162
-\ttl@toksa=\toks22
-\titlewidth=\dimen163
-\titlewidthlast=\dimen164
-\titlewidthfirst=\dimen165
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/tools/calc.sty
+Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
+\calc@Acount=\count299
+\calc@Bcount=\count300
+\calc@Adimen=\dimen161
+\calc@Bdimen=\dimen162
+\calc@Askip=\skip51
+\calc@Bskip=\skip52
+LaTeX Info: Redefining \setlength on input line 86.
+LaTeX Info: Redefining \addtolength on input line 87.
+\calc@Ccount=\count301
+\calc@Cskip=\skip53
 )
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/eso-pic/eso-pic.sty
+Package: eso-pic 2025/12/10 v3.0d eso-pic (RN)
+\ESO@tempdima=\dimen163
+\ESO@tempdimb=\dimen164
+
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: xetex.def on input line 274.
+
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-def/xetex.def
+File: xetex.def 2025/11/01 v5.0p Graphics/color driver for xetex
+)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+))
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/etoolbox/etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
-\etb@tempcnta=\count299
-)
-(/usr/local/texlive/2026basic/texmf-dist/tex/latex/setspace/setspace.sty
-Package: setspace 2022/12/04 v6.7b set line spacing
+\etb@tempcnta=\count302
 )
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/graphicx.sty
 Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
@@ -203,16 +230,66 @@ Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: xetex.def on input line 106.
-
-(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-def/xetex.def
-File: xetex.def 2025/11/01 v5.0p Graphics/color driver for xetex
-))
-\Gin@req@height=\dimen166
-\Gin@req@width=\dimen167
+)
+\Gin@req@height=\dimen165
+\Gin@req@width=\dimen166
+)
+\AM@pagewidth=\dimen167
+\AM@pageheight=\dimen168
+\AM@fboxrule=\dimen169
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/pdfpages/ppxetex.def
+File: ppxetex.def 2025/07/23 v0.6g Pdfpages driver for XeTeX (AM)
+)
+\pdfpages@includegraphics@status=\count303
+\AM@pagebox=\box53
+\AM@global@opts=\toks22
+\AM@pagecnt=\count304
+\AM@toc@title=\toks23
+\AM@lof@heading=\toks24
+\c@AM@survey=\count305
+\AM@templatesizebox=\box54
+)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/tools/indentfirst.sty
+Package: indentfirst 2023/07/02 v1.03 Indent first paragraph (DPC)
+)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/titlesec/titlesec.sty
+Package: titlesec 2025/01/04 v2.17 Sectioning titles
+\ttl@box=\box55
+\beforetitleunit=\skip54
+\aftertitleunit=\skip55
+\ttl@plus=\dimen170
+\ttl@minus=\dimen171
+\ttl@toksa=\toks25
+\titlewidth=\dimen172
+\titlewidthlast=\dimen173
+\titlewidthfirst=\dimen174
+)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/setspace/setspace.sty
+Package: setspace 2022/12/04 v6.7b set line spacing
+)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen175
+\lightrulewidth=\dimen176
+\cmidrulewidth=\dimen177
+\belowrulesep=\dimen178
+\belowbottomsep=\dimen179
+\aboverulesep=\dimen180
+\abovetopsep=\dimen181
+\cmidrulesep=\dimen182
+\cmidrulekern=\dimen183
+\defaultaddspace=\dimen184
+\@cmidla=\count306
+\@cmidlb=\count307
+\@aboverulesep=\dimen185
+\@belowrulesep=\dimen186
+\@thisruleclass=\count308
+\@lastruleclass=\count309
+\@thisrulewidth=\dimen187
 )
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsmath.sty
 Package: amsmath 2025/07/09 v2.17z AMS math features
-\@mathmargin=\skip53
+\@mathmargin=\skip56
 
 For additional information on amsmath, use the `?' option.
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amstext.sty
@@ -220,61 +297,61 @@ Package: amstext 2024/11/17 v2.01 AMS text
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
-\@emptytoks=\toks23
-\ex@=\dimen168
+\@emptytoks=\toks26
+\ex@=\dimen188
 ))
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
-\pmbraise@=\dimen169
+\pmbraise@=\dimen189
 )
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsmath/amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
-\inf@bad=\count300
+\inf@bad=\count310
 LaTeX Info: Redefining \frac on input line 233.
-\uproot@=\count301
-\leftroot@=\count302
+\uproot@=\count311
+\leftroot@=\count312
 LaTeX Info: Redefining \overline on input line 398.
 LaTeX Info: Redefining \colon on input line 409.
-\classnum@=\count303
-\DOTSCASE@=\count304
+\classnum@=\count313
+\DOTSCASE@=\count314
 LaTeX Info: Redefining \ldots on input line 495.
 LaTeX Info: Redefining \dots on input line 498.
 LaTeX Info: Redefining \cdots on input line 619.
-\Mathstrutbox@=\box54
-\strutbox@=\box55
+\Mathstrutbox@=\box56
+\strutbox@=\box57
 LaTeX Info: Redefining \big on input line 721.
 LaTeX Info: Redefining \Big on input line 722.
 LaTeX Info: Redefining \bigg on input line 723.
 LaTeX Info: Redefining \Bigg on input line 724.
-\big@size=\dimen170
+\big@size=\dimen190
 LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
 LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
-\macc@depth=\count305
+\macc@depth=\count315
 LaTeX Info: Redefining \bmod on input line 904.
 LaTeX Info: Redefining \pmod on input line 909.
 LaTeX Info: Redefining \smash on input line 939.
 LaTeX Info: Redefining \relbar on input line 969.
 LaTeX Info: Redefining \Relbar on input line 970.
-\c@MaxMatrixCols=\count306
+\c@MaxMatrixCols=\count316
 \dotsspace@=\muskip17
-\c@parentequation=\count307
-\dspbrk@lvl=\count308
-\tag@help=\toks24
-\row@=\count309
-\column@=\count310
-\maxfields@=\count311
-\andhelp@=\toks25
-\eqnshift@=\dimen171
-\alignsep@=\dimen172
-\tagshift@=\dimen173
-\tagwidth@=\dimen174
-\totwidth@=\dimen175
-\lineht@=\dimen176
-\@envbody=\toks26
-\multlinegap=\skip54
-\multlinetaggap=\skip55
-\mathdisplay@stack=\toks27
+\c@parentequation=\count317
+\dspbrk@lvl=\count318
+\tag@help=\toks27
+\row@=\count319
+\column@=\count320
+\maxfields@=\count321
+\andhelp@=\toks28
+\eqnshift@=\dimen191
+\alignsep@=\dimen192
+\tagshift@=\dimen193
+\tagwidth@=\dimen194
+\totwidth@=\dimen195
+\lineht@=\dimen196
+\@envbody=\toks29
+\multlinegap=\skip57
+\multlinetaggap=\skip58
+\mathdisplay@stack=\toks30
 LaTeX Info: Redefining \[ on input line 2950.
 LaTeX Info: Redefining \] on input line 2951.
 )
@@ -291,60 +368,47 @@ LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 ))
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/tools/array.sty
 Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
-\col@sep=\dimen177
-\ar@mcellbox=\box56
-\extrarowheight=\dimen178
-\NC@list=\toks28
-\extratabsurround=\skip56
-\backup@length=\skip57
-\ar@cellbox=\box57
+\col@sep=\dimen197
+\ar@mcellbox=\box58
+\extrarowheight=\dimen198
+\NC@list=\toks31
+\extratabsurround=\skip59
+\backup@length=\skip60
+\ar@cellbox=\box59
 )
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/tools/longtable.sty
 Package: longtable 2025-10-13 v4.24 Multi-page Table package (DPC)
-\LTleft=\skip58
-\LTright=\skip59
-\LTpre=\skip60
-\LTpost=\skip61
-\LTchunksize=\count312
-\LTcapwidth=\dimen179
-\LT@head=\box58
-\LT@firsthead=\box59
-\LT@foot=\box60
-\LT@lastfoot=\box61
-\LT@gbox=\box62
-\LT@cols=\count313
-\LT@rows=\count314
-\c@LT@tables=\count315
-\c@LT@chunks=\count316
-\LT@p@ftn=\toks29
-)
-(/usr/local/texlive/2026basic/texmf-dist/tex/latex/booktabs/booktabs.sty
-Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
-\heavyrulewidth=\dimen180
-\lightrulewidth=\dimen181
-\cmidrulewidth=\dimen182
-\belowrulesep=\dimen183
-\belowbottomsep=\dimen184
-\aboverulesep=\dimen185
-\abovetopsep=\dimen186
-\cmidrulesep=\dimen187
-\cmidrulekern=\dimen188
-\defaultaddspace=\dimen189
-\@cmidla=\count317
-\@cmidlb=\count318
-\@aboverulesep=\dimen190
-\@belowrulesep=\dimen191
-\@thisruleclass=\count319
-\@lastruleclass=\count320
-\@thisrulewidth=\dimen192
+\LTleft=\skip61
+\LTright=\skip62
+\LTpre=\skip63
+\LTpost=\skip64
+\LTchunksize=\count322
+\LTcapwidth=\dimen199
+\LT@head=\box60
+\LT@firsthead=\box61
+\LT@foot=\box62
+\LT@lastfoot=\box63
+\LT@gbox=\box64
+\LT@cols=\count323
+\LT@rows=\count324
+\c@LT@tables=\count325
+\c@LT@chunks=\count326
+\LT@p@ftn=\toks32
 )
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/float/float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
-\c@float@type=\count321
-\float@exts=\toks30
-\float@box=\box63
-\@float@everytoks=\toks31
-\@floatcapt=\box64
+\c@float@type=\count327
+\float@exts=\toks33
+\float@box=\box65
+\@float@everytoks=\toks34
+\@floatcapt=\box66
+)
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/multirow/multirow.sty
+Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
+\multirow@colwidth=\skip65
+\multirow@cntb=\count328
+\multirow@dima=\skip66
+\bigstrutjot=\dimen256
 )
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/biblatex/biblatex.sty
 Package: biblatex 2026/09/24 v3.22a programmable bibliographies (PK/MW)
@@ -371,75 +435,72 @@ Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
 ))
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/logreq/logreq.sty
 Package: logreq 2010/08/04 v1.0 xml request logger
-\lrq@indent=\count322
+\lrq@indent=\count329
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/logreq/logreq.def
 File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
 ))
-(/usr/local/texlive/2026basic/texmf-dist/tex/latex/base/ifthen.sty
-Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
-)
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/url/url.sty
 \Urlmuskip=\muskip18
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
-\c@tabx@nest=\count323
-\c@listtotal=\count324
-\c@listcount=\count325
-\c@liststart=\count326
-\c@liststop=\count327
-\c@citecount=\count328
-\c@citetotal=\count329
-\c@multicitecount=\count330
-\c@multicitetotal=\count331
-\c@instcount=\count332
-\c@maxnames=\count333
-\c@minnames=\count334
-\c@maxitems=\count335
-\c@minitems=\count336
-\c@citecounter=\count337
-\c@maxcitecounter=\count338
-\c@savedcitecounter=\count339
-\c@uniquelist=\count340
-\c@uniquename=\count341
-\c@refsection=\count342
-\c@refsegment=\count343
-\c@maxextratitle=\count344
-\c@maxextratitleyear=\count345
-\c@maxextraname=\count346
-\c@maxextradate=\count347
-\c@maxextraalpha=\count348
-\c@abbrvpenalty=\count349
-\c@highnamepenalty=\count350
-\c@lownamepenalty=\count351
-\c@maxparens=\count352
-\c@parenlevel=\count353
-\blx@tempcnta=\count354
-\blx@tempcntb=\count355
-\blx@tempcntc=\count356
-\c@blx@maxsection=\count357
-\blx@maxsegment@0=\count358
-\blx@notetype=\count359
-\blx@parenlevel@text=\count360
-\blx@parenlevel@foot=\count361
-\blx@sectionciteorder@0=\count362
-\blx@sectionciteorderinternal@0=\count363
-\blx@entrysetcounter=\count364
-\blx@biblioinstance=\count365
-\labelnumberwidth=\skip62
-\labelalphawidth=\skip63
-\biblabelsep=\skip64
-\bibitemsep=\skip65
-\bibnamesep=\skip66
-\bibinitsep=\skip67
-\bibparsep=\skip68
-\bibhang=\skip69
+\c@tabx@nest=\count330
+\c@listtotal=\count331
+\c@listcount=\count332
+\c@liststart=\count333
+\c@liststop=\count334
+\c@citecount=\count335
+\c@citetotal=\count336
+\c@multicitecount=\count337
+\c@multicitetotal=\count338
+\c@instcount=\count339
+\c@maxnames=\count340
+\c@minnames=\count341
+\c@maxitems=\count342
+\c@minitems=\count343
+\c@citecounter=\count344
+\c@maxcitecounter=\count345
+\c@savedcitecounter=\count346
+\c@uniquelist=\count347
+\c@uniquename=\count348
+\c@refsection=\count349
+\c@refsegment=\count350
+\c@maxextratitle=\count351
+\c@maxextratitleyear=\count352
+\c@maxextraname=\count353
+\c@maxextradate=\count354
+\c@maxextraalpha=\count355
+\c@abbrvpenalty=\count356
+\c@highnamepenalty=\count357
+\c@lownamepenalty=\count358
+\c@maxparens=\count359
+\c@parenlevel=\count360
+\blx@tempcnta=\count361
+\blx@tempcntb=\count362
+\blx@tempcntc=\count363
+\c@blx@maxsection=\count364
+\blx@maxsegment@0=\count365
+\blx@notetype=\count366
+\blx@parenlevel@text=\count367
+\blx@parenlevel@foot=\count368
+\blx@sectionciteorder@0=\count369
+\blx@sectionciteorderinternal@0=\count370
+\blx@entrysetcounter=\count371
+\blx@biblioinstance=\count372
+\labelnumberwidth=\skip67
+\labelalphawidth=\skip68
+\biblabelsep=\skip69
+\bibitemsep=\skip70
+\bibnamesep=\skip71
+\bibinitsep=\skip72
+\bibparsep=\skip73
+\bibhang=\skip74
 \blx@bcfin=\read3
 \blx@bcfout=\write3
 \blx@langwohyphens=\language24
-\c@mincomprange=\count366
-\c@maxcomprange=\count367
-\c@mincompwidth=\count368
+\c@mincomprange=\count373
+\c@maxcomprange=\count374
+\c@mincompwidth=\count375
 Package biblatex Info: Trying to load biblatex default data model...
 Package biblatex Info: ... file 'blx-dm.def' found.
 
@@ -450,88 +511,88 @@ Package biblatex Info: Trying to load biblatex style data model...
 Package biblatex Info: ... file 'authoryear.dbx' not found.
 Package biblatex Info: Trying to load biblatex custom data model...
 Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
-\c@afterword=\count369
-\c@savedafterword=\count370
-\c@annotator=\count371
-\c@savedannotator=\count372
-\c@author=\count373
-\c@savedauthor=\count374
-\c@bookauthor=\count375
-\c@savedbookauthor=\count376
-\c@commentator=\count377
-\c@savedcommentator=\count378
-\c@editor=\count379
-\c@savededitor=\count380
-\c@editora=\count381
-\c@savededitora=\count382
-\c@editorb=\count383
-\c@savededitorb=\count384
-\c@editorc=\count385
-\c@savededitorc=\count386
-\c@foreword=\count387
-\c@savedforeword=\count388
-\c@holder=\count389
-\c@savedholder=\count390
-\c@introduction=\count391
-\c@savedintroduction=\count392
-\c@namea=\count393
-\c@savednamea=\count394
-\c@nameb=\count395
-\c@savednameb=\count396
-\c@namec=\count397
-\c@savednamec=\count398
-\c@translator=\count399
-\c@savedtranslator=\count400
-\c@shortauthor=\count401
-\c@savedshortauthor=\count402
-\c@shorteditor=\count403
-\c@savedshorteditor=\count404
-\c@labelname=\count405
-\c@savedlabelname=\count406
-\c@institution=\count407
-\c@savedinstitution=\count408
-\c@lista=\count409
-\c@savedlista=\count410
-\c@listb=\count411
-\c@savedlistb=\count412
-\c@listc=\count413
-\c@savedlistc=\count414
-\c@listd=\count415
-\c@savedlistd=\count416
-\c@liste=\count417
-\c@savedliste=\count418
-\c@listf=\count419
-\c@savedlistf=\count420
-\c@location=\count421
-\c@savedlocation=\count422
-\c@organization=\count423
-\c@savedorganization=\count424
-\c@origlocation=\count425
-\c@savedoriglocation=\count426
-\c@origpublisher=\count427
-\c@savedorigpublisher=\count428
-\c@publisher=\count429
-\c@savedpublisher=\count430
-\c@language=\count431
-\c@savedlanguage=\count432
-\c@origlanguage=\count433
-\c@savedoriglanguage=\count434
-\c@pageref=\count435
-\c@savedpageref=\count436
-\shorthandwidth=\skip70
-\shortjournalwidth=\skip71
-\shortserieswidth=\skip72
-\shorttitlewidth=\skip73
-\shortauthorwidth=\skip74
-\shorteditorwidth=\skip75
-\locallabelnumberwidth=\skip76
-\locallabelalphawidth=\skip77
-\localshorthandwidth=\skip78
-\localshortjournalwidth=\skip79
-\localshortserieswidth=\skip80
-\localshorttitlewidth=\skip81
-\localshortauthorwidth=\skip82
-\localshorteditorwidth=\skip83
+\c@afterword=\count376
+\c@savedafterword=\count377
+\c@annotator=\count378
+\c@savedannotator=\count379
+\c@author=\count380
+\c@savedauthor=\count381
+\c@bookauthor=\count382
+\c@savedbookauthor=\count383
+\c@commentator=\count384
+\c@savedcommentator=\count385
+\c@editor=\count386
+\c@savededitor=\count387
+\c@editora=\count388
+\c@savededitora=\count389
+\c@editorb=\count390
+\c@savededitorb=\count391
+\c@editorc=\count392
+\c@savededitorc=\count393
+\c@foreword=\count394
+\c@savedforeword=\count395
+\c@holder=\count396
+\c@savedholder=\count397
+\c@introduction=\count398
+\c@savedintroduction=\count399
+\c@namea=\count400
+\c@savednamea=\count401
+\c@nameb=\count402
+\c@savednameb=\count403
+\c@namec=\count404
+\c@savednamec=\count405
+\c@translator=\count406
+\c@savedtranslator=\count407
+\c@shortauthor=\count408
+\c@savedshortauthor=\count409
+\c@shorteditor=\count410
+\c@savedshorteditor=\count411
+\c@labelname=\count412
+\c@savedlabelname=\count413
+\c@institution=\count414
+\c@savedinstitution=\count415
+\c@lista=\count416
+\c@savedlista=\count417
+\c@listb=\count418
+\c@savedlistb=\count419
+\c@listc=\count420
+\c@savedlistc=\count421
+\c@listd=\count422
+\c@savedlistd=\count423
+\c@liste=\count424
+\c@savedliste=\count425
+\c@listf=\count426
+\c@savedlistf=\count427
+\c@location=\count428
+\c@savedlocation=\count429
+\c@organization=\count430
+\c@savedorganization=\count431
+\c@origlocation=\count432
+\c@savedoriglocation=\count433
+\c@origpublisher=\count434
+\c@savedorigpublisher=\count435
+\c@publisher=\count436
+\c@savedpublisher=\count437
+\c@language=\count438
+\c@savedlanguage=\count439
+\c@origlanguage=\count440
+\c@savedoriglanguage=\count441
+\c@pageref=\count442
+\c@savedpageref=\count443
+\shorthandwidth=\skip75
+\shortjournalwidth=\skip76
+\shortserieswidth=\skip77
+\shorttitlewidth=\skip78
+\shortauthorwidth=\skip79
+\shorteditorwidth=\skip80
+\locallabelnumberwidth=\skip81
+\locallabelalphawidth=\skip82
+\localshorthandwidth=\skip83
+\localshortjournalwidth=\skip84
+\localshortserieswidth=\skip85
+\localshorttitlewidth=\skip86
+\localshortauthorwidth=\skip87
+\localshorteditorwidth=\skip88
 Package biblatex Info: Trying to load enhanced support for Unicode engines...
 Package biblatex Info: ... file 'blx-unicode.def' found.
 
@@ -547,19 +608,19 @@ Package biblatex Info: ... file 'biblatex.def' found.
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/biblatex/biblatex.def
 File: biblatex.def 2026/09/24 v3.22a biblatex compatibility (PK/MW)
-\c@textcitecount=\count437
-\c@textcitetotal=\count438
-\c@textcitemaxnames=\count439
-\c@biburlbigbreakpenalty=\count440
-\c@biburlbreakpenalty=\count441
-\c@biburlnumpenalty=\count442
-\c@biburlucpenalty=\count443
-\c@biburllcpenalty=\count444
+\c@textcitecount=\count444
+\c@textcitetotal=\count445
+\c@textcitemaxnames=\count446
+\c@biburlbigbreakpenalty=\count447
+\c@biburlbreakpenalty=\count448
+\c@biburlnumpenalty=\count449
+\c@biburlucpenalty=\count450
+\c@biburllcpenalty=\count451
 \biburlbigskip=\muskip19
 \biburlnumskip=\muskip20
 \biburlucskip=\muskip21
 \biburllcskip=\muskip22
-\c@smartand=\count445
+\c@smartand=\count452
 )
 Package biblatex Info: Trying to load bibliography style 'authoryear'...
 Package biblatex Info: ... file 'authoryear.bbx' found.
@@ -571,8 +632,8 @@ Package biblatex Info: ... file 'standard.bbx' found.
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/biblatex/bbx/standard.bbx
 File: standard.bbx 2026/09/24 v3.22a biblatex bibliography style (PK/MW)
-\c@bbx:relatedcount=\count446
-\c@bbx:relatedtotal=\count447
+\c@bbx:relatedcount=\count453
+\c@bbx:relatedtotal=\count454
 ))
 Package biblatex Info: Trying to load citation style 'authoryear'...
 Package biblatex Info: ... file 'authoryear.cbx' found.
@@ -605,7 +666,7 @@ Package: blx-case-expl3 2026/09/24 v3.22a expl3 case changing code for biblatex
 
 ))
 Package biblatex Info: Delimiter 'nameyeardelim' in context '' already defined,
- overwriting on input line 111.
+ overwriting on input line 118.
  (/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/hyperref.sty
 Package: hyperref 2026-01-29 v7.01p Hypertext links for LaTeX
 
@@ -629,15 +690,15 @@ Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
 ing.sty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
-\c@section@level=\count448
+\c@section@level=\count455
 )
 (/usr/local/texlive/2026basic/texmf-dist/tex/generic/stringenc/stringenc.sty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
 )
-\@linkdim=\dimen193
-\Hy@linkcounter=\count449
-\Hy@pagecounter=\count450
+\@linkdim=\dimen257
+\Hy@linkcounter=\count456
+\Hy@pagecounter=\count457
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/pd1enc.def
 File: pd1enc.def 2026-01-29 v7.01p Hyperref: PDFDocEncoding definition (HO)
@@ -645,7 +706,7 @@ File: pd1enc.def 2026-01-29 v7.01p Hyperref: PDFDocEncoding definition (HO)
 (/usr/local/texlive/2026basic/texmf-dist/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count451
+\Hy@SavedSpaceFactor=\count458
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/puenc.def
 File: puenc.def 2026-01-29 v7.01p Hyperref: PDF Unicode definition (HO)
@@ -659,9 +720,9 @@ Package hyperref Info: Plain pages OFF on input line 4216.
 Package hyperref Info: Backreferencing OFF on input line 4221.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4468.
-\c@Hy@tempcnt=\count452
+\c@Hy@tempcnt=\count459
 LaTeX Info: Redefining \url on input line 4807.
-\XeTeXLinkMargin=\dimen194
+\XeTeXLinkMargin=\dimen258
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
@@ -670,9 +731,9 @@ Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
-\Fld@menulength=\count453
-\Field@Width=\dimen195
-\Fld@charsize=\dimen196
+\Fld@menulength=\count460
+\Field@Width=\dimen259
+\Fld@charsize=\dimen260
 Package hyperref Info: Hyper figures OFF on input line 6084.
 Package hyperref Info: Link nesting OFF on input line 6089.
 Package hyperref Info: Hyper index ON on input line 6092.
@@ -680,18 +741,18 @@ Package hyperref Info: backreferencing OFF on input line 6099.
 Package hyperref Info: Link coloring ON on input line 6102.
 Package hyperref Info: Link coloring with OCG OFF on input line 6109.
 Package hyperref Info: PDF/A mode OFF on input line 6114.
-\Hy@abspage=\count454
-\c@Item=\count455
-\c@Hfootnote=\count456
+\Hy@abspage=\count461
+\c@Item=\count462
+\c@Hfootnote=\count463
 )
 Package hyperref Info: Driver (autodetected): hxetex.
  (/usr/local/texlive/2026basic/texmf-dist/tex/latex/hyperref/hxetex.def
 File: hxetex.def 2026-01-29 v7.01p Hyperref driver for XeTeX
-\pdfm@box=\box65
-\c@Hy@AnnotLevel=\count457
-\HyField@AnnotCount=\count458
-\Fld@listcount=\count459
-\c@bookmark@seq@number=\count460
+\pdfm@box=\box67
+\c@Hy@AnnotLevel=\count464
+\HyField@AnnotCount=\count465
+\Fld@listcount=\count466
+\c@bookmark@seq@number=\count467
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/rerunfilecheck/rerunfilechec
 k.sty
@@ -704,40 +765,44 @@ Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 84.
 )
-\Hy@SectionHShift=\skip84
+\Hy@SectionHShift=\skip89
 )
 
 Package biblatex Warning: 'babel/polyglossia' detected but 'csquotes' missing.
 (biblatex)                Loading 'csquotes' recommended.
 
-\@quotelevel=\count461
-\@quotereset=\count462
+\@quotelevel=\count468
+\@quotereset=\count469
 (./main.aux
 Package babel Info: 'vietnamese' activates 'vietnamese' shorthands.
 (babel)             Reported on input line 9.
+
+
+LaTeX Warning: Label `fig:cod' multiply defined.
+
 )
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 137.
-LaTeX Font Info:    ... okay on input line 137.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 137.
-LaTeX Font Info:    ... okay on input line 137.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 137.
-LaTeX Font Info:    ... okay on input line 137.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 137.
-LaTeX Font Info:    ... okay on input line 137.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 137.
-LaTeX Font Info:    ... okay on input line 137.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 137.
-LaTeX Font Info:    ... okay on input line 137.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 137.
-LaTeX Font Info:    ... okay on input line 137.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 137.
-LaTeX Font Info:    ... okay on input line 137.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 137.
-LaTeX Font Info:    ... okay on input line 137.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 137.
-LaTeX Font Info:    ... okay on input line 137.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 144.
+LaTeX Font Info:    ... okay on input line 144.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 144.
+LaTeX Font Info:    ... okay on input line 144.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 144.
+LaTeX Font Info:    ... okay on input line 144.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 144.
+LaTeX Font Info:    ... okay on input line 144.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 144.
+LaTeX Font Info:    ... okay on input line 144.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 144.
+LaTeX Font Info:    ... okay on input line 144.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 144.
+LaTeX Font Info:    ... okay on input line 144.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 144.
+LaTeX Font Info:    ... okay on input line 144.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 144.
+LaTeX Font Info:    ... okay on input line 144.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 144.
+LaTeX Font Info:    ... okay on input line 144.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
@@ -780,67 +845,80 @@ Package fontspec Info:
 
 \symlegacymaths=\mathgroup6
 LaTeX Font Info:    Overwriting symbol font `legacymaths' in version `bold'
-(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 137.
-LaTeX Font Info:    Redeclaring math accent \acute on input line 137.
-LaTeX Font Info:    Redeclaring math accent \grave on input line 137.
-LaTeX Font Info:    Redeclaring math accent \ddot on input line 137.
-LaTeX Font Info:    Redeclaring math accent \tilde on input line 137.
-LaTeX Font Info:    Redeclaring math accent \bar on input line 137.
-LaTeX Font Info:    Redeclaring math accent \breve on input line 137.
-LaTeX Font Info:    Redeclaring math accent \check on input line 137.
-LaTeX Font Info:    Redeclaring math accent \hat on input line 137.
-LaTeX Font Info:    Redeclaring math accent \dot on input line 137.
-LaTeX Font Info:    Redeclaring math accent \mathring on input line 137.
-LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 137.
-LaTeX Font Info:    Redeclaring math symbol \Delta on input line 137.
-LaTeX Font Info:    Redeclaring math symbol \Theta on input line 137.
-LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 137.
-LaTeX Font Info:    Redeclaring math symbol \Xi on input line 137.
-LaTeX Font Info:    Redeclaring math symbol \Pi on input line 137.
-LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 137.
-LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 137.
-LaTeX Font Info:    Redeclaring math symbol \Phi on input line 137.
-LaTeX Font Info:    Redeclaring math symbol \Psi on input line 137.
-LaTeX Font Info:    Redeclaring math symbol \Omega on input line 137.
-LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 137.
-LaTeX Font Info:    Redeclaring symbol font `operators' on input line 137.
+(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 144.
+LaTeX Font Info:    Redeclaring math accent \acute on input line 144.
+LaTeX Font Info:    Redeclaring math accent \grave on input line 144.
+LaTeX Font Info:    Redeclaring math accent \ddot on input line 144.
+LaTeX Font Info:    Redeclaring math accent \tilde on input line 144.
+LaTeX Font Info:    Redeclaring math accent \bar on input line 144.
+LaTeX Font Info:    Redeclaring math accent \breve on input line 144.
+LaTeX Font Info:    Redeclaring math accent \check on input line 144.
+LaTeX Font Info:    Redeclaring math accent \hat on input line 144.
+LaTeX Font Info:    Redeclaring math accent \dot on input line 144.
+LaTeX Font Info:    Redeclaring math accent \mathring on input line 144.
+LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 144.
+LaTeX Font Info:    Redeclaring math symbol \Delta on input line 144.
+LaTeX Font Info:    Redeclaring math symbol \Theta on input line 144.
+LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 144.
+LaTeX Font Info:    Redeclaring math symbol \Xi on input line 144.
+LaTeX Font Info:    Redeclaring math symbol \Pi on input line 144.
+LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 144.
+LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 144.
+LaTeX Font Info:    Redeclaring math symbol \Phi on input line 144.
+LaTeX Font Info:    Redeclaring math symbol \Psi on input line 144.
+LaTeX Font Info:    Redeclaring math symbol \Omega on input line 144.
+LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 144.
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 144.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `normal' on input line 137.
+(Font)              `operators' in the math version `normal' on input line 144.
 
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  OT1/cmr/m/n --> TU/TimesNewRoman(0)/m/n on input line 1
-37.
+44.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `bold' on input line 137.
+(Font)              `operators' in the math version `bold' on input line 144.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
 (Font)                  OT1/cmr/bx/n --> TU/TimesNewRoman(0)/m/n on input line 
-137.
+144.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  TU/TimesNewRoman(0)/m/n --> TU/TimesNewRoman(0)/m/n on 
-input line 137.
+input line 144.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
 (Font)                  OT1/cmr/m/it --> TU/TimesNewRoman(0)/m/it on input line
- 137.
+ 144.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
 (Font)                  OT1/cmr/bx/n --> TU/TimesNewRoman(0)/b/n on input line 
-137.
+144.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 137.
+(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 144.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 137.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 144.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
 (Font)                  TU/TimesNewRoman(0)/m/n --> TU/TimesNewRoman(0)/b/n on 
-input line 137.
+input line 144.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
 (Font)                  OT1/cmr/bx/it --> TU/TimesNewRoman(0)/b/it on input lin
-e 137.
+e 144.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 137.
+(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 144.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 137.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 144.
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/pdflscape/pdflscape.sty
+Package: pdflscape 2025-06-23 v0.14 Display of landscape pages in PDF
+
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/pdflscape/pdflscape-nometada
+ta.sty
+Package: pdflscape-nometadata 2025-06-23 v0.14 Display of landscape pages in PD
+F (HO)
+ (/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/lscape.sty
+Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
+)
+Package pdflscape Info: Auto-detected driver: dvipdfm (xetex) on input line 98.
+
+))
 Package biblatex Info: Trying to load language 'vietnamese' -> 'english'...
 Package biblatex Info: ... file 'english.lbx' found.
-(/usr/local/texlive/2026basic/texmf-dist/tex/latex/biblatex/lbx/english.lbx
+ (/usr/local/texlive/2026basic/texmf-dist/tex/latex/biblatex/lbx/english.lbx
 File: english.lbx 2026/09/24 v3.22a biblatex localization (PK/MW)
 )
 Package biblatex Info: XeTeX detected.
@@ -853,25 +931,29 @@ Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'main.bbl' found.
 
 (./main.bbl)
-Package biblatex Info: Reference section=0 on input line 137.
-Package biblatex Info: Reference segment=0 on input line 137.
-
-(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/color.sty
-Package: color 2025/01/14 v1.3e Standard LaTeX Color (DPC)
-
-(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics-cfg/color.cfg
-File: color.cfg 2016/01/02 v1.6 sample color configuration
-)
-Package color Info: Driver file: xetex.def on input line 149.
-
-(/usr/local/texlive/2026basic/texmf-dist/tex/latex/graphics/mathcolor.ltx))
-Package hyperref Info: Link coloring ON on input line 137.
-
-(./main.out) (./main.out)
+Package biblatex Info: Reference section=0 on input line 144.
+Package biblatex Info: Reference segment=0 on input line 144.
+Package hyperref Info: Link coloring ON on input line 144.
+ (./main.out) (./main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
- (./chapters/modau.tex
+File: chapters/cover.pdf Graphic file (type pdf)
+<use chapters/cover.pdf>
+File: chapters/cover.pdf Graphic file (type pdf)
+<use chapters/cover.pdf, page 1>
+File: chapters/cover.pdf Graphic file (type pdf)
+<use chapters/cover.pdf, page 1>
+File: chapters/cover.pdf Graphic file (type pdf)
+<use chapters/cover.pdf, page 1>
+File: chapters/cover.pdf Graphic file (type pdf)
+<use chapters/cover.pdf, page 1>
+File: chapters/cover.pdf Graphic file (type pdf)
+<use chapters/cover.pdf, page 1>
+ [1
+
+
+] (./chapters/modau.tex
 LaTeX Font Info:    Calculating math sizes for size <13> on input line 41.
 
 
@@ -922,139 +1004,473 @@ Underfull \hbox (badness 10000) in paragraph at lines 85--87
 ] (./main.toc [3
 
 
-])
+] [4])
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
- [4] (./danh_muc_viet_tat.tex [5
+ [5] (./danh_muc_viet_tat.tex [6
 
 
-]) [6
+]) [7
 
 ] (./main.lof)
 \tf@lof=\write6
 \openout6 = `main.lof'.
 
 
-[7
+[8
 
 
 ] (./main.lot)
 \tf@lot=\write7
 \openout7 = `main.lot'.
 
- [8
+ [9
 
 
-] (./chapters/chapter1.tex [9
+] [10] (./chapters/chapter1.tex [11
 
 
-] [10] [11] [12] [13] [14]
-[15] [16]
+] [12] [13] [14] [15]
+[16] [17] [18]
 
-LaTeX Warning: Reference `fig:research_motivation' on page 17 undefined on inpu
+LaTeX Warning: Reference `fig:research_motivation' on page 19 undefined on inpu
 t line 150.
 
-[17] [18]
+[19] [20]
 Overfull \hbox (15.90271pt too wide) in paragraph at lines 210--211
 []\TU/TimesNewRoman(0)/m/n/13 Các mô hình được sử dụng trong bài báo gốc bao gồ
 m Llama-3-8B-Instruct ([]AI@Meta,
  []
 
-[19] [20]) (./chapters/chapter2.tex [21]
+[21] [22]) (./chapters/chapter2.tex [23]
 File: figures/transformer_architecture.png Graphic file (type bmp)
 <figures/transformer_architecture.png>
- [22
+ [24
 
-] [23] [24] [25] [26] [27] [28]
-[29] [30]) [31] (./chapters/chapter3.tex [32] [33
+] [25] [26] [27] [28] [29] [30]
+[31] [32]) [33] (./chapters/chapter3.tex [34] [35
 
 ]
 File: figures/Multipivot.drawio.pdf Graphic file (type pdf)
 <use figures/Multipivot.drawio.pdf>
- [34] [35] [36] [37] [38]
-[39]
-
-LaTeX Warning: File `figures/EMNLP.drawio-3.pdf' not found on input line 265.
-
-! Unable to load picture or PDF file 'figures/EMNLP.drawio-3.pdf'.
-<to be read again> 
-                   }
-l.265 ....9\textwidth]{figures/EMNLP.drawio-3.pdf}
-                                                  
-The requested image couldn't be read because
-it was not a recognized image format.
-
-
-! Package graphics Error: Division by 0.
-
-See the graphics package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.265 ....9\textwidth]{figures/EMNLP.drawio-3.pdf}
-                                                  
-Your command was ignored.
-Type  I <command> <return>  to replace it with another command,
-or  <return>  to continue without it.
-
+ [36] [37] [38] [39] [40]
+[41]
 File: figures/EMNLP.drawio-3.pdf Graphic file (type pdf)
 <use figures/EMNLP.drawio-3.pdf>
-! Unable to load picture or PDF file 'figures/EMNLP.drawio-3.pdf'.
-<to be read again> 
-                   \GPT@clipend 
-l.265 ....9\textwidth]{figures/EMNLP.drawio-3.pdf}
-                                                  
-The requested image couldn't be read because
-it was not a recognized image format.
-
-[40] [41] [42] [43]
-Underfull \hbox (badness 2111) in paragraph at lines 436--436
+ [42] [43] [44] [45]
+Underfull \hbox (badness 2111) in paragraph at lines 403--403
 []|\TU/TimesNewRoman(0)/m/n/13 Prompting sử dụng nhiều
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 439--439
+Underfull \hbox (badness 10000) in paragraph at lines 406--406
 []|\TU/TimesNewRoman(0)/m/n/13 Huấn luyện bổ
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 443--443
+Underfull \hbox (badness 10000) in paragraph at lines 410--410
 []|\TU/TimesNewRoman(0)/m/n/13 Thông tin sử
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 443--443
+Underfull \hbox (badness 10000) in paragraph at lines 410--410
 \TU/TimesNewRoman(0)/m/n/13 dụng khi suy
  []
 
 
-Underfull \hbox (badness 7613) in paragraph at lines 447--447
+Underfull \hbox (badness 7613) in paragraph at lines 414--414
 []|\TU/TimesNewRoman(0)/m/n/13 Bản dịch trung
  []
 
 
-Underfull \hbox (badness 3701) in paragraph at lines 453--454
+Underfull \hbox (badness 3701) in paragraph at lines 420--421
 []|\TU/TimesNewRoman(0)/m/n/13 Activation của các thành
  []
 
-) [44]
-Overfull \hbox (7.33022pt too wide) in paragraph at lines 197--197
+) (./chapters/chapter4.tex [46] [47
+
+] [48]
+Overfull \hbox (6.17175pt too wide) in paragraph at lines 76--77
+[]\TU/TimesNewRoman(0)/m/n/13 Direct Prompting được sử dụng làm phương pháp cơ 
+sở (baseline) trong thực nghiệm.
+ []
+
+[49]
+File: figures/cod.png Graphic file (type bmp)
+<figures/cod.png>
+ [50]
+File: figures/tear.png Graphic file (type bmp)
+<figures/tear.png>
+File: figures/maps.png Graphic file (type bmp)
+<figures/maps.png>
+ [51]
+File: figures/actadd.png Graphic file (type bmp)
+<figures/actadd.png>
+ [52]
+File: figures/reft.png Graphic file (type bmp)
+<figures/reft.png>
+ [53]
+LaTeX Font Info:    Calculating math sizes for size <11.8625> on input line 241
+.
+ [54] [55] [56] [57] [58] [59] [60] [61]
+LaTeX Font Info:    Calculating math sizes for size <8.66672> on input line 520
+.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <4.33336> not available
+(Font)              size <5> substituted on input line 520.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <4.33336> not available
+(Font)              size <5> substituted on input line 520.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <4.33336> not available
+(Font)              size <5> substituted on input line 520.
+
+[62] [63] [64] [65] [66] [67] [68]
+Overfull \hbox (0.46579pt too wide) in paragraph at lines 761--762
+\TU/TimesNewRoman(0)/b/n/13 Prompting (MPP) \TU/TimesNewRoman(0)/m/n/13 và \TU/
+TimesNewRoman(0)/b/n/13 Multi-Pivot Representation Steering (MPRS)\TU/TimesNewR
+oman(0)/m/n/13 . Hai phương pháp
+ []
+
+[69
+
+] [70] [71] [72] [73] [74]) (./chapters/chapter5.tex [75] [76
+
+]
+Overfull \hbox (7.77934pt too wide) in alignment at lines 27--30
+ [] [] [] [] 
+ []
+
+
+Overfull \hbox (7.77934pt too wide) in alignment at lines 30--31
+ [] [] [] [] 
+ []
+
+
+Overfull \hbox (7.77934pt too wide) in alignment at lines 31--39
+ [] [] [] [] 
+ []
+
+
+ignored: Infinite glue shrinkage found in box being split [77] [78]
+Overfull \hbox (7.78629pt too wide) in alignment at lines 73--76
+ [] [] [] [] 
+ []
+
+
+Overfull \hbox (7.78629pt too wide) in alignment at lines 76--77
+ [] [] [] [] 
+ []
+
+
+Overfull \hbox (7.78629pt too wide) in alignment at lines 77--100
+ [] [] [] [] 
+ []
+
+
+ignored: Infinite glue shrinkage found in box being split [79]
+Overfull \hbox (0.93478pt too wide) in alignment at lines 101--104
+ [] [] [] 
+ []
+
+
+Overfull \hbox (0.93478pt too wide) in alignment at lines 104--105
+ [] [] [] 
+ []
+
+
+Overfull \hbox (0.93478pt too wide) in alignment at lines 105--115
+ [] [] [] 
+ []
+
+[80]
+
+LaTeX Warning: Reference `fig:5.1' on page 81 undefined on input line 120.
+
+[81] [82]
+ignored: Infinite glue shrinkage found in box being split [83]
+ignored: Infinite glue shr
+inkage found in box being split [84]
+ignored: Infinite glue shrinkage found in box being 
+split [85]
+ignored: Infinite glue shrinkage found in box being split [86] [87]
+Overfull \hbox (7.32782pt too wide) in alignment at lines 279--282
+ [] [] [] [] 
+ []
+
+
+Overfull \hbox (7.32782pt too wide) in alignment at lines 282--283
+ [] [] [] [] 
+ []
+
+LaTeX Font Info:    Calculating math sizes for size <10.83342> on input line 28
+4.
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <7.58336> not available
+(Font)              size <8> substituted on input line 284.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <5.4167> not available
+(Font)              size <5> substituted on input line 284.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <7.58336> not available
+(Font)              size <8> substituted on input line 284.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <5.4167> not available
+(Font)              size <5> substituted on input line 284.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <7.58336> not available
+(Font)              size <8> substituted on input line 284.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <5.4167> not available
+(Font)              size <5> substituted on input line 284.
+
+
+Overfull \hbox (6.0859pt too wide) in paragraph at lines 290--290
+[]|\TU/lmtt/m/n/10.83342 citations.is_external 
+ []
+
+
+Overfull \hbox (7.32782pt too wide) in alignment at lines 283--295
+ [] [] [] [] 
+ []
+
+
+ignored: Infinite glue shrinkage found in box being split [88]
+Overfull \hbox (53.6762pt too wide) in paragraph at lines 298--299
+\TU/TimesNewRoman(0)/m/n/13 hàm hoặc kiểu dữ liệu có thật trong \TU/lmtt/m/n/13
+ app/\TU/TimesNewRoman(0)/m/n/13 : \TU/lmtt/m/n/13 Region \TU/TimesNewRoman(0)/
+m/n/13 (dataclass), các hàm trong \TU/lmtt/m/n/13 document_layout.py
+ []
+
+
+Overfull \hbox (56.38872pt too wide) in paragraph at lines 298--299
+\TU/TimesNewRoman(0)/m/n/13 stereotype \TU/lmtt/m/n/13 module\TU/TimesNewRoman(
+0)/m/n/13 . Các lớp \TU/lmtt/m/n/13 DocumentRouter\TU/TimesNewRoman(0)/m/n/13 ,
+ \TU/lmtt/m/n/13 TranslationJobService\TU/TimesNewRoman(0)/m/n/13 , \TU/lmtt/m/
+n/13 DocumentRepository\TU/TimesNewRoman(0)/m/n/13 ,
+ []
+
+
+LaTeX Warning: Reference `fig:5.9' on page 89 undefined on input line 305.
+
+
+LaTeX Warning: Reference `fig:5.10' on page 89 undefined on input line 305.
+
+
+LaTeX Warning: Reference `fig:5.11' on page 89 undefined on input line 305.
+
+
+LaTeX Warning: Reference `fig:5.12' on page 89 undefined on input line 305.
+
+[89]
+
+LaTeX Warning: Reference `fig:5.13' on page 90 undefined on input line 321.
+
+
+LaTeX Warning: Reference `fig:5.14' on page 90 undefined on input line 326.
+
+
+LaTeX Warning: Reference `fig:5.15' on page 90 undefined on input line 331.
+
+[90]
+
+LaTeX Warning: Reference `fig:5.16' on page 91 undefined on input line 336.
+
+
+LaTeX Warning: Reference `fig:5.17' on page 91 undefined on input line 341.
+
+
+LaTeX Warning: Reference `fig:5.18' on page 91 undefined on input line 348.
+
+
+LaTeX Warning: Reference `fig:5.19' on page 91 undefined on input line 348.
+
+
+Overfull \hbox (14.1932pt too wide) in alignment at lines 360--363
+ [] [] [] [] [] 
+ []
+
+
+Overfull \hbox (14.1932pt too wide) in alignment at lines 363--364
+ [] [] [] [] [] 
+ []
+
+
+Overfull \hbox (9.13142pt too wide) in paragraph at lines 367--367
+[]|\TU/TimesNewRoman(0)/m/n/10.83342 GET/PATCH|  
+ []
+
+
+Overfull \hbox (2.30235pt too wide) in paragraph at lines 368--368
+[]|\TU/TimesNewRoman(0)/m/n/10.83342 GET/POST|  
+ []
+
+
+Overfull \hbox (28.98387pt too wide) in paragraph at lines 369--369
+[]|\TU/TimesNewRoman(0)/m/n/10.83342 PATCH/DELETE|  
+ []
+
+
+Overfull \hbox (3.11491pt too wide) in paragraph at lines 370--370
+[]|\TU/lmtt/m/n/10.83342 /subjects/{id}/documents|  
+ []
+
+
+Overfull \hbox (25.86508pt too wide) in paragraph at lines 371--371
+[]|\TU/lmtt/m/n/10.83342 /documents/{id}/translations|  
+ []
+
+
+Overfull \hbox (14.49pt too wide) in paragraph at lines 373--373
+[]|\TU/lmtt/m/n/10.83342 /translations/{jobId}/file|  
+ []
+
+
+Overfull \hbox (99.80318pt too wide) in paragraph at lines 374--374
+[]|\TU/lmtt/m/n/10.83342 /documents/{id}/regions/{rid}/retranslate|  
+ []
+
+
+Overfull \hbox (2.30235pt too wide) in paragraph at lines 375--375
+[]|\TU/TimesNewRoman(0)/m/n/10.83342 POST/GET|  
+ []
+
+
+Overfull \hbox (25.86508pt too wide) in paragraph at lines 376--376
+[]|\TU/lmtt/m/n/10.83342 /conversations/{id}/messages|  
+ []
+
+
+Overfull \hbox (25.86508pt too wide) in paragraph at lines 377--377
+[]|\TU/lmtt/m/n/10.83342 /subjects/{id}/practice-sets|  
+ []
+
+
+Overfull \hbox (25.86508pt too wide) in paragraph at lines 378--378
+[]|\TU/lmtt/m/n/10.83342 /practice-sets/{id}/attempts|  
+ []
+
+
+Overfull \hbox (3.11491pt too wide) in paragraph at lines 379--379
+[]|\TU/lmtt/m/n/10.83342 /subjects/{id}/analytics|  
+ []
+
+
+Overfull \hbox (1.77022pt too wide) in paragraph at lines 383--383
+[]|\TU/TimesNewRoman(0)/m/n/10.83342 Khách/Người 
+ []
+
+
+Overfull \hbox (5.82327pt too wide) in paragraph at lines 384--384
+[]|\TU/lmtt/m/n/10.83342 /resources/{id}/bookmark\TU/TimesNewRoman(0)/m/n/10.83
+342 , 
+ []
+
+
+Overfull \hbox (9.13142pt too wide) in paragraph at lines 385--385
+[]|\TU/TimesNewRoman(0)/m/n/10.83342 GET/PATCH|  
+ []
+
+
+Overfull \hbox (14.1932pt too wide) in alignment at lines 364--386
+ [] [] [] [] [] 
+ []
+
+[91]
+ignored: Infinite glue shrinkage found in box being split [92]
+Overfull \hbox (20.5793pt too wide) in alignment at lines 403--406
+ [] [] [] [] [] [] 
+ []
+
+
+Overfull \hbox (20.5793pt too wide) in alignment at lines 406--407
+ [] [] [] [] [] [] 
+ []
+
+
+Overfull \hbox (20.5793pt too wide) in alignment at lines 407--416
+ [] [] [] [] [] [] 
+ []
+
+[93]
+Overfull \hbox (80.75893pt too wide) in paragraph at lines 417--418
+\TU/TimesNewRoman(0)/m/n/13 Không có tệp kiểm thử tự động trong \TU/lmtt/m/n/13
+ app/ \TU/TimesNewRoman(0)/m/n/13 (README nhắc \TU/lmtt/m/n/13 test_*.py \TU/Ti
+mesNewRoman(0)/m/n/13 và \TU/lmtt/m/n/13 evaluate_scenesearch.py
+ []
+
+[94]) [95] (./chapters/appendix_A.tex [96
+
+
+] [97] [98] [99
+
+] [100] [101
+
+] [102]
+[103]
+Underfull \hbox (badness 10000) in paragraph at lines 399--399
+[]|\TU/TimesNewRoman(0)/b/n/11.8625 Phương
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 400--400
+[]|\TU/TimesNewRoman(0)/b/n/11.8625 Điểm
+ []
+
+[104
+
+]
+Underfull \hbox (badness 6268) in paragraph at lines 463--463
+[]|\TU/TimesNewRoman(0)/m/n/11.8625 Pivot 1 (Por-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 467--467
+[]|\TU/TimesNewRoman(0)/m/n/11.8625 Pivot 1 $\OMS/cmsy/m/n/12 !$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 471--471
+[]|\TU/TimesNewRoman(0)/m/n/11.8625 Pivot 2
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 475--475
+[]|\TU/TimesNewRoman(0)/m/n/11.8625 Pivot 2 $\OMS/cmsy/m/n/12 !$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 480--482
+[]|\TU/TimesNewRoman(0)/m/n/11.8625 De commissie was Martelly’s reactie op de b
+reedvoerige anti-
+ []
+
+) [105] [106]
+Overfull \hbox (7.33022pt too wide) in paragraph at lines 215--215
 \TU/TimesNewRoman(0)/m/n/13 China: Association for Computational Linguistics, p
 p. 21304–21317. ISBN: 979-8-89176-
  []
 
 
-Overfull \hbox (1.92691pt too wide) in paragraph at lines 197--197
+Overfull \hbox (1.92691pt too wide) in paragraph at lines 215--215
 \TU/TimesNewRoman(0)/m/n/13 332-6. DOI: [][]$[][] [] [][][][][] [] [][] [] [][]
 [][] [] [][][][][] [][] [][][][] [] [][][][]$[][]. URL: [][]$[][][][][] [] [] [
 ] [][][][][][][][][][][][] []
  []
 
-[45
+[107
 
 
-] [46] [47] [48] (./main.aux)
+] [108] [109] [110] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1067,8 +1483,17 @@ LaTeX Font Warning: Size substitutions with differences
 
 LaTeX Warning: There were undefined references.
 
-Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 32D30277E09FED8051D3243F2A232123;11367.
+
+LaTeX Warning: There were multiply-defined labels.
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `main.out':
+(rerunfilecheck)             Before: 3795EA132DEBC913C31866645B5C0A8B;22362
+(rerunfilecheck)             After:  361BD23FD4E6EF0D14D2882FC0D2E07D;27120.
 
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                main
@@ -1079,12 +1504,12 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 22070 strings out of 469709
- 433599 string characters out of 5466022
- 1353789 words of memory out of 5000000
- 50412 multiletter control sequences out of 15000+600000
- 632968 words of font info for 89 fonts, out of 8000000 for 9000
+ 23735 strings out of 469709
+ 462815 string characters out of 5466022
+ 1400405 words of memory out of 5000000
+ 52011 multiletter control sequences out of 15000+600000
+ 640659 words of font info for 136 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
- 73i,11n,93p,1802b,5211s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 73i,17n,93p,1969b,5217s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (48 pages).
+Output written on main.pdf (111 pages).

@@ -2448,6 +2448,32 @@
     <bcf:citekey order="54" intorder="1">zhang2026exploring</bcf:citekey>
     <bcf:citekey order="55" intorder="1">zhang2026exploring</bcf:citekey>
     <bcf:citekey order="56" intorder="1">zhang2026exploring</bcf:citekey>
+    <bcf:citekey order="57" intorder="1">llama3modelcard</bcf:citekey>
+    <bcf:citekey order="58" intorder="1">qwen2.5</bcf:citekey>
+    <bcf:citekey order="59" intorder="1">qwen3.5</bcf:citekey>
+    <bcf:citekey order="60" intorder="1">nllbteam2022languageleftbehindscaling</bcf:citekey>
+    <bcf:citekey order="61" intorder="1">yang-etal-2025-enanchored</bcf:citekey>
+    <bcf:citekey order="62" intorder="1">sellam-etal-2020-bleurt</bcf:citekey>
+    <bcf:citekey order="63" intorder="1">rei-etal-2022-comet</bcf:citekey>
+    <bcf:citekey order="64" intorder="1">lu-etal-2024-chain</bcf:citekey>
+    <bcf:citekey order="65" intorder="1">feng-etal-2025-tear</bcf:citekey>
+    <bcf:citekey order="66" intorder="1">he-etal-2024-exploring</bcf:citekey>
+    <bcf:citekey order="67" intorder="1">rimsky-etal-2024-steering</bcf:citekey>
+    <bcf:citekey order="68" intorder="1">wu2024reftrepresentationfinetuninglanguage</bcf:citekey>
+    <bcf:citekey order="69" intorder="1">JMLR:v22:20-1307</bcf:citekey>
+    <bcf:citekey order="70" intorder="1">brown2020language</bcf:citekey>
+    <bcf:citekey order="71" intorder="1">lu-etal-2024-chain</bcf:citekey>
+    <bcf:citekey order="72" intorder="1">feng-etal-2025-tear</bcf:citekey>
+    <bcf:citekey order="73" intorder="1">he-etal-2024-exploring</bcf:citekey>
+    <bcf:citekey order="74" intorder="1">rimsky-etal-2024-steering</bcf:citekey>
+    <bcf:citekey order="75" intorder="1">wu2024reftrepresentationfinetuninglanguage</bcf:citekey>
+    <bcf:citekey order="76" intorder="1">rei-etal-2022-comet</bcf:citekey>
+    <bcf:citekey order="76" intorder="2">sellam-etal-2020-bleurt</bcf:citekey>
+    <bcf:citekey order="77" intorder="1">kim-etal-2019-pivot</bcf:citekey>
+    <bcf:citekey order="78" intorder="1">wendler-etal-2024-llamas</bcf:citekey>
+    <bcf:citekey order="79" intorder="1">sellam-etal-2020-bleurt</bcf:citekey>
+    <bcf:citekey order="79" intorder="2">rei-etal-2022-comet</bcf:citekey>
+    <bcf:citekey order="80" intorder="1">nllbteam2022languageleftbehindscaling</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

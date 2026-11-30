@@ -24,7 +24,7 @@ bottom=2cm
 % ==========================================
 \usepackage{fontsize}
 \changefontsize{13pt}
-
+\usepackage{pdfpages}
 \usepackage{indentfirst}
 \setlength{\parindent}{1cm}
 \setlength{\parskip}{0pt}
@@ -66,7 +66,14 @@ bottom=2cm
 % 6. OTHER PACKAGES
 % ==========================================
 \usepackage{graphicx}
-
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{multirow}  % Bổ sung
+\usepackage{xcolor}   % Hỗ trợ màu chữ, màu bảngsudo tlmgr install multirow
 % Tạm thời vô hiệu hóa toàn bộ ảnh
 % Bỏ dòng dưới đây khi muốn hiển thị hình ảnh
 %\RenewDocumentCommand{\includegraphics}{s O{} m}{}
@@ -144,6 +151,14 @@ urlcolor=blue
 	% ------------------------------------------
 	% LỜI CẢM ƠN VÀ NHẬN XÉT
 	% ------------------------------------------
+	\includepdf[
+	pages=1,
+	fitpaper=true,
+	pagecommand={\thispagestyle{empty}}
+	]{chapters/cover.pdf}
+	
+	\setcounter{page}{1}
+	\clearpage
 	\input{chapters/modau.tex}
 	
 	% ------------------------------------------
@@ -185,9 +200,12 @@ urlcolor=blue
 	\input{chapters/chapter3.tex}
 	
 	% Nếu có chương 4 và chương 5 thì bổ sung:
-	% \input{chapters/chapter4.tex}
-	% \input{chapters/chapter5.tex}
-	
+	\input{chapters/chapter4.tex}
+	\input{chapters/chapter5.tex}
+	\clearpage
+	\appendix
+	\renewcommand{\contentsname}{PHỤ LỤC}
+	\input{chapters/appendix_A.tex}
 	% ------------------------------------------
 	% TÀI LIỆU THAM KHẢO
 	% ------------------------------------------

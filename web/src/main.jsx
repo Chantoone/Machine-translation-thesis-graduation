@@ -170,7 +170,6 @@ const pages = [
   { path: '/import', title: 'Nhập & dịch tài liệu', component: SubjectPages },
   { path: '/processing', title: 'Tiến trình dịch', component: AdditionalPages },
   { path: '/reader', title: 'Trình đọc tài liệu', component: LiveReader },
-  { path: '/reader/focus', title: 'Trình đọc tập trung', component: LiveReader },
   { path: '/notes', title: 'Ghi chú & tô sáng', component: AdditionalPages },
   { path: '/assistant', title: 'Trợ lý AI môn học', component: LiveReader },
   { path: '/practice', title: 'Thư viện luyện tập', component: AdditionalPages },
@@ -183,6 +182,8 @@ const pages = [
   { path: '/settings', title: 'Cài đặt', component: AdditionalPages },
   { path: '/admin', title: 'Quản trị', component: AdditionalPages },
   { path: '/admin/manage', title: 'Người dùng & kiểm duyệt', component: AdditionalPages },
+  { path: '/admin/users', title: 'Người dùng', component: AdditionalPages },
+  { path: '/admin/moderation', title: 'Kiểm duyệt', component: AdditionalPages },
 ]
 
 function destination(label, pathHint = '') {
@@ -196,7 +197,6 @@ function destination(label, pathHint = '') {
   if (/public resource|explore resource|browse resource|learning resource/.test(s)) return '/resources'
   if (/processing|translation progress/.test(s)) return '/processing'
   if (/import|upload|translate|translation workspace|add course material/.test(s)) return '/import'
-  if (/focused|focus mode|fit_screen/.test(s)) return '/reader/focus'
   if (/reader|read document|view document|open document|continue reading/.test(s)) return '/reader'
   if (/my subjects|all subjects|create new subject/.test(s)) return '/subjects'
   if (/subject workspace|neural networks|open subject/.test(s)) return '/subject'
@@ -235,10 +235,21 @@ function ScreenFrame({ page, go }) {
       if (!link) return
       const text = link.dataset.originalLabel || (link.getAttribute('aria-label') || link.textContent || '').trim()
       if (text === 'EN' || text === 'VI') { e.preventDefault(); setLanguage(text); return }
+      const section = link.getAttribute('href')
+      if (section?.startsWith('#') && section.length > 1) {
+        const targetSection = doc.getElementById(section.slice(1))
+        if (targetSection) {
+          e.preventDefault()
+          targetSection.scrollIntoView({ behavior: 'smooth' })
+          return
+        }
+      }
       const target = destination(text, link.dataset.path || '')
       if (target && target !== page.path) {
         e.preventDefault()
         go(target)
+      } else if (section === '#') {
+        e.preventDefault()
       }
     })
   }
@@ -272,7 +283,11 @@ function DemoRouter({ initialImportOpen = false }) {
     return () => { window.removeEventListener('popstate', update); document.removeEventListener('click', openImport); window.removeEventListener('studyspace-storage', syncDocuments) }
   }, [])
   function go(next) {
-    if (next === '/import') { setImportOpen(true); return }
+    if (next === '/import') {
+      if (user) setImportOpen(true)
+      else go('/auth')
+      return
+    }
     if (next !== window.location.pathname) history.pushState({}, '', next)
     setPath(next)
     window.scrollTo(0, 0)
@@ -291,4 +306,5 @@ function DemoRouter({ initialImportOpen = false }) {
 
 const importDeepLink = window.location.pathname === '/import'
 if (importDeepLink) history.replaceState({}, '', '/dashboard')
+if (window.location.pathname === '/reader/focus') history.replaceState({}, '', '/reader')
 createRoot(document.getElementById('root')).render(<DemoRouter initialImportOpen={importDeepLink} />)

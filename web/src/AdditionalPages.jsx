@@ -46,7 +46,7 @@ function Shell({ title, eyebrow, children, admin = false }) {
     <aside className="product-sidebar">
       <div className="product-brand"><a href="/dashboard"><Icon name="auto_stories" /><strong>StudySpace</strong></a><button onClick={() => setCollapsed(!collapsed)} aria-label={collapsed ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên'} title={collapsed ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên'}><Icon name={collapsed ? 'dock_to_left' : 'dock_to_right'} /></button></div>
       <div className="product-nav-label">{admin ? 'ADMINISTRATION' : 'WORKSPACE'}</div>
-      <nav>{(admin ? [['dashboard', 'Admin Overview', '/admin'], ['group', 'Users', '/admin/manage'], ['verified_user', 'Moderation', '/admin/manage'], ['arrow_back', 'Student Workspace', '/dashboard']] : nav).map(([icon, label, href]) => <a key={label} href={href} className={location.pathname === href ? 'current' : ''} title={translate(label, language)}><Icon name={icon} /><span>{translate(label, language)}</span></a>)}</nav>
+      <nav>{(admin ? [['dashboard', 'Admin Overview', '/admin'], ['group', 'Users', '/admin/users'], ['verified_user', 'Moderation', '/admin/moderation'], ['arrow_back', 'Student Workspace', '/dashboard']] : nav).map(([icon, label, href]) => <a key={label} href={href} className={location.pathname === href || (href === '/admin/users' && location.pathname === '/admin/manage') ? 'current' : ''} title={translate(label, language)}><Icon name={icon} /><span>{translate(label, language)}</span></a>)}</nav>
       <div className="product-sidebar-bottom"><div className="product-avatar">SS</div><span>{sessionStorage.getItem('studyspace-name') || 'StudySpace'}</span>{sessionStorage.getItem('studyspace-user-id') && <button className="product-signout" onClick={signOut}>{translate('Sign out', language)}</button>}</div>
     </aside>
     <div className="product-main"><header className="product-top"><div className="product-crumb"><a href="/dashboard">{translate('Workspace', language)}</a><Icon name="chevron_right" /><span>{translate(title, language)}</span></div><div className="product-top-actions"><button onClick={() => setLanguage(language === 'EN' ? 'VI' : 'EN')} title={language === 'EN' ? 'Switch interface language' : 'Đổi ngôn ngữ giao diện'}>{language} <Icon name="expand_more" /></button><button onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} aria-label="Đổi giao diện sáng/tối"><Icon name={theme === 'light' ? 'dark_mode' : 'light_mode'} /></button><a href="/settings" className="product-avatar">SS</a></div></header><main className="product-page"><div className="product-page-head"><div><span className="product-eyebrow">{translate(eyebrow, language)}</span><h1>{translate(title, language)}</h1></div></div>{localizeTree(children, language)}</main></div>
@@ -245,7 +245,7 @@ function NotesPage() {
   return <Shell title="Notes & Highlights" eyebrow="NEURAL NETWORKS / KNOWLEDGE"><div className="product-two"><Card title="Your notes"><div className="product-form-grid"><label className="full">Search notes<input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search passages and notes" /></label></div>{shown.length ? shown.map((n, i) => <div className="product-review" key={i}><span className="product-tag">{n.kind} · Page {n.page}</span><p>{n.text}</p>{n.note && n.note !== n.text && <p><strong>Note:</strong> {n.note}</p>}<div className="product-actions"><Button href="/reader" secondary>Open passage</Button><Button secondary onClick={() => setConfirm(notes.indexOf(n))}>Delete</Button></div></div>) : <p>No notes yet. Select a passage in the reader or add your own note.</p>}</Card><Card title="Quick note"><label>Note text<textarea value={draft} onChange={e => setDraft(e.target.value)} rows={5} placeholder="Capture an idea or question…" /></label><Button onClick={add}>Save note</Button><p className="product-muted">Notes are associated with the current document and stored in this browser.</p><Button href="/reader" secondary>Open document reader</Button></Card></div>{error && <p className="product-error" role="alert">{error}</p>}{confirm !== null && <div className="product-modal-backdrop"><div className="product-modal"><h2>Delete note?</h2><p>This cannot be undone.</p><div className="product-actions"><Button secondary onClick={() => setConfirm(null)}>Cancel</Button><Button onClick={remove}>Delete</Button></div></div></div>}</Shell>
 }
 
-function AdminPage({ manage = false }) {
+function AdminPage({ section = "overview" }) {
   const [users, setUsers] = useState([])
   const [error, setError] = useState('')
   const [reports, setReports] = useStored('ss-admin-reports', [{ title: 'Attention Is All You Need — Bilingual Guide', reason: 'Citation quality review', status: 'Pending' }])
@@ -260,7 +260,21 @@ function AdminPage({ manage = false }) {
       setConfirm(null)
     } catch (cause) { setError(cause.message) }
   }
-  return <Shell admin title={manage ? 'Users & Moderation' : 'Administrator Dashboard'} eyebrow="ADMIN WORKSPACE"><div className="product-stats"><Card title="Users"><strong>{users.length}</strong><span>Student accounts</span></Card><Card title="Active users"><strong>{users.filter(user => user.active).length}</strong><span>Accounts enabled</span></Card><Card title="Moderation"><strong>{reports.filter(x => x.status === 'Pending').length}</strong><span>Pending review</span></Card></div><div className="product-two"><Card title="User management"><div className="product-table-wrap"><table><thead><tr><th>User</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody>{users.map((u, i) => <tr key={u.email}><td><strong>{u.name}</strong><small>{u.email}</small></td><td>{u.role}</td><td>{u.active ? 'Active' : 'Suspended'}</td><td>{u.role !== 'admin' && <button onClick={() => setConfirm(i)}>{u.active ? 'Suspend' : 'Restore'}</button>}</td></tr>)}</tbody></table></div></Card><Card title="Public resource moderation">{reports.map((r, i) => <div className="product-report" key={r.title}><strong>{r.title}</strong><span>{r.reason} · {r.status}</span>{r.status === 'Pending' && <div className="product-actions"><Button secondary onClick={() => setReports(reports.map((x, n) => n === i ? { ...x, status: 'Approved' } : x))}>Approve</Button><Button secondary onClick={() => setReports(reports.map((x, n) => n === i ? { ...x, status: 'Hidden' } : x))}>Hide resource</Button></div>}</div>)}</Card></div>{error && <p className="product-error" role="alert">{error}</p>}{confirm !== null && <div className="product-modal-backdrop"><div className="product-modal"><h2>Confirm account change</h2><p>{users[confirm].active ? 'Suspend' : 'Restore'} {users[confirm].name}?</p><div className="product-actions"><Button secondary onClick={() => setConfirm(null)}>Cancel</Button><Button onClick={() => suspend(confirm)}>Confirm</Button></div></div></div>}</Shell>
+  const pending = reports.filter(report => report.status === 'Pending').length
+  const title = section === 'users' ? 'Users' : section === 'moderation' ? 'Moderation' : 'Administrator Dashboard'
+  return <Shell admin title={title} eyebrow="ADMIN WORKSPACE">
+    {section === 'overview' && <>
+      <div className="product-stats">
+        <Card title="Users"><strong>{users.length}</strong><span>Accounts</span></Card>
+        <Card title="Active users"><strong>{users.filter(user => user.active).length}</strong><span>Accounts enabled</span></Card>
+        <Card title="Moderation"><strong>{pending}</strong><span>Pending review</span></Card>
+      </div>
+    </>}
+    {section === 'users' && <Card title="User management"><div className="product-table-wrap"><table><thead><tr><th>User</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody>{users.map((user, index) => <tr key={user.email}><td><strong>{user.name}</strong><small>{user.email}</small></td><td>{user.role}</td><td>{user.active ? 'Active' : 'Suspended'}</td><td>{user.role !== 'admin' && <button onClick={() => setConfirm(index)}>{user.active ? 'Suspend' : 'Restore'}</button>}</td></tr>)}</tbody></table></div></Card>}
+    {section === 'moderation' && <Card title="Public resource moderation">{reports.length ? reports.map((report, index) => <div className="product-report" key={`${report.title}-${index}`}><strong>{report.title}</strong><span>{report.reason} · {report.status}</span>{report.status === 'Pending' && <div className="product-actions"><Button secondary onClick={() => setReports(reports.map((item, position) => position === index ? { ...item, status: 'Approved' } : item))}>Approve</Button><Button secondary onClick={() => setReports(reports.map((item, position) => position === index ? { ...item, status: 'Hidden' } : item))}>Hide resource</Button></div>}</div>) : <p>No reports to review.</p>}</Card>}
+    {error && <p className="product-error" role="alert">{error}</p>}
+    {section === 'users' && confirm !== null && <div className="product-modal-backdrop"><div className="product-modal"><h2>Confirm account change</h2><p>{users[confirm].active ? 'Suspend' : 'Restore'} {users[confirm].name}?</p><div className="product-actions"><Button secondary onClick={() => setConfirm(null)}>Cancel</Button><Button onClick={() => suspend(confirm)}>Confirm</Button></div></div></div>}
+  </Shell>
 }
 
 export default function AdditionalPages() {
@@ -279,7 +293,7 @@ export default function AdditionalPages() {
   if (path === '/resources/detail') return <ResourceDetailPage />
   if (path === '/settings') return <SettingsPage />
   if (path === '/notes') return <NotesPage />
-  if (path === '/admin' || path === '/admin/manage') return <AdminPage manage={path.endsWith('manage')} />
+  if (path === '/admin' || path === '/admin/manage' || path === '/admin/users' || path === '/admin/moderation') return <AdminPage section={path === '/admin/moderation' ? 'moderation' : path === '/admin' ? 'overview' : 'users'} />
   return null
 }
 

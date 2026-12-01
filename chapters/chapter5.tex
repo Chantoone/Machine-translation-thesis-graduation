@@ -3,15 +3,15 @@
 
 \subsection{Giới thiệu ứng dụng}
 
-Bên cạnh việc nghiên cứu phương pháp dịch máy đa ngôn ngữ ở các chương trước, đồ án xây dựng một ứng dụng web minh họa quy trình dịch tài liệu có bố cục. Người dùng tải lên một tệp PDF hoặc ảnh, chọn ngôn ngữ nguồn và ngôn ngữ đích, sau đó xem bản tóm tắt và PDF đã dịch; tài liệu gốc có thể bật lên để đối chiếu khi cần. Giao diện cho phép chọn bảy ngôn ngữ nguồn và đích, bao gồm cả các hướng không đi qua tiếng Anh. Ứng dụng phục vụ tình huống cần đọc một tài liệu mà thông tin nằm trong cả nội dung chữ lẫn cách trình bày trên trang.
+Bên cạnh việc nghiên cứu phương pháp dịch máy đa ngôn ngữ ở các chương trước, đồ án xây dựng ứng dụng minh họa quy trình dịch tài liệu có bố cục. Bản demo StudySpace dùng React và FastAPI để tổ chức tài liệu theo môn học, dịch nền, đọc song song bản gốc và bản dịch, ghi chú, hỏi đáp theo tài liệu và luyện tập. Người dùng chọn ngôn ngữ nguồn và ngôn ngữ đích trong bảy ngôn ngữ được liệt kê, sau đó xem bản tóm tắt và PDF đã dịch. Ứng dụng phục vụ tình huống cần đọc tài liệu mà thông tin nằm trong cả nội dung chữ lẫn cách trình bày trên trang.
 
-Trong thiết kế của hệ thống dịch, hai phương pháp được đề xuất ở Chương 3 được áp dụng vào bước tạo bản dịch sau khi trích xuất chữ. MPP tạo các bản dịch tham chiếu qua nhiều ngôn ngữ trung gian và tổng hợp chúng để hỗ trợ bản dịch cuối. MPRS điều hướng biểu diễn nội tại của mô hình khi dịch trực tiếp nhằm khai thác tín hiệu học từ MPP mà không cần tạo các bản dịch trung gian lúc suy luận. Hai nhánh có thể được dùng để đối chiếu chất lượng và chi phí xử lý trên cùng các vùng chữ của tài liệu.
+Trong thiết kế nghiên cứu, hai phương pháp MPP và MPRS ở Chương 3 có thể thay thế khối dịch sau khi trích xuất chữ để đối chiếu chất lượng và chi phí xử lý. Bản demo hiện tại chưa tích hợp hai nhánh này; khối dịch đang gọi API Claude để tạo bản dịch theo vùng. Vì vậy, các chức năng của StudySpace không phải bằng chứng thực nghiệm cho MPP hoặc MPRS.
 
 \subsection{Phân tích và thiết kế hệ thống}
 
 \subsubsection{Thu thập yêu cầu}
 
-\textbf{Mô tả bằng ngôn ngữ tự nhiên.} Tác nhân chính là người dùng cần dịch tài liệu giữa hai ngôn ngữ được hệ thống hỗ trợ. Đầu vào là một tệp PDF, PNG, JPG hoặc JPEG có dung lượng tối đa 10\,MB. Người dùng chọn ngôn ngữ nguồn $s$, đồng thời là ngôn ngữ nhận dạng OCR, và ngôn ngữ đích $t$ với $s\ne t$. Trong thiết kế đa ngôn ngữ, tập ngôn ngữ $\mathcal{L}$ có thể mở rộng; mỗi hướng dịch $(s,t)$ được xử lý theo cùng một giao diện vùng chữ và bản dịch. Đầu ra là một tệp PDF chứa phần chữ đã dịch trong bố cục trang gốc ở mức gần đúng.
+\textbf{Mô tả bằng ngôn ngữ tự nhiên.} Tác nhân chính là người dùng cần dịch tài liệu giữa hai ngôn ngữ được hệ thống hỗ trợ. Đầu vào là một tệp PDF, PNG, JPG, JPEG, TXT UTF-8, DOCX hoặc PPTX có dung lượng tối đa 10\,MB; PDF được giới hạn 10 trang. Người dùng chọn ngôn ngữ nguồn $s$, đồng thời là ngôn ngữ nhận dạng OCR, và ngôn ngữ đích $t$ với $s\ne t$. Trong thiết kế đa ngôn ngữ, tập ngôn ngữ $\mathcal{L}$ có thể mở rộng; mỗi hướng dịch $(s,t)$ được xử lý theo cùng một giao diện vùng chữ và bản dịch. Đầu ra là một tệp PDF chứa phần chữ đã dịch trong bố cục trang gốc ở mức gần đúng.
 
 Các chức năng chính gồm tải tệp, xem bản gốc, trích xuất chữ hoặc OCR, dịch theo vùng, ghép bản dịch vào trang, xem bản dịch và tải PDF. Hệ thống cần thông báo lỗi khi thiếu tệp, định dạng hoặc kích thước không hợp lệ, PDF quá số trang, không tìm thấy chữ, đầu ra dịch thiếu vùng chữ hoặc sai định dạng.
 
@@ -19,9 +19,9 @@ Các chức năng chính gồm tải tệp, xem bản gốc, trích xuất chữ
 
 \begin{enumerate}
     \item Người dùng chọn tệp và cặp ngôn ngữ nguồn--đích.
-    \item Người dùng nhấn nút ``OCR và dịch''; hệ thống kiểm tra đầu vào và hiển thị ngay bản gốc.
+    \item Người dùng nhấn nút ``Dịch''; hệ thống kiểm tra đầu vào, tạo tác vụ nền và hiển thị tiến độ trong hàng đợi.
     \item Hệ thống lần lượt trích xuất các vùng chữ trên từng trang. Với trang PDF có chữ và không chứa ảnh, hệ thống đọc chữ trực tiếp từ PDF; với ảnh hoặc trang PDF có ảnh hay thiếu lớp chữ, hệ thống nhận dạng bằng OCR.
-    \item Hệ thống tạo bản tóm tắt bằng ngôn ngữ đích từ nội dung đã trích xuất, sau đó đưa các vùng chữ vào nhánh MPP hoặc MPRS để tạo bản dịch bằng mô hình T5 và ghép kết quả theo đúng thứ tự vùng ban đầu.
+    \item Hệ thống tạo bản tóm tắt bằng ngôn ngữ đích và gửi các vùng chữ tới API Claude để dịch; mã định danh vùng được kiểm tra trước khi ghép kết quả.
     \item Hệ thống che chữ nguồn, chèn chữ đích vào trang và tạo PDF đầu ra.
     \item Người dùng xem hai bản cạnh nhau và tải PDF bản dịch.
 \end{enumerate}
@@ -32,9 +32,9 @@ Nếu không chọn tệp hoặc chọn hai ngôn ngữ giống nhau, hệ thố
 
 \subsubsection{Thiết kế hệ thống}
 
-Hệ thống gồm giao diện Gradio, bộ xử lý tài liệu và khối dịch máy dùng mô hình T5 với hai phương pháp MPP và MPRS. Giao diện nhận tệp, lựa chọn ngôn ngữ và hiển thị tiến độ. Bộ xử lý kiểm tra đầu vào, đọc hoặc OCR, quản lý vùng chữ và dàn trang PDF. Sau khi trích xuất chữ, hệ thống tạo bản tóm tắt bằng ngôn ngữ đích; khối dịch máy nhận các vùng chữ, thực hiện MPP hoặc MPRS và trả bản dịch tương ứng. Dữ liệu đi qua các khối theo trình tự:
+Bản demo StudySpace gồm giao diện React, API FastAPI, bộ xử lý tài liệu và dịch vụ Claude. API xác thực tài khoản, kiểm tra quyền trên tài liệu và quản lý tác vụ dịch. Bộ xử lý kiểm tra đầu vào, trích xuất hoặc OCR, quản lý vùng chữ và dàn trang PDF; bản tóm tắt và bản dịch được tạo bằng API theo ngôn ngữ đích. Giao diện Gradio trong \texttt{app/main.py} vẫn là bản minh họa độc lập của bộ xử lý tài liệu. Luồng xử lý tài liệu được khái quát như sau:
 
-Để mở rộng sang nhiều ngôn ngữ, danh sách chọn ngôn ngữ nguồn phải gắn với mã dữ liệu OCR tương ứng; danh sách ngôn ngữ đích phải gắn với khả năng sinh của mô hình dịch. Với MPP, tập pivot ứng viên được xác định theo từng hướng dịch là $\mathcal{L}\setminus\{s,t\}$, sau đó chọn các pivot phù hợp theo phương pháp ở Chương 3. Với MPRS, mỗi hướng dịch cần dùng các mạng điều hướng đã được huấn luyện hoặc kiểm chứng cho hướng đó. Việc thêm một tên ngôn ngữ vào giao diện, tự nó, chưa bảo đảm chất lượng OCR hay chất lượng dịch.
+Để mở rộng sang nhiều ngôn ngữ, danh sách chọn ngôn ngữ nguồn phải gắn với mã dữ liệu OCR tương ứng; danh sách ngôn ngữ đích phải gắn với khả năng sinh của mô hình dịch. Nếu tích hợp MPP trong tương lai, tập pivot ứng viên được xác định theo từng hướng dịch là $\mathcal{L}\setminus\{s,t\}$ và cần chọn pivot phù hợp như Chương 3. Nếu tích hợp MPRS, các mạng điều hướng cần được huấn luyện hoặc kiểm chứng cho từng hướng. Việc thêm một tên ngôn ngữ vào giao diện, tự nó, chưa bảo đảm chất lượng OCR hay chất lượng dịch.
 
 \begin{figure}[H]
     \centering
@@ -43,22 +43,24 @@ Hệ thống gồm giao diện Gradio, bộ xử lý tài liệu và khối dị
     \label{fig:quy-trinh-dich-tai-lieu}
 \end{figure}
 
-Đối tượng dữ liệu trung tâm là \texttt{Region}, gồm tọa độ vùng, nội dung chữ, các dòng chữ, kích thước, màu chữ, màu nền và độ tin cậy OCR. Tọa độ cho phép đặt bản dịch gần vị trí ban đầu; màu chữ và màu nền hỗ trợ duy trì hình thức trang ở mức ước lượng. Mã triển khai chính nằm trong \texttt{app/main.py}; các thao tác trích xuất vùng OCR và dựng lại trang nằm trong \texttt{app/document\_layout.py}.
+Đối tượng dữ liệu trung tâm là \texttt{Region}, gồm tọa độ vùng, nội dung chữ, các dòng chữ, kích thước, màu chữ, màu nền và độ tin cậy OCR. Tọa độ cho phép đặt bản dịch gần vị trí ban đầu; màu chữ và màu nền hỗ trợ duy trì hình thức trang ở mức ước lượng. Mã xử lý chính nằm trong \texttt{app/engine.py}, API trong \texttt{app/api.py}; các thao tác trích xuất vùng OCR và dựng lại trang nằm trong \texttt{app/document\_layout.py}.
 
 Với PDF có lớp chữ phù hợp, ứng dụng đọc các khối văn bản và tọa độ bằng PyMuPDF. Với ảnh và các trang PDF cần OCR, trang được dựng thành ảnh ở 250 DPI; ảnh quá lớn được giới hạn tối đa 5\,000 pixel mỗi chiều trước khi đưa vào Tesseract. Chế độ \texttt{PSM 11} tìm chữ rải rác trên trang. Vùng có độ tin cậy thấp được thử nhận dạng lại trên ảnh cắt bằng \texttt{PSM 7}; những dòng gần nhau, thẳng hàng và có dấu hiệu nối câu được ghép thành vùng lớn hơn. Cách ghép theo vị trí giúp hạn chế trộn chữ giữa các cột.
 
-Mỗi vùng chữ được gắn mã định danh để kết quả dịch có thể ghép lại đúng vị trí trên trang. Trong nhánh MPP, hệ thống lựa chọn các ngôn ngữ trung gian, tạo bản dịch ứng viên qua từng pivot, lọc các ứng viên phù hợp rồi dùng chúng làm tham chiếu khi tạo bản dịch đích. Trong nhánh MPRS, hệ thống dịch trực tiếp từ ngôn ngữ nguồn sang ngôn ngữ đích; tại các thành phần đã lựa chọn, mạng điều hướng biến đổi activation trong quá trình sinh từng token. Các mạng điều hướng phải được huấn luyện trước bằng mục tiêu biểu diễn lấy từ MPP như Chương 3 trình bày. Sau khi dịch, kết quả của mỗi vùng được kiểm tra theo mã định danh trước khi dàn trang. Khâu kiểm tra này bảo đảm ánh xạ vùng chữ, nhưng không thay thế đánh giá chất lượng ngữ nghĩa.
+Mỗi vùng chữ được gắn mã định danh để kết quả dịch có thể ghép lại đúng vị trí trên trang. Bản demo gửi các vùng theo lô tới API Claude; kết quả được kiểm tra mã vùng, số lượng và định dạng trước khi dàn trang. Khâu kiểm tra ánh xạ này không thay thế đánh giá chất lượng ngữ nghĩa. Các nhánh MPP và MPRS vẫn là phương án nghiên cứu, chưa được dùng trong ứng dụng tài liệu hiện tại.
 
 Khi dàn trang, hệ thống che vùng chữ nguồn và chèn bản dịch bằng PyMuPDF, đồng thời tránh các vùng chữ kề bên. Vùng chèn được mở rộng trong phần trống khả dụng; chữ dịch tự co để vừa vùng và có thể rất nhỏ nếu nội dung dài. Nếu không thể chèn bản dịch, hệ thống báo lỗi thay vì tạo PDF thiếu nội dung. Cách làm này giữ được cấu trúc trang, ảnh và vị trí tương đối của nội dung, nhưng không bảo đảm tái tạo chính xác phông chữ hay nền có họa tiết.
 
 \subsection{Triển khai và kết quả chương trình}
 
-Giao diện được bố trí trên một trang web. Phía trên là vùng tải tệp, hai danh sách chọn ngôn ngữ và nút ``OCR và dịch''. Phía dưới là ô tóm tắt nội dung, khung ``Bản dịch theo bố cục'' và thành phần tải PDF kết quả. Khung ``Tài liệu gốc'' mặc định ẩn; người dùng bật tùy chọn đối chiếu để xem bản gốc cạnh bản dịch. Sau khi bắt đầu xử lý, ứng dụng hiển thị bản gốc, tạo tóm tắt bằng ngôn ngữ đích, cập nhật tiến độ theo trang và hiển thị bản dịch khi hoàn tất. Giao diện hiện liệt kê bảy ngôn ngữ: tiếng Việt, tiếng Anh, tiếng Trung giản thể, tiếng Hàn, tiếng Nhật, tiếng Pháp và tiếng Đức. Việc dịch một hướng cụ thể còn phụ thuộc vào dữ liệu OCR của ngôn ngữ nguồn và khả năng của mô hình dịch.
+Giao diện StudySpace có thư viện môn học, cửa sổ nhập tài liệu, hàng đợi dịch và trình đọc. Tạo môn học sẽ mở ngay không gian mới; khi gửi tài liệu thành công, cửa sổ nhập đóng và tác vụ tiếp tục chạy nền. Người dùng có thể xóa tài liệu sau khi xác nhận. Trình đọc tự dựng bằng PDF.js hiển thị các trang liên tục, có danh sách trang dọc dùng chung, đồng bộ vị trí giữa bản gốc và bản dịch, zoom và điều chỉnh độ rộng khung chat. Trợ lý AI trả lời bằng ngôn ngữ đích đã chọn, hiển thị hội thoại có định dạng và liên kết tới trang nguồn khi nhận diện được trích dẫn; Enter gửi câu hỏi, Shift+Enter xuống dòng. Giao diện liệt kê bảy ngôn ngữ: tiếng Việt, tiếng Anh, tiếng Trung giản thể, tiếng Hàn, tiếng Nhật, tiếng Pháp và tiếng Đức. Chất lượng từng hướng dịch còn phụ thuộc dữ liệu OCR và khả năng của mô hình.
 
 Trong quá trình chạy, hệ thống ghi thời gian trích xuất/OCR, dịch theo lô và dàn trang vào log. Bộ nhớ đệm trong RAM lưu tối đa 16 tài liệu đã xử lý và 256 lô dịch gần nhất trong mã ứng dụng hiện tại để tránh xử lý lại cùng đầu vào và cấu hình. Trong mã hiện tại, việc đổi nội dung, cặp ngôn ngữ hoặc cấu hình mô hình tạo khóa bộ nhớ đệm khác. Đây là giới hạn số mục lưu, không phải kết quả đo hiệu năng hay bảo đảm thời gian phản hồi.
+
+Tài khoản và tác vụ tài liệu được lưu trong hai cơ sở dữ liệu SQLite. API phân biệt vai trò người dùng và quản trị viên, kiểm tra chủ sở hữu khi đọc hoặc xóa tài liệu. Tác vụ đã hoàn tất có thể đọc lại sau khi máy chủ khởi động lại trong thời hạn lưu một giờ; tác vụ đang xử lý lúc khởi động lại được đánh dấu lỗi. Phiên đăng nhập vẫn nằm trong RAM; môn học, ghi chú, kết quả luyện tập và lịch học hiện lưu theo tài khoản trong trình duyệt, nên chưa đồng bộ giữa các thiết bị.
 
 Kết quả chức năng của ứng dụng là một PDF có thể xem và tải về. Với trang có vùng chữ đủ rộng, bản dịch nằm tại vị trí gần vùng chữ nguồn. Với vùng thiếu chỗ, chữ dịch được thu nhỏ để vừa vùng; nếu không thể chèn, ứng dụng báo lỗi. Chất lượng hiển thị phụ thuộc vào độ rõ của ảnh, khả năng OCR và độ dài bản dịch; mã nguồn chưa cung cấp số liệu định lượng về độ chính xác OCR, chất lượng dịch hoặc thời gian xử lý trung bình. Chưa có số liệu thực nghiệm của hai nhánh MPP và MPRS trên ứng dụng tài liệu; cần đánh giá riêng trước khi kết luận về chất lượng của từng nhánh.
 
 \subsection{Kết luận chương}
 
-Chương 5 đã trình bày yêu cầu, kiến trúc, luồng xử lý và giao diện của ứng dụng dịch tài liệu đa ngôn ngữ. Hệ thống kết hợp trích xuất chữ, OCR, tóm tắt, mô hình T5 dùng hai phương pháp MPP/MPRS và dựng lại PDF để người dùng đối chiếu tài liệu gốc với bản dịch khi cần. Hướng phát triển tiếp theo là đánh giá định lượng trên nhiều loại tài liệu và kiểm chứng tác động của từng nhánh dịch ở cấp độ tài liệu.
+Chương 5 đã trình bày yêu cầu, kiến trúc, luồng xử lý và giao diện của ứng dụng dịch tài liệu đa ngôn ngữ. Bản demo hiện tại kết hợp trích xuất chữ, OCR, tóm tắt và dịch theo vùng qua API Claude, sau đó dựng lại PDF để đối chiếu bản gốc với bản dịch. StudySpace bổ sung quản lý môn học, tài khoản, trình đọc, hỏi đáp và luyện tập quanh tài liệu. Hướng phát triển tiếp theo là đánh giá định lượng trên nhiều loại tài liệu và tích hợp, kiểm chứng riêng hai nhánh MPP/MPRS ở cấp độ tài liệu.

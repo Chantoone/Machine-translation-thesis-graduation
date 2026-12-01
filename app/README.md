@@ -1,5 +1,7 @@
 # Demo OCR và dịch tài liệu
 
+Tài liệu này dành cho giao diện Gradio độc lập trong `app/main.py`. Ứng dụng StudySpace React + FastAPI và các tính năng mới được mô tả tại [README gốc](../README.md).
+
 Web demo một trang: tải PDF/PNG/JPG lên, xem bản tóm tắt bằng ngôn ngữ đích do LLM tạo từ nội dung OCR, xem tài liệu gốc khi cần đối chiếu và tải PDF bản dịch giữ bố cục. Bản dịch được ghép theo vùng, giữ màu chữ và nền ước lượng từ ảnh. Chữ dịch tự co để vừa vùng; vùng có nhiều chữ có thể hiển thị rất nhỏ. Không bảo đảm khôi phục chính xác font hoặc nền có họa tiết.
 
 ## Chạy trên Linux (Ubuntu/Debian)

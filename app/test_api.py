@@ -15,6 +15,7 @@ from fastapi.testclient import TestClient
 
 from api import app, _jobs
 import auth
+import job_store
 
 
 class DocumentApiTests(unittest.TestCase):
@@ -22,12 +23,17 @@ class DocumentApiTests(unittest.TestCase):
         self.database = tempfile.TemporaryDirectory()
         self.path_patch = patch.object(auth, "DB_PATH", Path(self.database.name) / "users.sqlite3")
         self.path_patch.start()
+        self.jobs_path_patch = patch.object(job_store, "DB_PATH", Path(self.database.name) / "jobs.sqlite3")
+        self.jobs_path_patch.start()
+        _jobs.clear()
         self.client = TestClient(app)
         response = self.client.post("/api/auth/register", json={"name": "Student", "email": "student@example.com", "password": "password123"})
         self.assertEqual(response.status_code, 200)
 
     def tearDown(self):
         self.client.close()
+        _jobs.clear()
+        self.jobs_path_patch.stop()
         self.path_patch.stop()
         self.database.cleanup()
 
@@ -45,12 +51,21 @@ class DocumentApiTests(unittest.TestCase):
         job_id = response.json()["id"]
         preview = self.client.get(f"/api/jobs/{job_id}/original")
         self.assertEqual(preview.headers["content-type"], "application/pdf")
+        partial = self.client.get(f"/api/jobs/{job_id}/original", headers={"Range": "bytes=0-99"})
+        self.assertEqual(partial.status_code, 206)
+        self.assertEqual(partial.content, preview.content[:100])
+        self.assertEqual(partial.headers["content-range"], f"bytes 0-99/{len(preview.content)}")
+        self.assertEqual(self.client.get(f"/api/jobs/{job_id}/original", headers={"Range": "bytes=999999-"}).status_code, 416)
         with pymupdf.open(stream=preview.content, filetype="pdf") as document:
             self.assertIn("Hello StudySpace", document[0].get_text())
         self.assertEqual(self.client.get(f"/api/jobs/{job_id}/original_file").content,
                          b"Hello StudySpace")
         self.assertEqual(self.client.get(f"/api/jobs/{job_id}/thumbnail/1").headers["content-type"],
                          "image/png")
+        saved = job_store.load_recent(3600)
+        self.assertEqual(len(saved), 1)
+        self.assertEqual(saved[0]["id"], job_id)
+        self.assertEqual(saved[0]["original"], preview.content)
 
     def test_docx_keeps_text_in_preview(self):
         document = Document()
@@ -89,12 +104,16 @@ class DocumentApiTests(unittest.TestCase):
         response = self.submit("notes.txt", b"Attention scales by square root of dimension.")
         job_id = response.json()["id"]
         _jobs[job_id]["passages"] = [{"page": 1, "text": "Attention scales by square root of dimension."}]
-        fake = SimpleNamespace(messages=SimpleNamespace(create=lambda **_: SimpleNamespace(
-            content=[SimpleNamespace(type="text", text="The scale controls gradients (page 1).")])) )
+        calls = []
+        def answer_from_ai(**kwargs):
+            calls.append(kwargs)
+            return SimpleNamespace(content=[SimpleNamespace(type="text", text="The scale controls gradients (p. 1).")])
+        fake = SimpleNamespace(messages=SimpleNamespace(create=answer_from_ai))
         with patch.dict(os.environ, {"CLAUDE_API_KEY": "test"}), patch("api.get_client", return_value=fake):
             answer = self.client.post(f"/api/jobs/{job_id}/ask", json={"question": "Why scale?"})
         self.assertEqual(answer.status_code, 200)
         self.assertEqual(answer.json()["citations"], [{"document": "notes.txt", "page": 1}])
+        self.assertIn("Tiếng Việt", calls[0]["system"])
 
     def test_session_role_and_document_ownership(self):
         job_id = self.submit("private.txt", b"Private notes").json()["id"]
@@ -107,6 +126,16 @@ class DocumentApiTests(unittest.TestCase):
         self.assertEqual(other.get("/api/admin/users").status_code, 403)
         self.assertEqual(self.client.post("/api/auth/logout").status_code, 204)
         self.assertEqual(self.client.get(f"/api/jobs/{job_id}").status_code, 401)
+        other.close()
+
+    def test_delete_document_removes_saved_job_and_checks_owner(self):
+        job_id = self.submit("remove.txt", b"Private notes").json()["id"]
+        other = TestClient(app)
+        other.post("/api/auth/register", json={"name": "Other", "email": "other@example.com", "password": "password123"})
+        self.assertEqual(other.delete(f"/api/jobs/{job_id}").status_code, 404)
+        self.assertEqual(self.client.delete(f"/api/jobs/{job_id}").status_code, 204)
+        self.assertEqual(self.client.get(f"/api/jobs/{job_id}").status_code, 404)
+        self.assertFalse(any(job["id"] == job_id for job in job_store.load_recent(3600)))
         other.close()
 
     def test_admin_can_manage_users(self):

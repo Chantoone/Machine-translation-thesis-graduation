@@ -8,6 +8,7 @@ renderer and are outside this lightweight demo.
 import html
 import io
 import re
+from pathlib import Path
 
 import pymupdf
 from docx import Document
@@ -26,6 +27,8 @@ from PIL import Image as PILImage
 FONT_NAME = "Helvetica"
 FONT_PATH = None
 for candidate in ("C:/Windows/Fonts/arial.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"):
+    if not Path(candidate).is_file():
+        continue
     try:
         pdfmetrics.registerFont(TTFont("StudySpaceUnicode", candidate))
         FONT_NAME = "StudySpaceUnicode"

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { userStorage } from './userStorage.js'
 
 const vi = {
   'Home': 'Trang chủ', 'My Subjects': 'Môn học của tôi', 'Study Calendar': 'Lịch học',
@@ -142,6 +143,11 @@ const vi = {
   'Quick note': 'Ghi chú nhanh', 'Note text': 'Nội dung ghi chú',
   'Save note': 'Lưu ghi chú', 'Notes are associated with the current document and stored in this browser.': 'Ghi chú gắn với tài liệu hiện tại và được lưu trong trình duyệt.',
   'Open document reader': 'Mở trình đọc tài liệu', 'Delete note?': 'Xóa ghi chú?',
+  'Ask about your notes': 'Hỏi đáp về ghi chú',
+  'Answers use saved notes from the active document.': 'Câu trả lời dựa trên ghi chú đã lưu của tài liệu hiện tại.',
+  'Question about notes': 'Câu hỏi về ghi chú', 'What do my notes say about…?': 'Ghi chú của tôi nói gì về…?',
+  'Ask notes': 'Hỏi về ghi chú', 'Answering…': 'Đang trả lời…',
+  'Save a note first to ask about it.': 'Hãy lưu ghi chú trước khi đặt câu hỏi.',
   'This cannot be undone.': 'Thao tác này không thể hoàn tác.',
   'Users & Moderation': 'Người dùng và kiểm duyệt', 'Administrator Dashboard': 'Bảng điều khiển quản trị',
   'ADMIN WORKSPACE': 'KHÔNG GIAN QUẢN TRỊ', 'Users': 'Người dùng',
@@ -346,5 +352,5 @@ export function useLanguage() {
     window.addEventListener('storage', sync)
     return () => { window.removeEventListener('studyspace-storage', sync); window.removeEventListener('storage', sync) }
   }, [])
-  return [language, value => { localStorage.setItem('ss-language', JSON.stringify(value)); setLanguage(value); window.dispatchEvent(new CustomEvent('studyspace-storage', { detail: { key: 'ss-language' } })) }]
+  return [language, value => { userStorage.setItem('ss-language', JSON.stringify(value)); setLanguage(value); window.dispatchEvent(new CustomEvent('studyspace-storage', { detail: { key: 'ss-language' } })) }]
 }

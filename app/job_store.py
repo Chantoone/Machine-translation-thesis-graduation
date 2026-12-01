@@ -3,7 +3,6 @@
 import json
 import os
 import sqlite3
-import time
 from pathlib import Path
 
 DB_PATH = Path(os.getenv("STUDYSPACE_JOBS_DB_PATH", Path(__file__).with_name("studyspace_jobs.sqlite3")))
@@ -23,33 +22,69 @@ def _connect():
         original_file BLOB NOT NULL,
         translated BLOB
     )""")
+    connection.execute("""CREATE TABLE IF NOT EXISTS notes (
+        id TEXT PRIMARY KEY, job_id TEXT NOT NULL REFERENCES jobs(id) ON DELETE CASCADE,
+        owner_id INTEGER NOT NULL, text TEXT NOT NULL, note TEXT NOT NULL,
+        kind TEXT NOT NULL, page INTEGER, created_at TEXT NOT NULL
+    )""")
+    connection.execute("""CREATE TABLE IF NOT EXISTS note_answers (
+        id TEXT PRIMARY KEY, job_id TEXT NOT NULL REFERENCES jobs(id) ON DELETE CASCADE,
+        owner_id INTEGER NOT NULL, question TEXT NOT NULL, answer TEXT NOT NULL,
+        created_at TEXT NOT NULL
+    )""")
+    connection.execute("PRAGMA foreign_keys = ON")
     return connection
 
 
 def save(job):
     details = {key: value for key, value in job.items() if key not in _BLOB_KEYS}
     with _connect() as connection:
-        connection.execute("""INSERT OR REPLACE INTO jobs
+        connection.execute("""INSERT INTO jobs
             (id, owner_id, created_at, details, original, original_file, translated)
-            VALUES (?, ?, ?, ?, ?, ?, ?)""", (
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(id) DO UPDATE SET details=excluded.details, translated=excluded.translated""", (
             job["id"], job["owner_id"], job["created_at"], json.dumps(details),
             job["original"], job["original_file"], job["translated"],
         ))
 
 
-def load_recent(ttl_seconds):
-    cutoff = time.time() - ttl_seconds
+def load_all():
     with _connect() as connection:
         rows = connection.execute(
-            "SELECT details, original, original_file, translated FROM jobs WHERE created_at >= ?", (cutoff,)
+            "SELECT details, original, original_file, translated FROM jobs"
         ).fetchall()
     return [dict(json.loads(details), original=original, original_file=original_file, translated=translated)
             for details, original, original_file, translated in rows]
 
 
-def delete_expired(ttl_seconds):
+def list_notes(job_id):
     with _connect() as connection:
-        connection.execute("DELETE FROM jobs WHERE created_at < ?", (time.time() - ttl_seconds,))
+        rows = connection.execute("SELECT id, text, note, kind, page, created_at FROM notes WHERE job_id = ? ORDER BY created_at DESC", (job_id,)).fetchall()
+    return [dict(zip(("id", "text", "note", "kind", "page", "created"), row)) for row in rows]
+
+
+def save_note(job_id, owner_id, item):
+    with _connect() as connection:
+        connection.execute("INSERT INTO notes VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                           (item["id"], job_id, owner_id, item["text"], item["note"], item["kind"], item["page"], item["created"]))
+
+
+def delete_note(job_id, note_id):
+    with _connect() as connection:
+        return connection.execute("DELETE FROM notes WHERE job_id = ? AND id = ?", (job_id, note_id)).rowcount
+
+
+def list_note_answers(job_id):
+    with _connect() as connection:
+        rows = connection.execute("SELECT question, answer FROM note_answers WHERE job_id = ? ORDER BY created_at", (job_id,)).fetchall()
+    return [{"question": question, "answer": answer} for question, answer in rows]
+
+
+def save_note_answer(job_id, owner_id, question, answer):
+    from uuid import uuid4
+    with _connect() as connection:
+        connection.execute("INSERT INTO note_answers VALUES (?, ?, ?, ?, ?, datetime('now'))",
+                           (uuid4().hex, job_id, owner_id, question, answer))
 
 
 def delete(job_id):

@@ -1,4 +1,4 @@
-import { userStorage } from './userStorage.js'
+import { loadUserState, userStorage } from './userStorage.js'
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles.css'
@@ -263,8 +263,8 @@ function DemoRouter({ initialImportOpen = false }) {
   const [checking, setChecking] = useState(true)
   const [, refresh] = useState(0)
   useEffect(() => {
-    fetch('/api/auth/me').then(response => response.ok ? response.json() : null).then(account => {
-      if (account) { saveSession(account); setUser(account) }
+    fetch('/api/auth/me').then(response => response.ok ? response.json() : null).then(async account => {
+      if (account) { saveSession(account); await loadUserState(); setUser(account) }
       else clearSession()
     }).catch(clearSession).finally(() => setChecking(false))
     const update = () => setPath(window.location.pathname)

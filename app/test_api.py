@@ -62,7 +62,7 @@ class DocumentApiTests(unittest.TestCase):
                          b"Hello StudySpace")
         self.assertEqual(self.client.get(f"/api/jobs/{job_id}/thumbnail/1").headers["content-type"],
                          "image/png")
-        saved = job_store.load_recent(3600)
+        saved = job_store.load_all()
         self.assertEqual(len(saved), 1)
         self.assertEqual(saved[0]["id"], job_id)
         self.assertEqual(saved[0]["original"], preview.content)
@@ -135,7 +135,7 @@ class DocumentApiTests(unittest.TestCase):
         self.assertEqual(other.delete(f"/api/jobs/{job_id}").status_code, 404)
         self.assertEqual(self.client.delete(f"/api/jobs/{job_id}").status_code, 204)
         self.assertEqual(self.client.get(f"/api/jobs/{job_id}").status_code, 404)
-        self.assertFalse(any(job["id"] == job_id for job in job_store.load_recent(3600)))
+        self.assertFalse(any(job["id"] == job_id for job in job_store.load_all()))
         other.close()
 
     def test_admin_can_manage_users(self):

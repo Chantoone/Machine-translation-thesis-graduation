@@ -1,0 +1,15 @@
+[Unit]
+Description=StudySpace FastAPI application
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/Machine-translation-thesis-graduation/app
+EnvironmentFile=-/root/Machine-translation-thesis-graduation/app/.env
+ExecStart=/root/Machine-translation-thesis-graduation/app/.venv/bin/python -m uvicorn api:app --host 127.0.0.1 --port 8001
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

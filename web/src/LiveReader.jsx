@@ -1,4 +1,4 @@
-import { userStorage } from './userStorage.js'
+import { loadNotes } from './notes.js'
 import React, { useEffect, useRef, useState } from 'react'
 import './live-reader.css'
 import './reader-extras.css'
@@ -8,14 +8,13 @@ const PdfPage = React.lazy(() => import('./PdfPage.jsx'))
 const ReaderChatMessage = React.lazy(() => import('./ReaderChatMessage.jsx'))
 
 function storedJob() { try { return JSON.parse(sessionStorage.getItem('studyspace-job') || 'null') } catch { return null } }
-function storedNotes(id) { try { return JSON.parse(userStorage.getItem(`ss-notes-${id}`) || '[]') } catch { return [] } }
 
 export default function LiveReader() {
   const [language] = useLanguage()
   const [job, setJob] = useState(storedJob)
   const [passages, setPassages] = useState([])
   const [messages, setMessages] = useState([])
-  const [notes, setNotes] = useState(() => storedNotes(storedJob()?.id))
+  const [notes, setNotes] = useState([])
   const [selection, setSelection] = useState(null)
   const [noteDraft, setNoteDraft] = useState('')
   const [noteEditorOpen, setNoteEditorOpen] = useState(false)
@@ -43,15 +42,22 @@ export default function LiveReader() {
     ]).then(([j, p, c]) => { setJob(current => ({ ...current, ...j, source: j.source || current.source, target: j.target || current.target })); setPassages(p.passages || []); setMessages(c.messages || []) }).catch(() => {})
   }, [job?.id])
 
-  function saveNote(kind) {
+  useEffect(() => {
+    if (!job?.id) return
+    loadNotes(job.id).then(data => setNotes(data.notes || [])).catch(cause => setError(cause.message))
+  }, [job?.id])
+
+  async function saveNote(kind) {
     if (!selection) return
-    const item = { ...selection, kind, note: kind === 'note' ? noteDraft : '', created: new Date().toISOString() }
-    const updated = [item, ...notes]
-    setNotes(updated)
-    userStorage.setItem(`ss-notes-${job.id}`, JSON.stringify(updated))
-    setSelection(null)
-    setNoteDraft('')
-    setNoteEditorOpen(false)
+    try {
+      const response = await fetch(`/api/jobs/${job.id}/notes`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...selection, kind, note: kind === 'note' ? noteDraft : '' }) })
+      const item = await response.json()
+      if (!response.ok) throw new Error(item.detail || 'Cannot save note.')
+      setNotes(current => [item, ...current])
+      setSelection(null)
+      setNoteDraft('')
+      setNoteEditorOpen(false)
+    } catch (cause) { setError(cause.message) }
   }
 
   async function ask(value = question, { summary = false } = {}) {

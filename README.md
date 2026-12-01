@@ -2,16 +2,9 @@
 
 Web demo FastAPI + React theo [Product Design Brief](docs/design-brief-audit.md). Các màn hình trong brief đã có đường dẫn tương ứng; phần quản trị được tách thành trang Tổng quan, Người dùng và Kiểm duyệt. Landing page dựa trên Stitch, các luồng chính dùng React. Máy dịch tài liệu của luận văn vẫn là khả năng trung tâm.
 
-## Tài khoản demo local
+## Tài khoản
 
-Hai tài khoản dưới đây đã được tạo trong cơ sở dữ liệu local `app/studyspace.sqlite3`. Mở `/auth` để đăng nhập.
-
-| Vai trò | Email | Mật khẩu |
-| --- | --- | --- |
-| Admin | `demo-admin@studyspace.local` | `MaOHlf6Tk-mEwEU7FEi-IaXw` |
-| User | `demo-user@studyspace.local` | `fu9AOQv62hc451slFzMku07T` |
-
-Các thông tin này chỉ dành cho bản demo local. Trước khi đưa ứng dụng lên internet, hãy thay mật khẩu và bỏ thông tin đăng nhập khỏi README công khai. Tài khoản admin được khởi tạo từ `STUDYSPACE_ADMIN_EMAIL` và `STUDYSPACE_ADMIN_PASSWORD` trong `app/.env`; file này không được đưa vào Git. Tài khoản user cũng có thể được tạo qua `/register`.
+Mở `/auth` để đăng nhập. Tài khoản admin được khởi tạo từ `STUDYSPACE_ADMIN_EMAIL` và `STUDYSPACE_ADMIN_PASSWORD` trong `app/.env`; file này không được đưa vào Git. Tài khoản user có thể được tạo qua `/register`. Trước khi mở ứng dụng ra Internet, hãy đổi hoặc vô hiệu hóa các tài khoản demo đã tạo trước đó.
 
 ## Tính năng đã triển khai
 
@@ -55,7 +48,7 @@ Mở địa chỉ Vite in trong terminal, thường là `http://localhost:5173`.
 
 Một file tối đa 10 MB và tài liệu PDF tối đa 10 trang. DOCX, PPTX và TXT được chuyển thành PDF trước khi dịch. DOCX giữ thứ tự đoạn, tiêu đề, bảng và ảnh; PPTX giữ vị trí chữ và ảnh. Phông chữ hoặc phân trang Office có thể khác bản gốc.
 
-Tác vụ dịch, tài liệu và hội thoại AI được lưu trong SQLite (`app/studyspace_jobs.sqlite3`) tối đa một giờ và có thể đọc lại sau khi backend khởi động lại. Tác vụ đang xử lý khi khởi động lại được đánh dấu lỗi; hãy tải tài liệu lên lại để chạy dịch. Tài khoản được lưu trong SQLite, phiên đăng nhập dùng cookie HttpOnly. Tài khoản mới có quyền `user`; đặt `STUDYSPACE_ADMIN_EMAIL` và `STUDYSPACE_ADMIN_PASSWORD` trong `app/.env` trước khi khởi động lần đầu để tạo tài khoản `admin`. Admin có thể xem và tạm khóa tài khoản user. API tài liệu kiểm tra chủ sở hữu. Môn học, ghi chú, bài luyện tập và lịch học vẫn được lưu theo từng tài khoản trong trình duyệt, chưa đồng bộ giữa các thiết bị. Xem [bảng đối chiếu brief](docs/design-brief-audit.md) để biết phạm vi còn lại.
+Tài liệu, ghi chú và hội thoại AI được lưu lâu dài trong SQLite (`app/studyspace_jobs.sqlite3`). Tác vụ đang xử lý khi backend khởi động lại được đánh dấu lỗi; hãy tải tài liệu lên lại để chạy dịch. Tài khoản và trạng thái học tập được lưu trong `app/studyspace.sqlite3`. Trình duyệt giữ bản sao trạng thái học tập và đồng bộ với server khi đăng nhập. Phiên đăng nhập hiện ở bộ nhớ server nên cần đăng nhập lại sau khi backend khởi động lại.
 
 Kiểm tra backend không gọi API AI thật:
 

@@ -51,6 +51,7 @@ def initialize() -> None:
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     with _connect() as connection:
         connection.execute("CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('user', 'admin')), active INTEGER NOT NULL DEFAULT 1)")
+        connection.execute("CREATE TABLE IF NOT EXISTS user_state (user_id INTEGER NOT NULL, key TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY (user_id, key))")
         email = os.getenv("STUDYSPACE_ADMIN_EMAIL", "").strip().lower()
         password = os.getenv("STUDYSPACE_ADMIN_PASSWORD", "")
         if email and password:
@@ -61,6 +62,21 @@ def initialize() -> None:
 
 def public_user(user) -> dict:
     return {"id": user["id"], "name": user["name"], "email": user["email"], "role": user["role"], "active": bool(user["active"])}
+
+
+def get_user_state(user_id: int) -> dict[str, str]:
+    with _connect() as connection:
+        return dict(connection.execute("SELECT key, value FROM user_state WHERE user_id = ?", (user_id,)).fetchall())
+
+
+def put_user_state(user_id: int, key: str, value: str) -> None:
+    with _connect() as connection:
+        connection.execute("INSERT INTO user_state VALUES (?, ?, ?) ON CONFLICT(user_id, key) DO UPDATE SET value = excluded.value", (user_id, key, value))
+
+
+def remove_user_state(user_id: int, key: str) -> None:
+    with _connect() as connection:
+        connection.execute("DELETE FROM user_state WHERE user_id = ? AND key = ?", (user_id, key))
 
 
 def create_user(name: str, email: str, password: str) -> dict:

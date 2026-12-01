@@ -1,4 +1,5 @@
-import { userStorage } from './userStorage.js'
+import { loadUserState, userStorage } from './userStorage.js'
+import { loadNotes } from './notes.js'
 import React, { useEffect, useMemo, useState } from 'react'
 import './additional.css'
 import './additional-extras.css'
@@ -71,6 +72,7 @@ function RegisterPage() {
       const user = await response.json()
       if (!response.ok) throw new Error(user.detail || 'Registration failed.')
       saveSession(user)
+      await loadUserState()
       userStorage.setItem('ss-profile', JSON.stringify({ name, email, school: '' }))
       setCreated(true)
     } catch (cause) { setError(cause.message) }
@@ -92,6 +94,7 @@ function LoginPage() {
       const user = await response.json()
       if (!response.ok) throw new Error(user.detail || 'Sign in failed.')
       saveSession(user)
+      await loadUserState()
       location.href = user.role === 'admin' ? '/admin' : '/dashboard'
     } catch (cause) { setError(cause.message) }
   }
@@ -234,15 +237,51 @@ function SettingsPage() {
 
 function NotesPage() {
   const active = (() => { try { return JSON.parse(sessionStorage.getItem('studyspace-job') || 'null') } catch { return null } })()
-  const key = `ss-notes-${active?.id || 'demo'}`
-  const [notes, setNotes] = useStored(key, [])
+  const [notes, setNotes] = useState([])
+  const [answers, setAnswers] = useState([])
   const [draft, setDraft] = useState('')
   const [search, setSearch] = useState('')
-  const [confirm, setConfirm] = useState(null)
-  const shown = notes.filter(n => `${n.text} ${n.note}`.toLowerCase().includes(search.toLowerCase()))
-  function add() { if (!draft.trim()) return; setNotes([{ text: draft, note: draft, kind: 'note', page: 1, created: new Date().toISOString() }, ...notes]); setDraft('') }
-  function remove() { setNotes(notes.filter((_, i) => i !== confirm)); setConfirm(null) }
-  return <Shell title="Notes & Highlights" eyebrow="NEURAL NETWORKS / KNOWLEDGE"><div className="product-two"><Card title="Your notes"><div className="product-form-grid"><label className="full">Search notes<input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search passages and notes" /></label></div>{shown.length ? shown.map((n, i) => <div className="product-review" key={i}><span className="product-tag">{n.kind} · Page {n.page}</span><p>{n.text}</p>{n.note && n.note !== n.text && <p><strong>Note:</strong> {n.note}</p>}<div className="product-actions"><Button href="/reader" secondary>Open passage</Button><Button secondary onClick={() => setConfirm(notes.indexOf(n))}>Delete</Button></div></div>) : <p>No notes yet. Select a passage in the reader or add your own note.</p>}</Card><Card title="Quick note"><label>Note text<textarea value={draft} onChange={e => setDraft(e.target.value)} rows={5} placeholder="Capture an idea or question…" /></label><Button onClick={add}>Save note</Button><p className="product-muted">Notes are associated with the current document and stored in this browser.</p><Button href="/reader" secondary>Open document reader</Button></Card></div>{error && <p className="product-error" role="alert">{error}</p>}{confirm !== null && <div className="product-modal-backdrop"><div className="product-modal"><h2>Delete note?</h2><p>This cannot be undone.</p><div className="product-actions"><Button secondary onClick={() => setConfirm(null)}>Cancel</Button><Button onClick={remove}>Delete</Button></div></div></div>}</Shell>
+  const [question, setQuestion] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  useEffect(() => {
+    if (!active?.id) return
+    loadNotes(active.id).then(data => {
+      setNotes(data.notes)
+      setAnswers(data.answers)
+    }).catch(cause => setError(cause.message))
+  }, [active?.id])
+  async function add() {
+    if (!draft.trim() || !active?.id) return
+    setBusy(true); setError('')
+    try {
+      const response = await fetch(`/api/jobs/${active.id}/notes`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: '', note: draft.trim(), kind: 'note', page: 1 }) })
+      const data = await response.json()
+      if (!response.ok) throw new Error(data.detail || 'Cannot save note.')
+      setNotes(current => [data, ...current]); setDraft('')
+    } catch (cause) { setError(cause.message) } finally { setBusy(false) }
+  }
+  async function remove(id) {
+    setError('')
+    try {
+      const response = await fetch(`/api/jobs/${active.id}/notes/${id}`, { method: 'DELETE' })
+      if (!response.ok) throw new Error('Cannot delete note.')
+      setNotes(current => current.filter(item => item.id !== id))
+    } catch (cause) { setError(cause.message) }
+  }
+  async function askNotes(event) {
+    event.preventDefault()
+    if (!question.trim() || !notes.length || busy) return
+    setBusy(true); setError('')
+    try {
+      const response = await fetch(`/api/jobs/${active.id}/ask-notes`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: question.trim() }) })
+      const data = await response.json()
+      if (!response.ok) throw new Error(data.detail || 'Cannot answer from notes.')
+      setAnswers(current => [...current, data]); setQuestion('')
+    } catch (cause) { setError(cause.message) } finally { setBusy(false) }
+  }
+  const shown = notes.filter(item => `${item.text} ${item.note}`.toLowerCase().includes(search.toLowerCase()))
+  return <Shell title="Notes & Highlights" eyebrow="NEURAL NETWORKS / KNOWLEDGE"><div className="product-two"><Card title="Your notes"><label>Search notes<input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search passages and notes" /></label>{shown.length ? shown.map(item => <div className="product-review" key={item.id}><span className="product-tag">{item.kind} · Page {item.page}</span>{item.text && <p>{item.text}</p>}{item.note && <p>{item.note}</p>}<div className="product-actions"><Button href={`/reader?page=${item.page || 1}`} secondary>Open passage</Button><Button secondary onClick={() => remove(item.id)}>Delete</Button></div></div>) : <p>No notes yet. Select a passage in the reader or add your own note.</p>}</Card><Card title="Quick note"><label>Note text<textarea value={draft} onChange={event => setDraft(event.target.value)} rows={5} /></label><Button onClick={add} disabled={busy || !active?.id || !draft.trim()}>Save note</Button><Button href="/reader" secondary>Open document reader</Button></Card></div><Card title="Ask about your notes"><p className="product-muted">Answers use saved notes from the active document.</p>{answers.map((item, index) => <div className="product-review" key={index}><strong>{item.question}</strong><p style={{ whiteSpace: 'pre-wrap' }}>{item.answer}</p></div>)}<form onSubmit={askNotes}><label>Question about notes<textarea value={question} onChange={event => setQuestion(event.target.value)} rows={3} maxLength={2000} /></label><Button disabled={busy || !active?.id || !notes.length || !question.trim()}>{busy ? 'Answering…' : 'Ask notes'}</Button></form></Card>{error && <p className="product-error" role="alert">{error}</p>}</Shell>
 }
 
 function AdminPage({ section = "overview" }) {

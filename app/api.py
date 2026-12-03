@@ -345,6 +345,8 @@ def _generate_practice(job_id: str, request: PracticeRequest) -> dict:
             raise HTTPException(404, "Không tìm thấy tác vụ.")
         passages = job["passages"][:120]
         filename = job["filename"]
+        target = job["target"]
+        page_count = job["page_count"]
     if not passages:
         raise HTTPException(409, "Tài liệu chưa được OCR xong.")
     if any(kind not in ("multiple", "boolean", "open") for kind in request.types):
@@ -359,19 +361,31 @@ def _generate_practice(job_id: str, request: PracticeRequest) -> dict:
                    "Return a JSON array only. Each object must include type, topic, question, explanation, source_page. "
                    "For multiple: four options and integer correct (0-3). For boolean: options ['True','False'] "
                    "and integer correct (0-1). For open: keywords array and suggested_answer. "
-                   "Write in the language used in the user's document when possible.")
+                   f"Write every question, option, explanation and answer guide in {TARGET_LANGUAGES[target]}.")
     try:
-        response = get_client(key, os.getenv("CLAUDE_BASE_URL", "")).messages.create(
-            model=os.getenv("CLAUDE_MODEL", "claude-sonnet-4-6"), max_tokens=4000,
-            system=instruction,
-            messages=[{"role": "user", "content": f"Document: {filename}\n{context}"}],
-        )
-        raw = "".join(block.text for block in response.content if block.type == "text").strip()
-        if raw.startswith("```"):
-            raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw)
-        items = json.loads(raw)
-        if not isinstance(items, list) or len(items) != request.count:
-            raise ValueError("Question count mismatch")
+        client = get_client(key, os.getenv("CLAUDE_BASE_URL", ""))
+        messages = [{"role": "user", "content": f"Document: {filename}\n{context}"}]
+        for attempt in range(2):
+            response = client.messages.create(
+                model=os.getenv("CLAUDE_MODEL", "claude-sonnet-4-6"), max_tokens=8192,
+                system=instruction, messages=messages,
+            )
+            raw = "".join(block.text for block in response.content if block.type == "text").strip()
+            if raw.startswith("```"):
+                raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw)
+            try:
+                if getattr(response, "stop_reason", None) == "max_tokens":
+                    raise ValueError("Response was truncated")
+                items = json.loads(raw)
+                if not isinstance(items, list) or len(items) != request.count:
+                    raise ValueError("Question count mismatch")
+                break
+            except (ValueError, json.JSONDecodeError):
+                if attempt:
+                    raise
+                messages = [messages[0], {"role": "assistant", "content": raw},
+                            {"role": "user", "content": "Return the complete response as a JSON array only, with exactly "
+                             f"{request.count} questions and all required fields. Do not use markdown."}]
         questions = []
         for item in items:
             kind = item["type"]
@@ -379,7 +393,10 @@ def _generate_practice(job_id: str, request: PracticeRequest) -> dict:
                 raise ValueError("Unexpected question type")
             question = {"type": kind, "topic": str(item["topic"]), "question": str(item["question"]),
                         "explanation": str(item["explanation"]),
-                        "source": f"{filename} · page {int(item['source_page'])}"}
+                        "source": f"{filename} · page {int(item['source_page'])}",
+                        "job_id": job_id, "source_page": int(item["source_page"])}
+            if not 1 <= question["source_page"] <= page_count:
+                raise ValueError("Invalid source page")
             if kind in ("multiple", "boolean"):
                 question["options"] = [str(x) for x in item["options"]]
                 question["correct"] = int(item["correct"])

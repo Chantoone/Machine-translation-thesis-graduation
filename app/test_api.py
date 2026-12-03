@@ -174,6 +174,46 @@ class DocumentApiTests(unittest.TestCase):
             "page": 1, "text": "Unrelated text",
         }).status_code, 404)
 
+    def test_practice_questions_use_target_language_and_source_page(self):
+        job_id = self.submit("notes.txt", b"Attention scales by dimension.").json()["id"]
+        _jobs[job_id]["status"] = "complete"
+        _jobs[job_id]["passages"] = [{"page": 1, "text": "Attention scales by dimension."}]
+        item = {"type": "multiple", "topic": "Attention", "question": "Why scale attention?",
+                "options": ["A", "B", "C", "D"], "correct": 1,
+                "explanation": "To control scores.", "source_page": 1}
+        calls = []
+        def answer_from_ai(**kwargs):
+            calls.append(kwargs)
+            return SimpleNamespace(content=[SimpleNamespace(type="text", text=__import__('json').dumps([item]))])
+        fake = SimpleNamespace(messages=SimpleNamespace(create=answer_from_ai))
+        with patch.dict(os.environ, {"CLAUDE_API_KEY": "test"}), patch("api.get_client", return_value=fake):
+            response = self.client.post(f"/api/jobs/{job_id}/practice", json={
+                "count": 1, "difficulty": "Intermediate", "types": ["multiple"],
+            })
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["questions"][0]["job_id"], job_id)
+        self.assertEqual(response.json()["questions"][0]["source_page"], 1)
+        self.assertIn("Vietnamese", calls[0]["system"])
+
+    def test_practice_retries_truncated_json(self):
+        job_id = self.submit("notes.txt", b"Attention scales by dimension.").json()["id"]
+        _jobs[job_id]["status"] = "complete"
+        _jobs[job_id]["passages"] = [{"page": 1, "text": "Attention scales by dimension."}]
+        item = {"type": "multiple", "topic": "Attention", "question": "Why scale attention?",
+                "options": ["A", "B", "C", "D"], "correct": 1,
+                "explanation": "To control scores.", "source_page": 1}
+        responses = iter([
+            SimpleNamespace(content=[SimpleNamespace(type="text", text="[{")], stop_reason="max_tokens"),
+            SimpleNamespace(content=[SimpleNamespace(type="text", text=__import__('json').dumps([item]))], stop_reason="end_turn"),
+        ])
+        fake = SimpleNamespace(messages=SimpleNamespace(create=lambda **kwargs: next(responses)))
+        with patch.dict(os.environ, {"CLAUDE_API_KEY": "test"}), patch("api.get_client", return_value=fake):
+            response = self.client.post(f"/api/jobs/{job_id}/practice", json={
+                "count": 1, "difficulty": "Intermediate", "types": ["multiple"],
+            })
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.json()["questions"]), 1)
+
     def test_subject_assistant_rejects_unfinished_document(self):
         job_id = self.submit("pending.txt", b"Not finished").json()["id"]
         response = self.client.post("/api/subjects/ask", json={

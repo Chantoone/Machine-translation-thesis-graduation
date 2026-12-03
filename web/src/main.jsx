@@ -11,6 +11,7 @@ import SubjectPages from './SubjectPages.jsx'
 import ImportFlow from './ImportFlow.jsx'
 import { translate, useLanguage } from './i18n.js'
 import { clearSession, saveSession } from './session.js'
+import './design-refresh.css'
 
 const defaults = {
   source_languages: ['English', 'Tiếng Việt', 'Tiếng Trung (giản thể)', 'Tiếng Hàn', 'Tiếng Nhật', 'Tiếng Pháp', 'Tiếng Đức'],

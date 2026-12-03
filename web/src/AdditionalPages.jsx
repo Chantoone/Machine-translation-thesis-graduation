@@ -9,12 +9,6 @@ import Icon from './Icon.jsx'
 import { localizeTree, translate, useLanguage } from './i18n.js'
 import { saveSession, signOut } from './session.js'
 
-const initialQuestions = [
-  { type: 'multiple', topic: 'Scaled Dot-Product Attention', question: 'Vì sao điểm attention được chia cho √dₖ trước khi áp dụng softmax?', options: ['Để giảm chi phí bộ nhớ', 'Để tránh giá trị lớn làm softmax bão hòa', 'Để tăng số attention heads', 'Để chuẩn hóa độ dài chuỗi'], correct: 1, explanation: 'Khi dₖ lớn, tích vô hướng có độ lớn lớn hơn và đưa softmax vào vùng gradient rất nhỏ.', source: 'Attention Is All You Need · trang 4, mục 3.2.1' },
-  { type: 'boolean', topic: 'Multi-Head Attention', question: 'Multi-head attention cho phép mô hình xem xét thông tin từ nhiều không gian biểu diễn song song.', options: ['Đúng', 'Sai'], correct: 0, explanation: 'Mỗi head học phép chiếu riêng của query, key và value.', source: 'Attention Is All You Need · trang 5, mục 3.2.2' },
-  { type: 'open', topic: 'Positional Encoding', question: 'Giải thích vai trò của positional encoding trong Transformer.', keywords: ['vị trí', 'thứ tự'], explanation: 'Positional encoding bổ sung thông tin về vị trí và thứ tự token, vì self-attention tự thân không mã hóa thứ tự chuỗi.', source: 'Attention Is All You Need · trang 6, mục 3.5' },
-]
-
 function readStore(key, fallback) { try { return JSON.parse(userStorage.getItem(key)) ?? fallback } catch { return fallback } }
 function useStored(key, initial) {
   const [value, setValue] = useState(() => readStore(key, initial))
@@ -34,6 +28,7 @@ function useStored(key, initial) {
 }
 const nav = [
   ['dashboard', 'Home', '/dashboard'], ['menu_book', 'My Subjects', '/subjects'],
+  ['upload_file', 'Import & translate document', '/import'], ['quiz', 'Practice Library', '/practice'],
   ['event_note', 'Study Calendar', '/planner'], ['public', 'Public Resources', '/resources'],
   ['bookmark', 'Saved Resources', '/resources/saved'], ['settings', 'Settings', '/settings'],
 ]
@@ -41,16 +36,24 @@ const nav = [
 function Shell({ title, eyebrow, children, admin = false, hideTitle = false }) {
   const [collapsed, setCollapsed] = useStored('ss-sidebar-collapsed', false)
   const [theme, setTheme] = useStored('ss-theme', 'light')
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [language, setLanguage] = useLanguage()
   useEffect(() => { document.documentElement.lang = language === 'VI' ? 'vi' : 'en' }, [language])
-  return <div className={`product-shell ${theme === 'dark' ? 'dark' : ''} ${collapsed ? 'collapsed' : ''}`}>
+  useEffect(() => {
+    if (!mobileMenuOpen) return
+    const closeOnEscape = event => { if (event.key === 'Escape') setMobileMenuOpen(false) }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [mobileMenuOpen])
+  return <div className={`product-shell ${theme === 'dark' ? 'dark' : ''} ${collapsed ? 'collapsed' : ''} ${mobileMenuOpen ? 'mobile-menu-open' : ''}`}>
+    {mobileMenuOpen && <button className="product-mobile-scrim" type="button" aria-label={translate('Close', language)} onClick={() => setMobileMenuOpen(false)} />}
     <aside className="product-sidebar">
-      <div className="product-brand"><a href="/dashboard"><Icon name="auto_stories" /><strong>StudySpace</strong></a><button onClick={() => setCollapsed(!collapsed)} aria-label={collapsed ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên'} title={collapsed ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên'}><Icon name={collapsed ? 'dock_to_left' : 'dock_to_right'} /></button></div>
+      <div className="product-brand"><a href="/dashboard"><Icon name="auto_stories" /><strong>StudySpace</strong></a><button onClick={() => setCollapsed(!collapsed)} aria-label={collapsed ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên'} title={collapsed ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên'}><Icon name={collapsed ? 'dock_to_left' : 'dock_to_right'} /></button><button className="product-mobile-close" type="button" aria-label={translate('Close', language)} onClick={() => setMobileMenuOpen(false)}><Icon name="close" /></button></div>
       <div className="product-nav-label">{admin ? 'ADMINISTRATION' : 'WORKSPACE'}</div>
-      <nav>{(admin ? [['dashboard', 'Admin Overview', '/admin'], ['group', 'Users', '/admin/users'], ['verified_user', 'Moderation', '/admin/moderation'], ['arrow_back', 'Student Workspace', '/dashboard']] : nav).map(([icon, label, href]) => <a key={label} href={href} className={location.pathname === href || (href === '/admin/users' && location.pathname === '/admin/manage') ? 'current' : ''} title={translate(label, language)}><Icon name={icon} /><span>{translate(label, language)}</span></a>)}</nav>
+      <nav>{(admin ? [['dashboard', 'Admin Overview', '/admin'], ['group', 'Users', '/admin/users'], ['verified_user', 'Moderation', '/admin/moderation'], ['arrow_back', 'Student Workspace', '/dashboard']] : nav).map(([icon, label, href]) => <a key={label} href={href} className={location.pathname === href || (href === '/practice' && location.pathname.startsWith('/practice/')) || (href === '/planner' && location.pathname.startsWith('/planner/')) || (href === '/resources' && location.pathname === '/resources/detail') || (href === '/admin/users' && location.pathname === '/admin/manage') ? 'current' : ''} title={translate(label, language)}><Icon name={icon} /><span>{translate(label, language)}</span></a>)}</nav>
       <div className="product-sidebar-bottom"><span>{sessionStorage.getItem('studyspace-name') || 'StudySpace'}</span>{sessionStorage.getItem('studyspace-user-id') && <button className="product-signout" onClick={signOut}>{translate('Sign out', language)}</button>}</div>
     </aside>
-    <div className="product-main"><header className="product-top"><div className="product-crumb"><a href="/dashboard">{translate('Workspace', language)}</a><Icon name="chevron_right" /><span>{translate(title, language)}</span></div><div className="product-top-actions"><button onClick={() => setLanguage(language === 'EN' ? 'VI' : 'EN')} title={language === 'EN' ? 'Switch interface language' : 'Đổi ngôn ngữ giao diện'}>{language} <Icon name="expand_more" /></button><button onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} aria-label="Đổi giao diện sáng/tối"><Icon name={theme === 'light' ? 'dark_mode' : 'light_mode'} /></button></div></header><main className={`product-page ${hideTitle ? 'without-title' : ''}`}>{!hideTitle && <div className="product-page-head"><div>{eyebrow && <span className="product-eyebrow">{translate(eyebrow, language)}</span>}<h1>{translate(title, language)}</h1></div></div>}{localizeTree(children, language)}</main></div>
+    <div className="product-main"><header className="product-top"><button className="product-mobile-menu-button" type="button" aria-label={translate('Open menu', language)} aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen(true)}><Icon name="menu" /></button>{location.pathname !== '/dashboard' && <div className="product-crumb"><a href="/dashboard">{translate('Workspace', language)}</a><Icon name="chevron_right" /><span>{translate(title, language)}</span></div>}<div className="product-top-actions"><button onClick={() => setLanguage(language === 'EN' ? 'VI' : 'EN')} title={language === 'EN' ? 'Switch interface language' : 'Đổi ngôn ngữ giao diện'}>{language} <Icon name="expand_more" /></button><button onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} aria-label="Đổi giao diện sáng/tối"><Icon name={theme === 'light' ? 'dark_mode' : 'light_mode'} /></button></div></header><main className={`product-page ${hideTitle ? 'without-title' : ''}`}>{!hideTitle && <div className="product-page-head"><div>{eyebrow && <span className="product-eyebrow">{translate(eyebrow, language)}</span>}<h1>{translate(title, language)}</h1></div></div>}{localizeTree(children, language)}</main></div>
   </div>
 }
 
@@ -125,7 +128,8 @@ function ResourcesPage({ savedOnly = false }) {
 function PracticeLibraryPage() {
   const history = readStore('ss-practice-history', [])
   const config = readStore('ss-practice-config', null)
-  return <Shell title="Practice Library" eyebrow="NEURAL NETWORKS / PRACTICE"><div className="subject-welcome"><div><h2>Practice what you learned</h2><p>Short, source-linked questions help you find concepts to revisit.</p></div><Button href="/practice/generate">Generate question set</Button></div><div className="product-two"><Card title="Available practice">{['Attention Mechanisms', 'Backpropagation & Gradient Descent', 'Convolutional Layers & Pooling', 'Positional Encoding'].map((topic, i) => <div className="product-topic" key={topic}><span>{topic}</span><strong>{i === 0 ? '3 sample questions' : 'Generate from materials'}</strong><a href={i === 0 ? '/practice/session' : '/practice/generate'}>{i === 0 ? 'Start →' : 'Configure →'}</a></div>)}</Card><Card title="Your progress"><p>{history.length ? `${history.length} completed practice sessions.` : 'No completed practice sessions yet.'}</p>{config && <p>Latest set: {config.count} questions · {config.difficulty} · {config.scope}</p>}<div className="product-actions"><Button href="/practice/results" secondary>Review results</Button><Button href="/analytics" secondary>View analytics</Button></div></Card></div></Shell>
+  const documents = readStore('ss-documents', []).filter(item => item.status === 'complete')
+  return <Shell title="Practice Library"><div className="subject-welcome"><div><h2>Practice what you learned</h2><p>Short, source-linked questions help you find concepts to revisit.</p></div><Button href="/practice/generate">Generate question set</Button></div><div className="product-two"><Card title="Available practice">{documents.length ? documents.map(document => <div className="product-topic" key={document.id}><span>{document.filename}</span><strong>{document.target}</strong><a href={`/practice/generate?document=${encodeURIComponent(document.id)}`}>Configure →</a></div>) : <p>Import and translate a document to generate questions.</p>}</Card><Card title="Your progress"><p>{history.length ? `${history.length} completed practice sessions.` : 'No completed practice sessions yet.'}</p>{config && <p>Latest set: {config.count} questions · {config.difficulty} · {config.scope}</p>}<div className="product-actions"><Button href="/practice/results" secondary>Review results</Button><Button href="/analytics" secondary>View analytics</Button></div></Card></div></Shell>
 }
 
 function ProgressPage() {
@@ -134,23 +138,28 @@ function ProgressPage() {
 }
 
 function PracticeAnswerPage() {
-  const questions = useMemo(() => readStore('ss-generated-questions', initialQuestions), [])
+  const questions = useMemo(() => readStore('ss-generated-questions', []), [])
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState({})
   const [text, setText] = useState('')
   const [submitted, setSubmitted] = useState(false)
+  if (!questions.length) return <Shell title="Practice Session"><Card title="No question set yet"><p>Generate questions from a translated document first.</p><Button href="/practice/generate">Generate questions</Button></Card></Shell>
   const q = questions[index]
   const answer = answers[index]
   function finish() { const score = questions.filter((item, i) => item.type === 'open' ? item.keywords.every(k => (answers[i] || '').toLowerCase().includes(k.toLowerCase())) : answers[i] === item.correct).length; const result = { date: new Date().toISOString(), score, total: questions.length, answers, questions }; userStorage.setItem('ss-practice-result', JSON.stringify(result)); userStorage.setItem('ss-practice-history', JSON.stringify([result, ...readStore('ss-practice-history', [])].slice(0, 20))); setSubmitted(true) }
-  return <Shell title="Practice Session" eyebrow="NEURAL NETWORKS / PRACTICE"><div className="product-two practice-layout"><Card title={`Question ${index + 1} of ${questions.length}`}><div className="product-progress"><span style={{ width: `${(index + 1) / questions.length * 100}%` }} /></div><span className="product-tag">{q.topic} · {q.type === 'multiple' ? 'Multiple choice' : q.type === 'boolean' ? 'True / False' : 'Open-ended'}</span><h3>{q.question}</h3>{q.type === 'open' ? <textarea value={answers[index] ?? text} onChange={e => { setText(e.target.value); setAnswers({ ...answers, [index]: e.target.value }) }} placeholder="Write your answer here…" rows={6} /> : <div className="product-options">{q.options.map((option, i) => <button key={option} className={answer === i ? 'chosen' : ''} onClick={() => setAnswers({ ...answers, [index]: i })}><span>{String.fromCharCode(65 + i)}</span>{option}</button>)}</div>}<div className="product-actions"><Button secondary disabled={index === 0} onClick={() => setIndex(index - 1)}>Previous</Button>{index < questions.length - 1 ? <Button onClick={() => setIndex(index + 1)}>Next question</Button> : <Button onClick={finish}>Finish practice</Button>}</div>{submitted && <div className="product-success">Result saved. <Button href="/practice/results">View review</Button></div>}</Card><Card title="Source material"><p>Attention Is All You Need</p><p className="product-muted">Questions are linked to source passages for review. This sample set demonstrates the question flow.</p><a href="/reader">Open document reader →</a></Card></div></Shell>
+  return <Shell title="Practice Session"><div className="product-two practice-layout"><Card title={`Question ${index + 1} of ${questions.length}`}><div className="product-progress"><span style={{ width: `${(index + 1) / questions.length * 100}%` }} /></div><span className="product-tag">{q.topic} · {q.type === 'multiple' ? 'Multiple choice' : q.type === 'boolean' ? 'True / False' : 'Open-ended'}</span><h3>{q.question}</h3>{q.type === 'open' ? <textarea value={answers[index] ?? text} onChange={e => { setText(e.target.value); setAnswers({ ...answers, [index]: e.target.value }) }} placeholder="Write your answer here…" rows={6} /> : <div className="product-options">{q.options.map((option, i) => <button key={option} className={answer === i ? 'chosen' : ''} onClick={() => setAnswers({ ...answers, [index]: i })}><span>{String.fromCharCode(65 + i)}</span>{option}</button>)}</div>}<div className="product-actions"><Button secondary disabled={index === 0} onClick={() => setIndex(index - 1)}>Previous</Button>{index < questions.length - 1 ? <Button onClick={() => setIndex(index + 1)}>Next question</Button> : <Button onClick={finish} disabled={submitted}>Finish practice</Button>}</div>{submitted && <div className="product-success">Result saved. <Button href="/practice/results">View review</Button></div>}</Card><Card title="Source material"><p>{q.source}</p>{q.job_id && <a href={`/reader?job=${encodeURIComponent(q.job_id)}&page=${q.source_page || 1}`} onClick={() => { const document = readStore('ss-documents', []).find(item => item.id === q.job_id); if (document) sessionStorage.setItem('studyspace-job', JSON.stringify(document)) }}>Open document reader →</a>}</Card></div></Shell>
 }
 
 function GeneratePracticePage() {
-  const activeJob = (() => { try { return JSON.parse(sessionStorage.getItem('studyspace-job') || 'null') } catch { return null } })()
+  const documents = readStore('ss-documents', []).filter(item => item.status === 'complete')
+  const subjects = readStore('ss-subjects', [])
+  const query = new URLSearchParams(location.search)
+  const initialDocument = documents.find(item => item.id === query.get('document')) || documents.find(item => item.subjectId === query.get('subject')) || documents[0]
+  const [documentId, setDocumentId] = useState(initialDocument?.id || '')
+  const activeJob = documents.find(item => item.id === documentId)
   const [types, setTypes] = useState(['multiple', 'boolean', 'open'])
   const [count, setCount] = useState(3)
   const [difficulty, setDifficulty] = useState('Intermediate')
-  const [scope, setScope] = useState(activeJob?.id ? 'Current uploaded document' : 'Curated sample materials')
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
   function toggle(type) { setTypes(types.includes(type) ? types.filter(x => x !== type) : [...types, type]) }
@@ -159,32 +168,26 @@ function GeneratePracticePage() {
     setMessage('')
     setBusy(true)
     try {
-      let questions
-      if (scope === 'Current uploaded document') {
-        if (!activeJob?.id) throw new Error('Import a document first.')
-        const response = await fetch(`/api/jobs/${activeJob.id}/practice`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ types, count, difficulty }) })
-        const result = await response.json()
-        if (!response.ok) throw new Error(result.detail || 'Question generation failed.')
-        questions = result.questions
-      } else {
-        const pool = initialQuestions.filter(q => types.includes(q.type))
-        if (count > pool.length) throw new Error(`The sample contains ${pool.length} distinct questions for these types. Import a document to generate more.`)
-        questions = pool.slice(0, count)
-      }
-      userStorage.setItem('ss-generated-questions', JSON.stringify(questions))
-      userStorage.setItem('ss-practice-config', JSON.stringify({ types, count, difficulty, scope }))
+      if (!activeJob?.id) throw new Error('Select a translated document first.')
+      const response = await fetch(`/api/jobs/${activeJob.id}/practice`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ types, count, difficulty }) })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.detail || 'Question generation failed.')
+      userStorage.setItem('ss-generated-questions', JSON.stringify(result.questions))
+      userStorage.setItem('ss-practice-config', JSON.stringify({ types, count, difficulty, scope: activeJob.filename, jobId: activeJob.id }))
       location.href = '/practice/session'
     } catch (e) { setMessage(e.message); setBusy(false) }
   }
-  return <Shell title="Generate Practice Questions" eyebrow="NEURAL NETWORKS / PRACTICE"><div className="product-two"><Card title="Configure a question set"><div className="product-form-grid"><label>Number of questions<select value={count} onChange={e => setCount(Number(e.target.value))}>{[1, 2, 3, 5, 10].map(n => <option key={n}>{n}</option>)}</select></label><label>Difficulty<select value={difficulty} onChange={e => setDifficulty(e.target.value)}><option>Foundational</option><option>Intermediate</option><option>Advanced</option></select></label><label className="full">Source documents<select value={scope} onChange={e => setScope(e.target.value)}><option>Curated sample materials</option>{activeJob?.id && <option>Current uploaded document</option>}</select></label></div><label>Question types</label><div className="product-checks">{[['multiple', 'Multiple choice'], ['boolean', 'True or false'], ['open', 'Open-ended']].map(([type, label]) => <label key={type}><input type="checkbox" checked={types.includes(type)} onChange={() => toggle(type)} /> {label}</label>)}</div><div className="product-actions"><Button onClick={generate} disabled={busy}>{busy ? 'Generating…' : 'Generate and start'}</Button><Button href="/practice" secondary>Back to library</Button></div>{message && <p role="alert" className="product-error">{message}</p>}</Card><Card title="Grounded in your materials"><p>Questions cite their source page so you can review a concept immediately after answering.</p><div className="product-permission"><Icon name="menu_book" /><div><strong>{scope}</strong><span>Selected learning material</span></div></div><p className="product-muted">Uploaded documents use the configured AI service. Sample materials use a small curated question set.</p></Card></div></Shell>
+  return <Shell title="Generate Practice Questions"><div className="product-two"><Card title="Configure a question set"><div className="product-form-grid"><label>Number of questions<select value={count} onChange={e => setCount(Number(e.target.value))}>{[1, 2, 3, 5, 10].map(n => <option key={n}>{n}</option>)}</select></label><label>Difficulty<select value={difficulty} onChange={e => setDifficulty(e.target.value)}><option>Foundational</option><option>Intermediate</option><option>Advanced</option></select></label><label className="full">Source document<select value={documentId} onChange={e => setDocumentId(e.target.value)} disabled={!documents.length}>{!documents.length && <option value="">No translated documents</option>}{documents.map(document => <option key={document.id} value={document.id}>{subjects.find(subject => subject.id === document.subjectId)?.name || 'My documents'} · {document.filename}</option>)}</select></label></div><label>Question types</label><div className="product-checks">{[['multiple', 'Multiple choice'], ['boolean', 'True or false'], ['open', 'Open-ended']].map(([type, label]) => <label key={type}><input type="checkbox" checked={types.includes(type)} onChange={() => toggle(type)} /> {label}</label>)}</div><div className="product-actions"><Button onClick={generate} disabled={busy || !activeJob}>{busy ? 'Generating…' : 'Generate and start'}</Button><Button href="/practice" secondary>Back to library</Button></div>{message && <p role="alert" className="product-error">{message}</p>}</Card><Card title="Grounded in your materials"><p>Questions cite their source page so you can review a concept immediately after answering.</p><div className="product-permission"><Icon name="menu_book" /><div><strong>{activeJob?.filename || 'No document selected'}</strong><span>{activeJob?.target || 'Import and translate a document first.'}</span></div></div></Card></div></Shell>
 }
 
 function ResultsPage() {
   const result = readStore('ss-practice-result', null)
   if (!result) return <Shell title="Practice Results" eyebrow="NEURAL NETWORKS / PRACTICE"><Card title="No completed session yet"><p>Complete a practice set to see question analysis, knowledge gaps and review links.</p><Button href="/practice/generate">Generate questions</Button></Card></Shell>
   const { questions, answers, score, total } = result
+  const sourceLink = q => q.job_id ? `/reader?job=${encodeURIComponent(q.job_id)}&page=${q.source_page || 1}` : '/practice'
+  const rememberSource = q => { const document = readStore('ss-documents', []).find(item => item.id === q.job_id); if (document) sessionStorage.setItem('studyspace-job', JSON.stringify(document)) }
   const missed = questions.filter((q, i) => q.type === 'open' ? !q.keywords.every(k => (answers[i] || '').toLowerCase().includes(k)) : answers[i] !== q.correct)
-  return <Shell title="Practice Results & Review" eyebrow="NEURAL NETWORKS / PRACTICE"><div className="product-stats"><Card title="Accuracy"><strong>{Math.round(score / total * 100)}%</strong><span>{score} of {total} correct</span></Card><Card title="Knowledge gaps"><strong>{missed.length}</strong><span>Topics to review</span></Card><Card title="Next action"><Button href="/planner/configure">Plan review</Button></Card></div><div className="product-two"><Card title="Question analysis">{questions.map((q, i) => { const correct = q.type === 'open' ? q.keywords.every(k => (answers[i] || '').toLowerCase().includes(k.toLowerCase())) : answers[i] === q.correct; const matched = q.type === 'open' ? q.keywords.filter(k => (answers[i] || '').toLowerCase().includes(k.toLowerCase())) : []; const missing = q.type === 'open' ? q.keywords.filter(k => !matched.includes(k)) : []; return <div className="product-review" key={i}><span className={`product-tag ${correct ? 'correct' : 'incorrect'}`}>{correct ? 'Correct' : 'Review'}</span><h3>{i + 1}. {q.question}</h3><p><strong>Your answer:</strong> {q.type === 'open' ? answers[i] || 'No answer' : q.options[answers[i]] || 'No answer'}</p>{q.type === 'open' && <><p><strong>Concepts covered:</strong> {matched.join(', ') || 'None identified'}</p><p><strong>Missing concepts:</strong> {missing.join(', ') || 'None'}</p><p><strong>Suggested answer:</strong> {q.suggested_answer || q.explanation}</p></>}<p><strong>Explanation:</strong> {q.explanation}</p><a href="/reader">{q.source} →</a></div> })}</Card><Card title="Actionable review">{missed.length ? missed.map((q, i) => <div className="product-report" key={i}><strong>{q.topic}</strong><span>Review the explanation and related document passage.</span><a href="/reader">Open source passage →</a></div>) : <p>Excellent work. Continue with another set to retain the concepts.</p>}<div className="product-actions"><Button href="/analytics" secondary>View analytics</Button><Button href="/practice/generate">Practice again</Button></div></Card></div></Shell>
+  return <Shell title="Practice Results & Review" eyebrow="NEURAL NETWORKS / PRACTICE"><div className="product-stats"><Card title="Accuracy"><strong>{Math.round(score / total * 100)}%</strong><span>{score} of {total} correct</span></Card><Card title="Knowledge gaps"><strong>{missed.length}</strong><span>Topics to review</span></Card><Card title="Next action"><Button href="/planner/configure">Plan review</Button></Card></div><div className="product-two"><Card title="Question analysis">{questions.map((q, i) => { const correct = q.type === 'open' ? q.keywords.every(k => (answers[i] || '').toLowerCase().includes(k.toLowerCase())) : answers[i] === q.correct; const matched = q.type === 'open' ? q.keywords.filter(k => (answers[i] || '').toLowerCase().includes(k.toLowerCase())) : []; const missing = q.type === 'open' ? q.keywords.filter(k => !matched.includes(k)) : []; return <div className="product-review" key={i}><span className={`product-tag ${correct ? 'correct' : 'incorrect'}`}>{correct ? 'Correct' : 'Review'}</span><h3>{i + 1}. {q.question}</h3><p><strong>Your answer:</strong> {q.type === 'open' ? answers[i] || 'No answer' : q.options[answers[i]] || 'No answer'}</p>{q.type === 'open' && <><p><strong>Concepts covered:</strong> {matched.join(', ') || 'None identified'}</p><p><strong>Missing concepts:</strong> {missing.join(', ') || 'None'}</p><p><strong>Suggested answer:</strong> {q.suggested_answer || q.explanation}</p></>}<p><strong>Explanation:</strong> {q.explanation}</p><a href={sourceLink(q)} onClick={() => rememberSource(q)}>{q.source} →</a></div> })}</Card><Card title="Actionable review">{missed.length ? missed.map((q, i) => <div className="product-report" key={i}><strong>{q.topic}</strong><span>Review the explanation and related document passage.</span><a href={sourceLink(q)} onClick={() => rememberSource(q)}>Open source passage →</a></div>) : <p>Excellent work. Continue with another set to retain the concepts.</p>}<div className="product-actions"><Button href="/analytics" secondary>View analytics</Button><Button href="/practice/generate">Practice again</Button></div></Card></div></Shell>
 }
 
 function AnalyticsPage() {
@@ -194,23 +197,67 @@ function AnalyticsPage() {
   return <Shell title="Learning Analytics" eyebrow="NEURAL NETWORKS / PERFORMANCE"><div className="product-stats"><Card title="Question accuracy"><strong>{latest ? Math.round(latest.score / latest.total * 100) + '%' : '—'}</strong><span>Most recent session</span></Card><Card title="Practice sessions"><strong>{history.length}</strong><span>Completed sessions</span></Card><Card title="Incorrect answers"><strong>{latest ? latest.total - latest.score : '—'}</strong><span>To revisit</span></Card></div><div className="product-two"><Card title="Topic-level performance">{topicData.length ? topicData.map((row, i) => <div className="product-topic" key={i}><span>{row.topic}</span><strong>{row.correct ? 'Understood' : 'Needs review'}</strong><a href="/reader">Source passage →</a></div>) : <p>Finish a practice session to see topic performance.</p>}</Card><Card title="Recommended review materials">{topicData.filter(x => !x.correct).length ? topicData.filter(x => !x.correct).map((row, i) => <div className="product-report" key={i}><strong>{row.topic}</strong><span>{row.source}</span><a href="/reader">Review now →</a></div>) : <p>Practice results will produce targeted review suggestions here.</p>}<Button href="/practice/generate" secondary>Start practice</Button></Card></div><Card title="Practice history" className="product-history">{history.length ? history.map((h, i) => <div className="product-topic" key={i}><span>{new Date(h.date).toLocaleDateString()}</span><strong>{h.score} / {h.total} correct</strong><a href="/practice/results">Review latest →</a></div>) : <p>No sessions recorded yet.</p>}</Card></Shell>
 }
 
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+
+function studySessions(plan, limit = 21) {
+  if (!plan?.exam || !plan.days?.length) return []
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+  const end = new Date(`${plan.exam}T00:00:00`)
+  if (Number.isNaN(end.getTime()) || end < today) return []
+  const sessions = []
+  for (const date = new Date(today); date <= end && sessions.length < limit; date.setDate(date.getDate() + 1)) {
+    if (plan.days.includes(WEEKDAYS[date.getDay()])) {
+      sessions.push({ id: `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`, date: new Date(date), topic: plan.goal?.trim() || 'Practice and review' })
+    }
+  }
+  return sessions
+}
+
+function MonthCalendar({ sessions, selected, onSelect, completed = [] }) {
+  const [language] = useLanguage()
+  const locale = language === 'VI' ? 'vi-VN' : 'en-US'
+  const weekdays = language === 'VI' ? ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'] : ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
+  const [month, setMonth] = useState(() => new Date(selected.getFullYear(), selected.getMonth(), 1))
+  const first = new Date(month.getFullYear(), month.getMonth(), 1)
+  const start = new Date(first)
+  start.setDate(1 - first.getDay())
+  const dates = Array.from({ length: 42 }, (_, index) => {
+    const date = new Date(start)
+    date.setDate(start.getDate() + index)
+    return date
+  })
+  const keyFor = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+  const sessionDays = new Set(sessions.map(session => session.id))
+  const today = keyFor(new Date())
+  return <div className="study-month-calendar"><div className="study-month-heading"><strong>{month.toLocaleDateString(locale, { month: 'long', year: 'numeric' })}</strong><div><button type="button" aria-label="Previous month" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}>▲</button><button type="button" aria-label="Next month" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}>▼</button></div></div><div className="study-month-grid">{weekdays.map(day => <span className="study-weekday" key={day}>{day}</span>)}{dates.map(date => { const id = keyFor(date); return <button type="button" key={id} aria-label={date.toLocaleDateString(locale, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })} aria-pressed={id === keyFor(selected)} className={[date.getMonth() !== month.getMonth() ? 'outside' : '', id === keyFor(selected) ? 'selected' : '', id === today ? 'today' : '', sessionDays.has(id) ? 'has-session' : '', completed.includes(id) ? 'done' : ''].filter(Boolean).join(' ')} onClick={() => { onSelect(date); if (date.getMonth() !== month.getMonth()) setMonth(new Date(date.getFullYear(), date.getMonth(), 1)) }}><span>{date.getDate()}</span></button> })}</div></div>
+}
+
 function PlannerCalendarPage() {
+  const [language] = useLanguage()
+  const locale = language === 'VI' ? 'vi-VN' : 'en-US'
   const plan = readStore('ss-study-plan', null)
   const [completed, setCompleted] = useStored('ss-plan-completed', [])
-  const today = new Date()
-  const sessions = plan ? Array.from({ length: Math.max(0, Math.ceil((new Date(plan.exam) - today) / 86400000) + 1) }, (_, i) => { const date = new Date(today); date.setDate(date.getDate() + i); return { id: date.toISOString().slice(0, 10), date, topic: ['Attention mechanisms', 'Multi-head attention', 'Positional encoding', 'Practice and review'][i % 4] } }).filter(s => plan.days.includes(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][s.date.getDay()])).slice(0, 21) : []
-  return <Shell title="AI Study Planner" eyebrow="STUDY CALENDAR"><div className="product-two"><Card title="Study calendar"><div className="product-actions"><Button href="/planner/configure" secondary>{plan ? 'Adjust plan' : 'Configure plan'}</Button></div>{plan ? <><p>Exam date: {new Date(plan.exam).toLocaleDateString()} · {plan.minutes} minutes per session</p><div className="product-calendar">{sessions.map(s => <button key={s.id} className={completed.includes(s.id) ? 'completed' : ''} onClick={() => setCompleted(completed.includes(s.id) ? completed.filter(x => x !== s.id) : [...completed, s.id])}><strong>{s.date.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })}</strong><span>{s.topic}</span><small>{completed.includes(s.id) ? 'Completed ✓' : `${plan.minutes} min · Mark complete`}</small></button>)}</div></> : <p>No plan yet. Enter your exam date and weekly availability to create one.</p>}</Card><Card title="Daily agenda">{sessions.length ? <><p><strong>{sessions[0].topic}</strong></p><p>{plan.minutes} minutes · Review the source passage, then answer practice questions.</p><Button href="/reader" secondary>Open material</Button><div className="product-actions"><Button href="/practice/generate">Start practice</Button></div></> : <p>Study sessions will appear after you configure a plan.</p>}</Card></div></Shell>
+  const [selected, setSelected] = useState(() => new Date())
+  const sessions = studySessions(plan)
+  const selectedId = `${selected.getFullYear()}-${String(selected.getMonth() + 1).padStart(2, '0')}-${String(selected.getDate()).padStart(2, '0')}`
+  const session = sessions.find(item => item.id === selectedId)
+  return <Shell title="AI Study Planner" eyebrow="STUDY CALENDAR"><div className="product-two"><Card title="Study calendar"><div className="product-actions"><Button href="/planner/configure" secondary>{plan ? 'Adjust plan' : 'Configure plan'}</Button></div>{plan && <p>{translate('Exam date:', language)} {new Date(`${plan.exam}T00:00:00`).toLocaleDateString(locale)} · {translate(`${plan.minutes} minutes per session`, language)}</p>}<MonthCalendar sessions={sessions} selected={selected} onSelect={setSelected} completed={completed} />{!plan && <p>Configure a plan to add study sessions to this calendar.</p>}</Card><Card title="Daily agenda"><h3>{selected.toLocaleDateString(locale, { weekday: 'long', month: 'long', day: 'numeric' })}</h3>{session ? <><p><strong>{session.topic}</strong></p><p>{translate(`${plan.minutes} minutes · Review the source passage, then answer practice questions.`, language)}</p><Button onClick={() => setCompleted(completed.includes(selectedId) ? completed.filter(id => id !== selectedId) : [...completed, selectedId])} secondary>{completed.includes(selectedId) ? 'Mark incomplete' : 'Mark complete'}</Button><div className="product-actions"><Button href="/practice/generate">Start practice</Button></div></> : <p>No study session scheduled for this day.</p>}</Card></div></Shell>
 }
 
 function PlannerConfigPage() {
-  const [exam, setExam] = useState(() => { const date = new Date(); date.setDate(date.getDate() + 21); return date.toISOString().slice(0, 10) })
-  const [minutes, setMinutes] = useState(90)
-  const [days, setDays] = useState(['Mon', 'Tue', 'Wed', 'Thu', 'Fri'])
-  const [goal, setGoal] = useState('Review core concepts and practice weak topics')
+  const [language] = useLanguage()
+  const existing = readStore('ss-study-plan', null)
+  const [exam, setExam] = useState(() => existing?.exam || (() => { const date = new Date(); date.setDate(date.getDate() + 21); return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}` })())
+  const [minutes, setMinutes] = useState(existing?.minutes ?? 90)
+  const [days, setDays] = useState(existing?.days ?? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'])
+  const [goal, setGoal] = useState(existing?.goal ?? 'Review core concepts and practice weak topics')
   const [message, setMessage] = useState('')
+  const preview = studySessions({ exam, minutes, days, goal })
+  const [previewDate, setPreviewDate] = useState(() => new Date())
   function toggle(day) { setDays(days.includes(day) ? days.filter(x => x !== day) : [...days, day]) }
-  function generate() { const remaining = Math.ceil((new Date(exam) - new Date()) / 86400000); if (remaining < 1 || days.length === 0 || minutes < 15) return setMessage('Not enough time or availability. Adjust the examination date and study schedule.'); const plan = { exam, minutes, days, goal, sessions: Math.max(1, Math.floor(remaining * days.length / 7)), generatedAt: new Date().toISOString() }; userStorage.setItem('ss-study-plan', JSON.stringify(plan)); setMessage(`Plan created: about ${plan.sessions} sessions, ${minutes} minutes each.`) }
-  return <Shell title="Configure Study Plan" eyebrow="AI STUDY PLANNER / SETUP"><div className="product-two"><Card title="Your goal and availability"><div className="product-form-grid"><label>Target examination date<input type="date" value={exam} onChange={e => setExam(e.target.value)} /></label><label>Minutes per session<input type="number" min="15" max="360" value={minutes} onChange={e => setMinutes(Number(e.target.value))} /></label><label className="full">Learning goal<textarea rows={3} value={goal} onChange={e => setGoal(e.target.value)} /></label></div><label>Available weekdays</label><div className="product-day-row">{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => <button key={d} className={days.includes(d) ? 'selected' : ''} onClick={() => toggle(d)}>{d}</button>)}</div><div className="product-actions"><Button onClick={generate}>Estimate and create plan</Button><Button secondary href="/planner">View calendar</Button></div>{message && <p role="status" className={message.startsWith('Not') ? 'product-error' : 'product-success'}>{message}</p>}</Card><Card title="Knowledge and feasibility"><div className="product-stat"><strong>3</strong><span>Core topic groups</span></div><div className="product-stat"><strong>12</strong><span>Estimated study hours</span></div><p>Sessions are distributed across available days before the exam. Review the workload in the calendar and adjust this configuration at any time.</p><p className="product-muted">This demo estimates sessions from availability. AI knowledge estimation is not connected yet.</p></Card></div></Shell>
+  function generate() { if (!preview.length || !Number.isFinite(minutes) || minutes < 15 || minutes > 360 || !goal.trim()) return setMessage('Choose a future exam date, at least one available day, a learning goal, and 15–360 minutes per session.'); const plan = { exam, minutes, days, goal: goal.trim(), sessions: preview.length, generatedAt: new Date().toISOString() }; userStorage.setItem('ss-study-plan', JSON.stringify(plan)); location.href = '/planner' }
+  return <Shell title="Configure Study Plan" eyebrow="AI STUDY PLANNER / SETUP"><div className="product-two"><Card title="Your goal and availability"><div className="product-form-grid"><label>Target examination date<input type="date" value={exam} onChange={e => setExam(e.target.value)} /></label><label>Minutes per session<input type="number" min="15" max="360" value={minutes} onChange={e => setMinutes(Number(e.target.value))} /></label><label className="full">Learning goal<textarea rows={3} value={translate(goal, language)} onChange={e => setGoal(e.target.value)} /></label></div><label>Available weekdays</label><div className="product-day-row">{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d, i) => <button key={d} className={days.includes(d) ? 'selected' : ''} onClick={() => toggle(d)}>{language === 'VI' ? ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'][i] : d}</button>)}</div><div className="product-actions"><Button onClick={generate}>Estimate and create plan</Button><Button secondary href="/planner">View calendar</Button></div>{message && <p role="status" className={message.startsWith('Not') ? 'product-error' : 'product-success'}>{message}</p>}</Card><Card title="Study calendar preview"><p>{preview.length} upcoming sessions · {Math.round(preview.length * minutes / 60 * 10) / 10} estimated hours</p><MonthCalendar sessions={preview} selected={previewDate} onSelect={setPreviewDate} />{!preview.length && <p>Choose a future exam date and available weekdays to preview your calendar.</p>}<p className="product-muted">This demo schedules sessions from your availability and learning goal. AI knowledge estimation is not connected yet.</p></Card></div></Shell>
 }
 
 function ResourceDetailPage() {

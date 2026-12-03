@@ -38,6 +38,10 @@ npm run dev
 
 Mở địa chỉ Vite in trong terminal, thường là `http://localhost:5173`. Vite chuyển `/api` tới FastAPI. Để chạy một cổng, dùng `npm run build` trong `web/`, sau đó mở `http://127.0.0.1:8000` từ FastAPI.
 
+## Chạy nền và Cloudflare Tunnel trên máy Linux hiện tại
+
+`deploy/studyspace.service` chạy FastAPI tại `127.0.0.1:8001` và tự khởi động lại. `deploy/studyspace-tunnel.service` dành cho tunnel cố định; dịch vụ này chỉ được bật sau khi có tunnel token. Trong Cloudflare Dashboard, tạo Tunnel và đặt public hostname trỏ tới `http://127.0.0.1:8001`. Lưu token vào `/etc/studyspace/cloudflare-tunnel-token` với quyền đọc chỉ cho root, rồi chạy `systemctl enable --now studyspace-tunnel.service`. Không đưa token vào repository hoặc đối số dòng lệnh. Trước khi mở public hostname, đổi hoặc vô hiệu hóa tài khoản demo cũ.
+
 ## Luồng demo
 
 1. Tạo môn học hoặc chọn môn học mẫu ở `/subjects`.

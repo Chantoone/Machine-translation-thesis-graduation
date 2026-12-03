@@ -133,29 +133,32 @@ def render_regions(page, regions, translations):
         for line in region.lines:
             page.add_redact_annot(line + (-.7,-.7,.7,.7), fill=region.background)
     page.apply_redactions(images=0, graphics=0)
+    vertical_rules = []
+    for drawing in page.get_drawings():
+        for item in drawing["items"]:
+            if item[0] == "l" and abs(item[1].x - item[2].x) < .5:
+                vertical_rules.append((item[1].x, min(item[1].y, item[2].y),
+                                       max(item[1].y, item[2].y)))
     for region, text in changed:
         rect = pymupdf.Rect(region.rect)
-        # Grow into available space, stopping before adjacent columns/rows.
-        right = min(page.rect.width-12, rect.x1+16)
-        bottom = min(page.rect.height-12, rect.y1+max(12,region.size*1.5))
-        if region.bounds is not None:
-            right = min(right,region.bounds.x1)
-            bottom = min(bottom,region.bounds.y1)
+        # Keep each source line in its own row; only use free horizontal space.
+        right = min(page.rect.width-12, max(rect.x1+16, rect.x0+40))
+        for x, top, bottom in vertical_rules:
+            if x > rect.x0 and top < rect.y1 and bottom > rect.y0:
+                right = min(right, x-4)
         for other in regions:
             if other is region:
                 continue
             o = other.rect
             if o.y0 < rect.y1 and o.y1 > rect.y0 and o.x0 >= rect.x1:
                 right = min(right,o.x0-4)
-            if o.x0 < right and o.x1 > rect.x0 and o.y0 >= rect.y1:
-                bottom = min(bottom,o.y0-3)
         rect.x1 = max(rect.x1,right)
-        rect.y1 = max(rect.y1,bottom)
+        rect.y1 += 2
         size = max(8, min(36,region.size*1.1))
         css = (f'* {{font-family: sans-serif; font-size:{size}pt; '
-               f'color:{css_color(region.foreground)}; line-height:1.15;}} '
+               f'color:{css_color(region.foreground)}; line-height:1; white-space:nowrap;}} '
                'body {margin:0;padding:0;}')
-        safe = html.escape(text).replace('\n','<br>')
+        safe = html.escape(' '.join(text.split()))
         spare, scale = page.insert_htmlbox(rect, safe, css=css, scale_low=0)
         if spare < 0:
             raise ValueError('Không thể đặt bản dịch vào một vùng chữ quá nhỏ.')

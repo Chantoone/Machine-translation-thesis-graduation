@@ -113,7 +113,24 @@ class DocumentApiTests(unittest.TestCase):
             answer = self.client.post(f"/api/jobs/{job_id}/ask", json={"question": "Why scale?"})
         self.assertEqual(answer.status_code, 200)
         self.assertEqual(answer.json()["citations"], [{"document": "notes.txt", "page": 1}])
-        self.assertIn("Tiếng Việt", calls[0]["system"])
+        self.assertIn("Vietnamese", calls[0]["system"])
+
+    def test_assistant_summary_uses_document_target_language(self):
+        job_id = self.submit("notes.txt", b"Attention scales by square root of dimension.").json()["id"]
+        _jobs[job_id]["target"] = "English"
+        _jobs[job_id]["passages"] = [{"page": 1, "text": "Attention scales by square root of dimension."}]
+        calls = []
+        def answer_from_ai(**kwargs):
+            calls.append(kwargs)
+            return SimpleNamespace(content=[SimpleNamespace(type="text", text="Attention is scaled (p. 1).")])
+        fake = SimpleNamespace(messages=SimpleNamespace(create=answer_from_ai))
+        with patch.dict(os.environ, {"CLAUDE_API_KEY": "test"}), patch("api.get_client", return_value=fake):
+            response = self.client.post(f"/api/jobs/{job_id}/ask", json={
+                "question": "Hãy tóm tắt tài liệu.", "target": "Tiếng Việt", "summary": True,
+            })
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Write the entire summary in English", calls[0]["system"])
+        self.assertIn("Respond in English", calls[0]["system"])
 
     def test_session_role_and_document_ownership(self):
         job_id = self.submit("private.txt", b"Private notes").json()["id"]

@@ -167,7 +167,7 @@ def cached_ocr(data: bytes, suffix: str, ocr_language: str) -> tuple:
 
 
 def extract_page_regions(page, ocr_language):
-    if page.get_images() or not page.get_text().strip():
+    if not page.get_text().strip():
         pix = page.get_pixmap(dpi=250, colorspace=pymupdf.csRGB, alpha=False)
         image = Image.frombytes("RGB", (pix.width,pix.height),pix.samples)
         return extract_regions(image,page.rect,ocr_language)
@@ -175,14 +175,15 @@ def extract_page_regions(page, ocr_language):
     for block in page.get_text("dict")["blocks"]:
         if block["type"] != 0:
             continue
-        lines = block["lines"]
-        text = " ".join("".join(span["text"] for span in line["spans"]) for line in lines).strip()
-        if not text:
-            continue
-        first = lines[0]["spans"][0]
-        color = pymupdf.sRGB_to_pdf(first["color"])
-        regions.append(Region(pymupdf.Rect(block["bbox"]),text,
-            [pymupdf.Rect(line["bbox"]) for line in lines],first["size"],color,(1,1,1),100))
+        for line in block["lines"]:
+            for span in line["spans"]:
+                text = span["text"].strip()
+                if not text:
+                    continue
+                rect = pymupdf.Rect(span["bbox"])
+                color = pymupdf.sRGB_to_pdf(span["color"])
+                regions.append(Region(rect, text, [rect], span["size"], color,
+                                      (1,1,1), 100))
     return regions
 
 

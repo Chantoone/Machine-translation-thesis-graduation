@@ -6,7 +6,6 @@ import './import-flow.css'
 
 const fallbackSubjects = [{ id: 'neural-networks', name: 'Neural Networks & Deep Learning' }]
 const active = status => status === 'queued' || status === 'processing'
-const englishStages = { 'Đang chờ': 'Queued', 'Đang OCR và tóm tắt': 'Extracting and summarizing', 'Đang dịch và dàn trang PDF': 'Translating and laying out PDF', 'Hoàn tất': 'Complete', 'Lỗi': 'Failed' }
 
 export default function ImportFlow({ open, onClose }) {
   const [language] = useLanguage()
@@ -19,7 +18,6 @@ export default function ImportFlow({ open, onClose }) {
   const [config, setConfig] = useState(null)
   const [uploading, setUploading] = useState(false)
   const [error, setError] = useState('')
-  const [expanded, setExpanded] = useState(false)
   const subjects = readStore('ss-subjects', fallbackSubjects).filter(s => !s.archived)
   const currentSubject = open && location.pathname === '/subject'
     ? subjects.find(subject => subject.id === (new URLSearchParams(location.search).get('id') || userStorage.getItem('ss-selected-subject') || subjects[0]?.id))
@@ -89,7 +87,6 @@ export default function ImportFlow({ open, onClose }) {
       userStorage.setItem('ss-selected-subject', uploadSubjectId)
       window.dispatchEvent(new CustomEvent('studyspace-storage', { detail: { key: 'ss-documents' } }))
       setFile(null)
-      setExpanded(false)
       onClose()
     } catch (cause) { setError(cause.message) } finally { setUploading(false) }
   }
@@ -105,9 +102,8 @@ export default function ImportFlow({ open, onClose }) {
           {error && <p className="import-error" role="alert">{error}</p>}
           <div className="import-actions"><button type="button" onClick={onClose}>{t('Close')}</button><button type="submit" disabled={uploading}>{t(uploading ? 'Uploading…' : 'Translate')}</button></div>
         </form>
-        {jobs.some(job => active(job.status)) && <p className="import-hint">{t('You can close this popup. Progress remains visible in the lower right.')}</p>}
       </div>
     </div>}
-    {jobs.length > 0 && <aside className={`translation-queue ${expanded ? 'expanded' : ''}`} aria-label={t("Translation queue")}><button className="queue-heading" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}><span>{t('Translation queue')} <strong>{jobs.filter(job => active(job.status)).length} {t('active')}</strong></span><span aria-hidden="true">{expanded ? '−' : '+'}</span></button>{expanded && <div className="queue-items">{jobs.slice(0, 5).map(job => <div className="queue-item" key={job.id}><strong title={job.filename}>{job.filename}</strong><span>{job.status === 'complete' ? t('Ready to read') : job.status === 'failed' ? t('Translation failed') : (language === 'EN' ? englishStages[job.stage] || job.stage : job.stage) || (job.status === 'queued' ? t('Queued') : t('Processing'))}</span>{job.status === 'complete' && <a href={`/reader?job=${job.id}`} onClick={() => sessionStorage.setItem('studyspace-job', JSON.stringify(job))}>{t('Open reader')}</a>}{job.status === 'failed' && <small role="alert">{job.error}</small>}</div>)}</div>}</aside>}
+
   </>
 }

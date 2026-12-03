@@ -1,0 +1,853 @@
+
+% ============================================================
+% CHUONG 4: THUC NGHIEM VA DANH GIA KET QUA
+% ============================================================
+
+\section{THỰC NGHIỆM VÀ ĐÁNH GIÁ KẾT QUẢ}
+
+\subsection{Môi trường và thiết lập thực nghiệm}
+
+\subsubsection{Các mô hình ngôn ngữ được sử dụng}
+
+Để đánh giá hiệu quả của phương pháp Multi-Pivot Prompting (MPP), nghiên cứu tiến hành thực nghiệm trên ba mô hình ngôn ngữ lớn có khả năng xử lý đa ngôn ngữ, bao gồm Llama 3-8B-Instruct, Qwen2.5-7B-Instruct và Qwen3.5-9B. Việc lựa chọn các mô hình thuộc những dòng kiến trúc và thế hệ khác nhau nhằm đánh giá khả năng tổng quát hóa của phương pháp đề xuất trên nhiều mô hình ngôn ngữ lớn khác nhau.
+
+Cụ thể, Llama 3-8B-Instruct là mô hình được phát triển bởi Meta, có khả năng thực hiện các tác vụ tuân theo chỉ dẫn và xử lý ngôn ngữ tự nhiên đa dạng \cite{llama3modelcard}. Qwen2.5-7B-Instruct thuộc dòng mô hình Qwen của Alibaba, được thiết kế nhằm nâng cao khả năng xử lý ngôn ngữ và thực hiện các tác vụ theo chỉ dẫn \cite{qwen2.5}. Bên cạnh đó, Qwen3.5-9B được sử dụng để mở rộng phạm vi đánh giá trên một thế hệ mô hình mới hơn \cite{qwen3.5}.
+
+Ba mô hình được sử dụng xuyên suốt các thực nghiệm nhằm đảm bảo có thể so sánh hiệu quả của MPP cũng như các phương pháp đối sánh trên cùng một nền tảng mô hình.
+
+\begin{table}[ht]
+\centering
+\caption{Các mô hình ngôn ngữ được sử dụng trong thực nghiệm}
+\label{tab:experimental_models}
+\begin{tabular}{lll}
+\toprule
+\textbf{Mô hình} & \textbf{Số tham số} & \textbf{Phiên bản} \\
+\midrule
+Llama 3 & 8B & Instruct \\
+Qwen2.5 & 7B & Instruct \\
+Qwen3.5 & 9B & Base model \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Tập dữ liệu thực nghiệm}
+
+Nghiên cứu sử dụng bộ dữ liệu FLORES-200 làm tập dữ liệu đánh giá chính cho bài toán dịch máy đa ngôn ngữ. FLORES-200 là bộ benchmark được xây dựng nhằm đánh giá khả năng dịch máy giữa nhiều ngôn ngữ, bao gồm cả các ngôn ngữ có nguồn lực hạn chế \cite{nllbteam2022languageleftbehindscaling}. Theo thiết lập many-to-many machine translation được sử dụng trong nghiên cứu EnAnchored-X2X \cite{yang-etal-2025-enanchored}, thực nghiệm tập trung vào 10 ngôn ngữ đại diện, bao gồm:
+
+\begin{itemize}
+    \item Tiếng Anh (en).
+    \item Tiếng Đức (de).
+    \item Tiếng Pháp (fr).
+    \item Tiếng Hà Lan (nl).
+    \item Tiếng Ý (it).
+    \item Tiếng Tây Ban Nha (es).
+    \item Tiếng Bồ Đào Nha (pt).
+    \item Tiếng Hàn (ko).
+    \item Tiếng Nga (ru).
+    \item Tiếng Trung (zh).
+\end{itemize}
+
+Với 10 ngôn ngữ được lựa chọn, nghiên cứu xây dựng tổng cộng 90 hướng dịch chéo ngôn ngữ. Mỗi ngôn ngữ có 997 mẫu trong tập phát triển (development set) và 1.012 mẫu trong tập kiểm tra (test set). Tập development được sử dụng để đánh giá chất lượng dịch giữa các cặp ngôn ngữ, từ đó xác định những ngôn ngữ trung gian phù hợp cho phương pháp MPP. Trong khi đó, tập test được sử dụng để đánh giá chất lượng bản dịch cuối cùng trên các hướng dịch khác nhau. Đối với quá trình huấn luyện phương pháp Multi-Pivot Representation Steering (MPRS), nghiên cứu sử dụng các câu nguồn từ tập development và tự động tạo ra 8.973 câu đích giả lập (pseudo-target sentences) thông qua phương pháp Multi-Pivot Prompting trong thiết lập tổng quát $(X \rightarrow tgt)$. Như vậy, phương pháp không yêu cầu sử dụng dữ liệu dịch song ngữ được gán nhãn thủ công cho quá trình tạo dữ liệu huấn luyện MPRS.
+
+\subsubsection{Các tiêu chí đánh giá}
+
+Chất lượng bản dịch được đánh giá thông qua hai chỉ số chính là BLEURT và COMET. Đây là hai phương pháp đánh giá tự động dựa trên mô hình học máy, có khả năng đánh giá mức độ tương đồng về ngữ nghĩa giữa bản dịch được sinh ra và bản dịch tham chiếu.
+
+\textbf{BLEURT:} BLEURT là phương pháp đánh giá chất lượng văn bản được xây dựng dựa trên mô hình ngôn ngữ tiền huấn luyện. Khác với các phương pháp chỉ dựa trên sự trùng khớp từ vựng, BLEURT có khả năng đánh giá các đặc trưng ngữ nghĩa và mức độ tương đồng giữa văn bản được sinh ra với văn bản tham chiếu \cite{sellam-etal-2020-bleurt}.
+
+\textbf{COMET:} COMET là một phương pháp đánh giá chất lượng dịch máy dựa trên học sâu, kết hợp thông tin từ câu nguồn, bản dịch được sinh ra và bản dịch tham chiếu. Phương pháp này được thiết kế nhằm đánh giá chất lượng bản dịch theo hướng tương quan tốt hơn với đánh giá của con người \cite{rei-etal-2022-comet}.
+
+Trong nghiên cứu, cả hai chỉ số đều được sử dụng để đánh giá kết quả dịch trên các hướng ngôn ngữ khác nhau. Điểm số càng cao thể hiện chất lượng bản dịch càng tốt.
+
+
+
+\subsection{Các phương pháp đối sánh}
+
+Để đánh giá toàn diện hiệu quả của Multi-Pivot Prompting, nghiên cứu tiến hành so sánh với hai nhóm phương pháp chính: nhóm phương pháp prompting và nhóm phương pháp điều chỉnh biểu diễn bên trong mô hình (representation steering).
+
+Nhóm prompting bao gồm Direct Prompting, English-only Pivot, Few-shot, Chain-of-Dictionary (CoD) \cite{lu-etal-2024-chain}, TEaR \cite{feng-etal-2025-tear} và MAPS \cite{he-etal-2024-exploring}. Nhóm representation steering bao gồm Activation Addition (ActAdd)  \cite{rimsky-etal-2024-steering} và Representation Fine-tuning (ReFT) \cite{wu2024reftrepresentationfinetuninglanguage}
+
+Các phương pháp này đại diện cho những hướng tiếp cận khác nhau trong việc cải thiện chất lượng dịch máy bằng mô hình ngôn ngữ lớn.
+
+\subsubsection{Direct Prompting và English-only Pivot}
+
+\textbf{Direct Prompting:}
+
+Direct Prompting được sử dụng làm phương pháp cơ sở (baseline) trong thực nghiệm. Với phương pháp này, mô hình nhận trực tiếp câu nguồn cùng yêu cầu dịch sang ngôn ngữ đích và sinh ra bản dịch mà không sử dụng thêm ngôn ngữ trung gian hoặc thông tin hỗ trợ từ bên ngoài. Đây là thiết lập zero-shot translation, trong đó mô hình thực hiện dịch dựa trên kiến thức đã được học trong quá trình huấn luyện trước đó. Phương pháp này giúp xác định năng lực dịch máy ban đầu của từng mô hình, đồng thời tạo cơ sở để đo lường mức độ cải thiện của các phương pháp prompting và steering khác.
+
+\textbf{English-only Pivot:}
+
+English-only Pivot là phương pháp dịch sử dụng tiếng Anh làm ngôn ngữ trung gian duy nhất. Thay vì dịch trực tiếp từ ngôn ngữ nguồn sang ngôn ngữ đích, mô hình thực hiện hai bước dịch liên tiếp:
+
+\begin{equation}
+    x_s \rightarrow x_{en} \rightarrow x_t
+\end{equation}
+
+Trong đó, $x_s$ là câu nguồn, $x_{en}$ là bản dịch trung gian sang tiếng Anh và $x_t$ là kết quả dịch cuối cùng sang ngôn ngữ đích. Ý tưởng sử dụng ngôn ngữ trung gian trong dịch máy đã được nghiên cứu trong các hệ thống dịch đa ngôn ngữ, đặc biệt nhằm tận dụng các cặp ngôn ngữ có nguồn lực dữ liệu phong phú hơn \cite{JMLR:v22:20-1307}. Trong thực nghiệm, English-only Pivot được sử dụng để đánh giá liệu việc bổ sung một bước dịch trung gian cố định có thể cải thiện chất lượng dịch so với Direct Prompting hay không.
+
+\subsubsection{Few-shot, Chain-of-Dictionary, TEaR và MAPS}
+
+\textbf{Few-shot Prompting:}
+
+Few-shot Prompting là phương pháp học theo ngữ cảnh (in-context learning), trong đó mô hình được cung cấp một số ví dụ mẫu trước khi thực hiện tác vụ dịch. Trong nghiên cứu, phương pháp sử dụng ba ví dụ dịch nguồn--đích làm thông tin tham khảo cho mô hình. Các ví dụ này giúp mô hình nhận biết cấu trúc và cách thức thực hiện tác vụ dịch trước khi tạo ra kết quả cho câu đầu vào mới. Few-shot Learning là một trong những khả năng quan trọng của các mô hình ngôn ngữ lớn, cho phép mô hình thực hiện tác vụ mới thông qua một số lượng nhỏ ví dụ được cung cấp ngay trong ngữ cảnh đầu vào \cite{brown2020language}.
+
+\textbf{Chain-of-Dictionary (CoD):}
+
+Chain-of-Dictionary Prompting là phương pháp bổ sung thông tin từ điển đa ngôn ngữ vào prompt nhằm hỗ trợ quá trình dịch của mô hình ngôn ngữ lớn. Thay vì chỉ cung cấp câu nguồn, CoD bổ sung các thông tin từ vựng tương ứng giữa nhiều ngôn ngữ, tạo thành chuỗi liên kết từ điển (dictionary chain). Những thông tin này giúp mô hình khai thác thêm các mối quan hệ từ vựng giữa ngôn ngữ nguồn và ngôn ngữ đích, đặc biệt đối với những ngôn ngữ có nguồn lực hạn chế. Phương pháp CoD được đề xuất nhằm khai thác kiến thức từ điển đa ngôn ngữ để cải thiện khả năng dịch của LLM, đồng thời giảm sự phụ thuộc vào các ví dụ dịch song ngữ trực tiếp \cite{lu-etal-2024-chain}.
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.9\textwidth]{figures/cod}
+	\caption{Tổng quan phương pháp Chain-of-Dictionary.}
+	\label{fig:cod}
+\end{figure}
+
+\textbf{Translate, Estimate, and Refine (TEaR):}
+
+TEaR là phương pháp dịch máy dựa trên cơ chế tự đánh giá và tự cải thiện kết quả dịch. Phương pháp gồm ba giai đoạn chính:
+
+\begin{enumerate}
+    \item \textbf{Translate:} Mô hình tạo ra bản dịch ban đầu từ câu nguồn.
+    \item \textbf{Estimate:} Mô hình thực hiện đánh giá và xác định những lỗi hoặc vấn đề có thể xuất hiện trong bản dịch.
+    \item \textbf{Refine:} Dựa trên thông tin đánh giá, mô hình tiến hành điều chỉnh và tạo ra bản dịch được cải thiện.
+\end{enumerate}
+
+Thông qua quá trình phản hồi và hiệu chỉnh, TEaR hướng đến việc nâng cao chất lượng bản dịch mà không cần phụ thuộc hoàn toàn vào hệ thống đánh giá bên ngoài \cite{feng-etal-2025-tear}.
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.9\textwidth]{figures/tear}
+	\caption{Tổng quan phương pháp Translate, Estimate, and Refine.}
+	\label{fig:tear}
+\end{figure}
+
+
+\textbf{Multi-Aspect Prompting and Selection (MAPS):}
+
+MAPS là phương pháp prompting khai thác nhiều khía cạnh kiến thức liên quan đến quá trình dịch nhằm hỗ trợ mô hình tạo ra bản dịch chất lượng cao hơn. Cụ thể, phương pháp khai thác các thông tin liên quan đến từ khóa (keywords), chủ đề (topics) và các ví dụ minh họa (demonstrations). Sau đó, cơ chế đánh giá chất lượng được sử dụng để lựa chọn những thông tin hữu ích, hạn chế ảnh hưởng của các thông tin không phù hợp đến kết quả dịch cuối cùng. MAPS được sử dụng làm phương pháp đối sánh quan trọng nhằm đánh giá hiệu quả của việc khai thác và lựa chọn thông tin hỗ trợ trong quá trình dịch máy \cite{he-etal-2024-exploring}.
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.9\textwidth]{figures/maps}
+	\caption{Tổng quan phương pháp Multi-Aspect Prompting and Selection.}
+	\label{fig:maps}
+\end{figure}
+
+\subsubsection{Activation Addition (ActAdd)}
+
+Activation Addition là phương pháp điều chỉnh hành vi của mô hình thông qua việc bổ sung một vector điều khiển vào biểu diễn ẩn (hidden activation) trong quá trình suy luận. Phương pháp này được xây dựng dựa trên sự khác biệt giữa biểu diễn kích hoạt của hai nhóm prompt đối lập. Trong nghiên cứu, hai nhóm biểu diễn được xây dựng như sau:
+
+\begin{itemize}
+    \item $z^+$: Biểu diễn kích hoạt thu được từ các prompt đi kèm bản dịch tham chiếu chính xác.
+    \item $z^-$: Biểu diễn kích hoạt thu được từ các prompt đi kèm bản dịch không chính xác.
+\end{itemize}
+
+Vector điều khiển được tính toán thông qua hiệu trung bình giữa hai nhóm biểu diễn:
+
+\begin{equation}
+    \Delta =
+    \frac{1}{N_+}\sum_{i=1}^{N_+}z_i^+
+    -
+    \frac{1}{N_-}\sum_{j=1}^{N_-}z_j^-
+\end{equation}
+
+Trong đó, $N_+$ và $N_-$ lần lượt là số lượng mẫu thuộc nhóm biểu diễn tích cực và tiêu cực. Khi suy luận, vector $\Delta$ được cộng trực tiếp vào hidden activation tại các lớp được lựa chọn của mô hình:
+
+\begin{equation}
+    \tilde{h}_l = h_l + \alpha\Delta_l
+\end{equation}
+
+Trong đó, $h_l$ là biểu diễn ban đầu tại lớp $l$, $\Delta_l$ là vector điều khiển tương ứng và $\alpha$ là hệ số điều chỉnh cường độ can thiệp. Trong thực nghiệm, vector điều khiển được xây dựng trên toàn bộ tập huấn luyện FLORES với 89.730 mẫu và sử dụng hệ số $\alpha=1$ trong quá trình suy luận. ActAdd được lựa chọn làm phương pháp đối sánh nhằm đánh giá hiệu quả của việc sử dụng vector điều khiển cố định để thay đổi biểu diễn bên trong mô hình ngôn ngữ lớn \cite{rimsky-etal-2024-steering}.
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.5\textwidth]{figures/actadd}
+	\caption{Tổng quan phương pháp Activation Addition.}
+	\label{fig:actadd}
+\end{figure}
+\subsubsection{Representation Fine-tuning (ReFT)}
+
+Representation Fine-tuning (ReFT) là phương pháp điều chỉnh mô hình thông qua việc can thiệp trực tiếp vào không gian biểu diễn thay vì cập nhật toàn bộ trọng số của mô hình nền. Khác với các phương pháp fine-tuning truyền thống, ReFT tập trung học các phép biến đổi trên biểu diễn ẩn nhằm định hướng hành vi của mô hình theo mục tiêu cụ thể \cite{wu2024reftrepresentationfinetuninglanguage}. Trong nghiên cứu, ReFT được triển khai trên cùng các lớp đã được lựa chọn cho phương pháp ActAdd nhằm đảm bảo tính nhất quán trong quá trình so sánh. Cụ thể, phương pháp sử dụng công cụ PyReFT của nhóm tác giả gốc, với các thiết lập:
+
+\begin{itemize}
+    \item Kích thước hạng (rank dimension): 4.
+    \item Vị trí can thiệp: token đầu tiên và token cuối cùng của prompt đầu vào.
+    \item Dữ liệu huấn luyện: 89.730 mẫu từ tập FLORES.
+    \item Số epoch huấn luyện: 1.
+\end{itemize}
+
+Thông qua quá trình huấn luyện các phép can thiệp biểu diễn, ReFT hướng đến việc cải thiện khả năng dịch mà không cần cập nhật toàn bộ tham số của mô hình nền.
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.9\textwidth]{figures/reft}
+	\caption{Tổng quan phương pháp Representation Fine-tuning.}
+	\label{fig:cod}
+\end{figure}
+\subsection{Đánh giá phương pháp Multi-Pivot Prompting}
+
+\subsubsection{Kết quả tổng thể trên các mô hình ngôn ngữ}
+
+Để đánh giá hiệu quả của phương pháp Multi-Pivot Prompting, nghiên cứu tiến hành so sánh kết quả của MPP với các phương pháp prompting khác trên ba mô hình Llama 3-8B-Instruct, Qwen2.5-7B-Instruct và Qwen3.5-9B. Các kết quả được đánh giá thông qua hai chỉ số BLEURT và COMET. Bảng~\ref{tab:mpp_overall_results} trình bày điểm số trung bình của các phương pháp trên các hướng dịch được đánh giá.
+
+\begin{table*}[ht]
+\centering
+\small
+
+\label{tab:mpp_overall_results}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lcccccc}
+\toprule
+\multirow{2}{*}{\textbf{Phương pháp}}
+& \multicolumn{2}{c}{\textbf{Llama 3-8B}}
+& \multicolumn{2}{c}{\textbf{Qwen2.5-7B}}
+& \multicolumn{2}{c}{\textbf{Qwen3.5-9B}} \\
+\cmidrule(lr){2-3}
+\cmidrule(lr){4-5}
+\cmidrule(lr){6-7}
+& BLEURT & COMET & BLEURT & COMET & BLEURT & COMET \\
+\midrule
+Direct
+& 65.78 & 80.77
+& 66.93 & 82.12
+& 74.28 & 86.96 \\
+
+English-only Pivot
+& 69.40 & 83.95
+& 69.22 & 83.88
+& 74.77 & 87.27 \\
+
+Few-shot
+& 53.70 & 73.33
+& 68.17 & 83.11
+& 74.30 & 86.98 \\
+
+CoD
+& 61.49 & 79.18
+& 65.72 & 81.57
+& 72.23 & 86.12 \\
+
+TEaR
+& 66.86 & 81.96
+& 67.98 & 82.88
+& 74.15 & 86.88 \\
+
+MAPS
+& 69.25 & 83.92
+& 70.60 & 85.20
+& 74.78 & 87.40 \\
+
+\textbf{MPP (Đề xuất)}
+& \textbf{70.52} & \textbf{84.91}
+& \textbf{71.02} & \textbf{85.30}
+& \textbf{75.10} & \textbf{87.46} \\
+\bottomrule
+\end{tabular}
+}
+\caption{So sánh kết quả trung bình của các phương pháp prompting trên ba mô hình ngôn ngữ}
+\end{table*}
+
+Từ kết quả trong Bảng~\ref{tab:mpp_overall_results}, có thể nhận thấy MPP đạt kết quả trung bình cao nhất trên cả ba mô hình được đánh giá. Đối với Llama 3-8B-Instruct, MPP đạt 70.52 BLEURT và 84.91 COMET. So với phương pháp Direct Prompting, kết quả được cải thiện lần lượt 4.74 điểm BLEURT và 4.14 điểm COMET. Khi so sánh với MAPS, phương pháp MPP tiếp tục đạt mức cải thiện 1.27 điểm BLEURT và 0.99 điểm COMET. Trên mô hình Qwen2.5-7B-Instruct, MPP đạt 71.02 BLEURT và 85.30 COMET, cao hơn Direct Prompting lần lượt 4.09 và 3.18 điểm. So với MAPS, phương pháp đề xuất cũng đạt mức cải thiện tương ứng 0.42 điểm BLEURT và 0.10 điểm COMET. Đối với Qwen3.5-9B, MPP đạt 75.10 BLEURT và 87.46 COMET. Mặc dù mức cải thiện so với Direct Prompting nhỏ hơn so với hai mô hình trước, phương pháp vẫn đạt kết quả trung bình tốt nhất, cao hơn Direct Prompting 0.82 điểm BLEURT và 0.50 điểm COMET. Những kết quả này cho thấy việc sử dụng nhiều ngôn ngữ trung gian có khả năng cung cấp thêm thông tin ngữ nghĩa và ngữ cảnh hữu ích cho quá trình dịch. Thay vì phụ thuộc vào một ngôn ngữ trung gian cố định, MPP lựa chọn các ngôn ngữ phù hợp với từng hướng dịch, qua đó giúp mô hình khai thác tốt hơn khả năng đa ngôn ngữ sẵn có. Đặc biệt, mức cải thiện đáng chú ý trên các hướng dịch có ngôn ngữ đích là tiếng Hàn và tiếng Trung cho thấy các bản dịch trung gian có thể đóng vai trò quan trọng trong việc hỗ trợ mô hình xử lý những hướng dịch khó.
+
+\subsubsection{So sánh với các phương pháp Prompting}
+
+Để phân tích rõ hơn hiệu quả của MPP, nghiên cứu tiến hành so sánh phương pháp đề xuất với các phương pháp prompting đối sánh, bao gồm Direct Prompting, English-only Pivot, Few-shot, CoD, TEaR và MAPS. Các phương pháp được so sánh trên cùng tập dữ liệu và sử dụng cùng hai tiêu chí đánh giá BLEURT và COMET. Kết quả cho thấy English-only Pivot thường cải thiện chất lượng dịch so với Direct Prompting. Điều này cho thấy việc sử dụng ngôn ngữ trung gian có thể giúp mô hình khai thác tốt hơn kiến thức đa ngôn ngữ đã học. Tuy nhiên, hiệu quả của phương pháp này vẫn phụ thuộc vào khả năng dịch của mô hình đối với tiếng Anh và các cặp ngôn ngữ liên quan. Đối với Few-shot, việc bổ sung các ví dụ dịch giúp cung cấp thêm thông tin về cấu trúc đầu ra mong muốn. Tuy nhiên, kết quả thực nghiệm cho thấy mức độ cải thiện không đồng đều giữa các mô hình. Đặc biệt, trên Llama 3-8B-Instruct, Few-shot đạt điểm số thấp hơn đáng kể so với Direct Prompting. Trong khi đó, CoD khai thác thông tin từ điển đa ngôn ngữ để hỗ trợ quá trình dịch. Mặc dù phương pháp có thể cung cấp thông tin từ vựng hữu ích, việc bổ sung các chuỗi từ điển không phải lúc nào cũng đảm bảo cải thiện chất lượng dịch cuối cùng. TEaR và MAPS đều sử dụng các bước xử lý bổ sung nhằm cải thiện bản dịch. Tuy nhiên, MAPS đạt kết quả tương đối cạnh tranh và là phương pháp đối sánh mạnh nhất trên một số thiết lập. MPP vẫn đạt kết quả trung bình cao hơn MAPS trên cả ba mô hình. Nhìn chung, kết quả thực nghiệm cho thấy MPP có ưu thế so với các phương pháp prompting đối sánh. Điểm khác biệt quan trọng của phương pháp nằm ở cơ chế lựa chọn động nhiều ngôn ngữ trung gian, đánh giá chất lượng các bản dịch ứng viên và sử dụng những bản dịch phù hợp làm thông tin tham chiếu bổ sung. Điều này giúp hạn chế sự phụ thuộc vào một ngôn ngữ trung gian cố định, đồng thời tận dụng được những đường dịch có chất lượng cao hơn cho từng cặp ngôn ngữ cụ thể.
+
+\subsubsection{Phân tích kết quả theo từng ngôn ngữ đích}
+
+Bên cạnh kết quả trung bình, việc phân tích hiệu quả theo từng ngôn ngữ đích giúp đánh giá khả năng thích ứng của MPP đối với các ngôn ngữ có đặc điểm và mức độ nguồn lực khác nhau.  Ba nhóm hướng dịch được sử dụng để phân tích tiêu biểu bao gồm:
+
+\begin{itemize}
+    \item x2it: Các ngôn ngữ nguồn được dịch sang tiếng Ý.
+    \item x2ko: Các ngôn ngữ nguồn được dịch sang tiếng Hàn.
+    \item x2zh: Các ngôn ngữ nguồn được dịch sang tiếng Trung.
+\end{itemize}
+
+Bảng~\ref{tab:mpp_target_results} trình bày kết quả của MPP và Direct Prompting trên ba nhóm ngôn ngữ đích này.
+
+\begin{table*}[ht]
+\centering
+\small
+
+\label{tab:mpp_target_results}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llcccccc}
+\toprule
+\multirow{2}{*}{\textbf{Mô hình}}
+& \multirow{2}{*}{\textbf{Phương pháp}}
+& \multicolumn{2}{c}{\textbf{x2it}}
+& \multicolumn{2}{c}{\textbf{x2ko}}
+& \multicolumn{2}{c}{\textbf{x2zh}} \\
+\cmidrule(lr){3-4}
+\cmidrule(lr){5-6}
+\cmidrule(lr){7-8}
+& & BLEURT & COMET & BLEURT & COMET & BLEURT & COMET \\
+\midrule
+
+\multirow{2}{*}{Llama 3-8B}
+& Direct & 72.51 & 85.03 & 33.10 & 56.50 & 56.03 & 75.77 \\
+& MPP & \textbf{74.62} & \textbf{86.30}
+& \textbf{56.46} & \textbf{79.92}
+& \textbf{65.12} & \textbf{83.53} \\
+\midrule
+
+\multirow{2}{*}{Qwen2.5-7B}
+& Direct & 70.24 & 83.40 & 50.18 & 74.79 & 68.43 & 85.70 \\
+& MPP & \textbf{73.81} & \textbf{85.90}
+& \textbf{60.81} & \textbf{83.50}
+& \textbf{70.25} & \textbf{86.92} \\
+\midrule
+
+\multirow{2}{*}{Qwen3.5-9B}
+& Direct & 77.28 & 87.44 & 67.59 & 87.24 & 71.91 & 87.68 \\
+& MPP & \textbf{78.23} & \textbf{88.03}
+& \textbf{68.91} & \textbf{87.98}
+& \textbf{72.28} & \textbf{87.96} \\
+\bottomrule
+\end{tabular}
+}
+\caption{So sánh MPP với Direct Prompting theo từng nhóm ngôn ngữ đích}
+\end{table*}
+
+Từ Bảng~\ref{tab:mpp_target_results}, có thể thấy MPP mang lại những cải thiện rõ rệt trên nhiều nhóm ngôn ngữ đích khác nhau. Đối với tiếng Ý, MPP cải thiện chất lượng dịch trên cả ba mô hình. Cụ thể, điểm BLEURT tăng từ 72.51 lên 74.62 trên Llama 3-8B, từ 70.24 lên 73.81 trên Qwen2.5-7B và từ 77.28 lên 78.23 trên Qwen3.5-9B.
+
+Đối với tiếng Hàn, mức cải thiện thể hiện rõ rệt hơn, đặc biệt trên hai mô hình Llama 3-8B và Qwen2.5-7B. Trên Llama 3-8B, điểm BLEURT tăng từ 33.10 lên 56.46, tương ứng mức cải thiện 23.36 điểm. Điểm COMET cũng tăng từ 56.50 lên 79.92. Trên Qwen2.5-7B, điểm BLEURT tăng từ 50.18 lên 60.81 và COMET tăng từ 74.79 lên 83.50.
+
+Những kết quả này cho thấy MPP có khả năng hỗ trợ đáng kể đối với các hướng dịch mà mô hình gặp nhiều khó khăn khi thực hiện dịch trực tiếp. Đối với tiếng Trung, MPP tiếp tục đạt kết quả tốt trên Llama 3-8B và Qwen2.5-7B. Cụ thể, điểm BLEURT trên Llama 3-8B tăng từ 56.03 lên 65.12, trong khi điểm COMET tăng từ 75.77 lên 83.53. Trên Qwen2.5-7B, hai chỉ số lần lượt tăng từ 68.43 lên 70.25 và từ 85.70 lên 86.92.
+
+Đối với Qwen3.5-9B, MPP đạt BLEURT 72.28, cao hơn Direct Prompting 0.37 điểm, trong khi COMET đạt 87.96, thấp hơn Direct Prompting 0.28 điểm. Điều này cho thấy mức cải thiện của MPP có thể khác nhau tùy theo mô hình và tiêu chí đánh giá.
+
+Nhìn chung, kết quả theo từng ngôn ngữ đích cho thấy MPP đặc biệt hữu ích trong những trường hợp mà khả năng dịch trực tiếp của mô hình còn hạn chế. Việc cung cấp thêm các bản dịch trung gian giúp mô hình có thêm thông tin để xác định nội dung ngữ nghĩa, lựa chọn từ vựng và xây dựng bản dịch cuối cùng.
+
+
+
+\subsection{Nghiên cứu thành phần của Multi-Pivot Prompting}
+\label{sec:mpp_ablation}
+
+Trong phần này, chúng tôi tiến hành các thí nghiệm loại bỏ thành phần (\textit{ablation study}) nhằm phân tích ảnh hưởng của từng thiết kế trong phương pháp Multi-Pivot Prompting (MPP). Cụ thể, chúng tôi tập trung vào ba yếu tố chính: chiến lược lựa chọn ngôn ngữ trung gian, trọng số sử dụng trong quá trình đánh giá chất lượng pivot  và số lượng pivot được giữ lại sau bước đánh giá chất lượng. Các thí nghiệm được thực hiện trên hai mô hình Llama 3 8B-Instruct và Qwen 2.5 7B-Instruct.
+
+\subsubsection{Ảnh hưởng của chiến lược lựa chọn Pivot}
+\label{subsec:pivot_strategy_ablation}
+
+Để đánh giá vai trò của chiến lược lựa chọn pivot trong MPP, chúng tôi so sánh phương pháp đề xuất với hai thiết lập thay thế: \textit{Non-target Pivot} và \textit{Random Pivot}.
+
+Trong thiết lập \textit{Non-target Pivot}, mô hình chỉ thực hiện bước dịch từ ngôn ngữ nguồn sang ngôn ngữ trung gian mà không tiếp tục chuyển bản dịch trung gian sang ngôn ngữ đích. Thiết lập này cho phép đánh giá vai trò của bước dịch từ pivot sang target trong toàn bộ quy trình. Đối với \textit{Random Pivot}, các ngôn ngữ trung gian được lựa chọn ngẫu nhiên thay vì sử dụng chiến lược đánh giá chất lượng pivot của MPP. Qua đó, chúng tôi có thể phân tích mức độ đóng góp của việc lựa chọn pivot dựa trên chất lượng dịch.
+
+Bảng~\ref{tab:multipivot-strategy-results} trình bày kết quả của ba chiến lược trên hai mô hình, sử dụng COMET và BLEURT làm thước đo đánh giá chất lượng bản dịch. Đây là hai chỉ số được sử dụng phổ biến trong đánh giá dịch máy dựa trên mô hình học sâu \cite{rei-etal-2022-comet,sellam-etal-2020-bleurt}.
+
+\begin{table}[ht]
+	\centering
+
+	\label{tab:multipivot-strategy-results}
+	\renewcommand{\arraystretch}{1.2}
+	\setlength{\tabcolsep}{8pt}
+	\begin{tabular}{lcc}
+		\hline
+		\multicolumn{3}{c}{\textbf{Llama 3 8B-Instruct}} \\
+		\hline
+		\textbf{Chiến lược} & \textbf{COMET} & \textbf{BLEURT} \\
+		\hline
+		Non-target Pivot & 82.53 & 68.03 \\
+		Random Pivot & 82.28 & 67.76 \\
+		MPP (Ours) & \textbf{84.91} & \textbf{70.52} \\
+		\hline
+		\multicolumn{3}{c}{\textbf{Qwen 2.5 7B-Instruct}} \\
+		\hline
+		\textbf{Chiến lược} & \textbf{COMET} & \textbf{BLEURT} \\
+		\hline
+		Non-target Pivot & 83.22 & 68.46 \\
+		Random Pivot & 83.21 & 68.46 \\
+		MPP (Ours) & \textbf{85.30} & \textbf{71.02} \\
+		\hline
+	\end{tabular}
+		\caption{So sánh các chiến lược lựa chọn và sử dụng pivot trong Multi-Pivot Prompting.}
+\end{table}
+
+Kết quả trong Bảng~\ref{tab:multipivot-strategy-results} cho thấy MPP đạt kết quả tốt nhất trên cả hai mô hình và cả hai thước đo đánh giá. Cụ thể, trên Llama 3 8B-Instruct, MPP đạt 84.91 COMET và 70.52 BLEURT, cao hơn so với hai thiết lập còn lại. Tương tự, trên Qwen 2.5 7B-Instruct, phương pháp đạt 85.30 COMET và 71.02 BLEURT. Khi loại bỏ bước dịch từ pivot sang target, chất lượng bản dịch giảm so với MPP. Điều này cho thấy việc tạo bản dịch trung gian và tiếp tục chuyển đổi chúng sang ngôn ngữ đích là một thành phần quan trọng trong quy trình. Bên cạnh đó, việc lựa chọn pivot ngẫu nhiên cũng không đạt được kết quả tương đương với chiến lược lựa chọn dựa trên chất lượng. Kết quả này cho thấy chất lượng của ngôn ngữ trung gian có ảnh hưởng đến hiệu quả của quá trình dịch hai bước.
+
+Những quan sát trên phù hợp với nhận định rằng dịch qua ngôn ngữ trung gian có thể gặp phải hiện tượng tích lũy lỗi qua các bước dịch \cite{kim-etal-2019-pivot}. Do đó, việc lựa chọn pivot dựa trên chất lượng dịch và sử dụng đầy đủ cả hai bước chuyển đổi là cần thiết để khai thác hiệu quả thông tin đa ngôn ngữ trong MPP.
+
+\subsubsection{Ảnh hưởng của trọng số đánh giá Pivot}
+\label{subsec:pivot_weight_ablation}
+
+Trong MPP, chất lượng của một ngôn ngữ trung gian được đánh giá dựa trên hai thành phần: chất lượng dịch từ ngôn ngữ nguồn sang pivot và chất lượng dịch từ pivot sang ngôn ngữ đích. Điểm số của một pivot $p$ đối với cặp ngôn ngữ nguồn $s$ và ngôn ngữ đích $t$ được tính như sau:
+
+\begin{equation}
+	S(s,p,t)
+	=
+	w_{sp}Q(s,p)
+	+
+	w_{pt}Q(p,t),
+	\label{eq:pivot_score}
+\end{equation}
+
+Trong đó, $Q(s,p)$ biểu thị chất lượng dịch từ ngôn ngữ nguồn $s$ sang ngôn ngữ trung gian $p$, còn $Q(p,t)$ biểu thị chất lượng dịch từ pivot $p$ sang ngôn ngữ đích $t$. Hai hệ số $w_{sp}$ và $w_{pt}$ lần lượt xác định mức độ đóng góp của hai thành phần này vào điểm số tổng hợp.
+
+Trong cấu hình mặc định, chúng tôi thiết lập $w_{sp}=0.3$ và $w_{pt}=0.7$. Việc gán trọng số lớn hơn cho thành phần pivot-to-target xuất phát từ vai trò trực tiếp của bước dịch này trong việc tạo ra bản dịch cuối cùng. Ngoài ra, nghiên cứu về biểu diễn ngôn ngữ trong các mô hình Transformer đa ngôn ngữ cho thấy biểu diễn ở những tầng cuối có xu hướng dịch chuyển về không gian biểu diễn của ngôn ngữ đích \cite{wendler-etal-2024-llamas}. Vì vậy, chất lượng dịch từ pivot sang target được ưu tiên hơn trong quá trình đánh giá. Để kiểm chứng lựa chọn này, chúng tôi tiến hành thay đổi hai trọng số $w_{sp}$ và $w_{pt}$ trong khi giữ nguyên tổng của chúng bằng 1. Bảng~\ref{tab:pivot-weight-ablation} trình bày kết quả COMET tương ứng với từng cấu hình trọng số.
+
+\begin{table}[ht]
+	\centering
+
+	\label{tab:pivot-weight-ablation}
+	\renewcommand{\arraystretch}{1.2}
+	\setlength{\tabcolsep}{10pt}
+	\begin{tabular}{cccc}
+		\hline
+		\textbf{$w_{sp}$} &
+		\textbf{$w_{pt}$} &
+		\textbf{Llama 3 8B-Instruct} &
+		\textbf{Qwen 2.5 7B-Instruct} \\
+		\hline
+		0.7 & 0.3 & 75.76 & 72.05 \\
+		0.5 & 0.5 & \textbf{75.83} & 72.09 \\
+		0.0 & 1.0 & 75.72 & 71.90 \\
+		1.0 & 0.0 & 75.45 & 72.04 \\
+		0.3 & 0.7 & \textbf{75.83} & \textbf{72.11} \\
+		\hline
+	\end{tabular}
+		\caption{Ảnh hưởng của các cấu hình trọng số trong công thức đánh giá chất lượng pivot.}
+\end{table}
+
+Kết quả cho thấy cấu hình trọng số có ảnh hưởng đến chất lượng lựa chọn pivot trên cả hai mô hình. Với Llama 3 8B-Instruct, hai cấu hình $(w_{sp},w_{pt})=(0.5,0.5)$ và $(0.3,0.7)$ cùng đạt 75.83 COMET. Trong khi đó, cấu hình $(0.3,0.7)$ đạt kết quả cao nhất trên Qwen 2.5 7B-Instruct với 72.11 COMET.
+
+Đáng chú ý, khi chỉ sử dụng một trong hai thành phần để đánh giá pivot, tức $(w_{sp},w_{pt})=(1.0,0.0)$ hoặc $(0.0,1.0)$, kết quả nhìn chung thấp hơn so với các cấu hình kết hợp cả hai thành phần. Điều này cho thấy việc đánh giá chất lượng pivot cần xem xét đồng thời khả năng chuyển đổi từ ngôn ngữ nguồn sang pivot và khả năng chuyển đổi từ pivot sang ngôn ngữ đích.
+
+Mặc dù chênh lệch giữa một số cấu hình là tương đối nhỏ, kết quả thực nghiệm ủng hộ việc sử dụng $(w_{sp},w_{pt})=(0.3,0.7)$ làm cấu hình mặc định. Cách thiết lập này vừa duy trì thông tin về chất lượng ở bước dịch thứ nhất, vừa ưu tiên bước dịch trực tiếp tạo ra đầu ra cuối cùng.
+
+\subsubsection{Ảnh hưởng của số lượng Pivot}
+\label{subsec:number_of_pivots_ablation}
+
+Bên cạnh chiến lược lựa chọn và trọng số đánh giá, số lượng ngôn ngữ trung gian được giữ lại cũng là một yếu tố ảnh hưởng đến hiệu quả của MPP. Nếu chỉ sử dụng một pivot, phương pháp có thể chưa khai thác đầy đủ các đường dịch tiềm năng giữa ngôn ngữ nguồn và ngôn ngữ đích. Ngược lại, việc sử dụng quá nhiều pivot có thể đưa thêm những bản dịch trung gian có chất lượng thấp vào quá trình tổng hợp, đồng thời làm tăng chi phí suy luận.
+
+Để phân tích ảnh hưởng của yếu tố này, chúng tôi thay đổi số lượng pivot được giữ lại sau bước đánh giá chất lượng, từ Top-1 đến Top-9. Các pivot được xếp hạng dựa trên điểm số tại Công thức~\ref{eq:pivot_score}, sau đó lựa chọn $k$ pivot có điểm số cao nhất. Bảng~\ref{tab:top-k-ablation-study} trình bày kết quả COMET tương ứng với từng giá trị $k$ trên hai mô hình.
+
+\begin{table}[ht]
+	\centering
+	
+	\label{tab:top-k-ablation-study}
+	\renewcommand{\arraystretch}{1.2}
+	\setlength{\tabcolsep}{12pt}
+	\begin{tabular}{ccc}
+		\hline
+		\textbf{Số lượng Pivot} &
+		\textbf{Llama 3 8B-Instruct} &
+		\textbf{Qwen 2.5 7B-Instruct} \\
+		\hline
+		Top-1 & 76.23 & 72.58 \\
+		Top-2 & 76.56 & 73.11 \\
+		Top-3 & 76.62 & 73.24 \\
+		Top-4 & \textbf{76.64} & 73.31 \\
+		Top-5 & \textbf{76.64} & \textbf{73.33} \\
+		Top-6 & 76.58 & 73.32 \\
+		Top-7 & 76.60 & 73.29 \\
+		Top-8 & 76.57 & 73.27 \\
+		Top-9 & 76.55 & 73.26 \\
+		\hline
+	\end{tabular}
+	\caption{Ảnh hưởng của số lượng pivot được giữ lại sau bước đánh giá chất lượng.}
+\end{table}
+
+Kết quả trong Bảng~\ref{tab:top-k-ablation-study} cho thấy việc sử dụng nhiều pivot mang lại cải thiện so với thiết lập chỉ sử dụng một pivot. Trên Llama 3 8B-Instruct, điểm COMET tăng từ 76.23 ở Top-1 lên 76.64 ở Top-4 và Top-5. Đối với Qwen 2.5 7B-Instruct, điểm COMET tiếp tục tăng từ 72.58 ở Top-1 lên mức cao nhất 73.33 tại Top-5. Tuy nhiên, khi số lượng pivot tăng vượt quá 5, hiệu quả không tiếp tục được cải thiện. Trên cả hai mô hình, điểm COMET có xu hướng giảm nhẹ khi sử dụng Top-6 đến Top-9. Điều này cho thấy việc bổ sung thêm pivot không phải lúc nào cũng mang lại lợi ích. Những pivot có thứ hạng thấp hơn có thể cung cấp các bản dịch trung gian kém tin cậy hơn, khiến thông tin được đưa vào quá trình tạo bản dịch cuối cùng trở nên nhiễu hơn.
+
+Nhìn chung, kết quả cho thấy vùng Top-4 đến Top-5 mang lại hiệu quả tốt nhất trong các cấu hình được khảo sát. Việc lựa chọn số lượng pivot cần cân bằng giữa khả năng khai thác nhiều đường dịch trung gian và chi phí suy luận phát sinh. Do đó, tăng số lượng pivot vượt quá một ngưỡng nhất định không đảm bảo tiếp tục cải thiện chất lượng dịch.
+
+\subsubsection*{Tổng kết}
+
+Các thí nghiệm loại bỏ thành phần cho thấy hiệu quả của Multi-Pivot Prompting phụ thuộc vào cả ba yếu tố: chiến lược lựa chọn pivot, cách kết hợp điểm chất lượng và số lượng pivot được giữ lại. Cụ thể, việc lựa chọn pivot dựa trên chất lượng dịch giúp cải thiện kết quả so với lựa chọn ngẫu nhiên; việc kết hợp cả hai hướng dịch nguồn--pivot và pivot--đích hiệu quả hơn so với chỉ sử dụng một hướng; đồng thời, sử dụng nhiều pivot giúp cải thiện chất lượng dịch so với chỉ sử dụng một pivot, nhưng lợi ích có xu hướng bão hòa khi số lượng pivot tăng. Những kết quả này là cơ sở thực nghiệm để xác định các thành phần cấu hình của MPP trong các thí nghiệm tiếp theo.
+
+\subsection{Đánh giá phương pháp Multi-Pivot Representation Steering}
+
+Trong phần này, chúng tôi tiến hành đánh giá toàn diện phương pháp Multi-Pivot Representation Steering (MPRS) nhằm xác định khả năng cải thiện chất lượng dịch máy đa ngôn ngữ, mức độ ổn định trên các kiến trúc mô hình ngôn ngữ lớn khác nhau và hiệu quả sử dụng tài nguyên tính toán. 
+
+
+\subsubsection{Kết quả tổng thể của MPRS}
+
+Để đánh giá hiệu quả tổng thể của MPRS, chúng tôi tiến hành so sánh phương pháp đề xuất với phương pháp dịch trực tiếp (Direct), Activation Addition (ActAdd) và Representation Fine-tuning (ReFT). Các phương pháp được triển khai trên cùng các mô hình nền và tập dữ liệu đánh giá nhằm đảm bảo tính nhất quán trong quá trình so sánh. Kết quả trong Bảng~\ref{tab:mprs_overall} cho thấy MPRS đạt hiệu quả tốt trên cả ba kiến trúc mô hình được đánh giá. Đáng chú ý, mức độ cải thiện của phương pháp có sự khác biệt giữa các mô hình, phản ánh sự khác nhau về khả năng biểu diễn và xử lý thông tin đa ngôn ngữ của từng kiến trúc.
+
+Đối với Llama 3-8B-Instruct, MPRS đạt 68.46 BLEURT và 82.91 COMET, cải thiện lần lượt 2.68 và 2.14 điểm so với phương pháp dịch trực tiếp. So với ActAdd, mức cải thiện tương ứng là 12.50 điểm BLEURT và 9.98 điểm COMET. Đồng thời, MPRS cũng vượt ReFT lần lượt 4.30 và 2.71 điểm theo hai chỉ số đánh giá. Đây là mô hình thể hiện mức cải thiện rõ rệt nhất, đặc biệt khi các phương pháp steering dựa trên vector điều hướng hoặc can thiệp biểu diễn đơn giản chưa khai thác hiệu quả các tín hiệu đa ngôn ngữ.
+
+Trên Qwen2.5-7B-Instruct, MPRS tiếp tục đạt kết quả tốt nhất với 70.00 BLEURT và 84.82 COMET. So với phương pháp dịch trực tiếp, chất lượng bản dịch tăng tương ứng 3.07 và 2.70 điểm. Mặc dù ActAdd và ReFT cũng tạo ra những cải thiện nhất định, mức tăng của hai phương pháp này thấp hơn đáng kể so với MPRS. Điều này cho thấy việc học các phép biến đổi activation riêng biệt cho từng thành phần quan trọng giúp mô hình khai thác thông tin dịch thuật hiệu quả hơn so với việc áp dụng một hướng điều chỉnh cố định.
+
+Đối với Qwen3.5-9B, MPRS đạt 74.28 BLEURT và 87.38 COMET. Mặc dù điểm BLEURT tương đương phương pháp Direct, chỉ số COMET được cải thiện 0.42 điểm. Kết quả này cho thấy MPRS vẫn có khả năng điều chỉnh biểu diễn theo hướng cải thiện chất lượng ngữ nghĩa ngay cả trên một mô hình nền đã có năng lực dịch thuật đa ngôn ngữ tương đối cao.
+
+Nhìn chung, MPRS thể hiện khả năng cải thiện ổn định trên nhiều kiến trúc mô hình khác nhau. Đặc biệt, phương pháp mang lại lợi ích rõ rệt trên các mô hình còn tồn tại hạn chế trong dịch máy nhiều ngôn ngữ. Những kết quả này cho thấy việc chuyển hóa tín hiệu từ MPP thành các phép biến đổi biểu diễn nội tại là một hướng tiếp cận hiệu quả để nâng cao chất lượng dịch thuật mà không cần thay đổi toàn bộ tham số của mô hình nền.
+\begin{table}[t]
+	\centering
+	\small
+	\renewcommand{\arraystretch}{1.2}
+	\setlength{\tabcolsep}{8pt}
+	\begin{tabular}{llcc}
+		\toprule
+		\textbf{Mô hình} & \textbf{Phương pháp} &
+		\textbf{BLEURT} & \textbf{COMET} \\
+		\midrule
+		
+		\multirow{4}{*}{Llama 3-8B-Instruct}
+		& Direct & 65.78 & 80.77 \\
+		& ActAdd & 55.96 & 72.93 \\
+		& ReFT & 64.16 & 80.20 \\
+		& \textbf{MPRS} & \textbf{68.46} & \textbf{82.91} \\
+		
+		\midrule
+		
+		\multirow{4}{*}{Qwen2.5-7B-Instruct}
+		& Direct & 66.93 & 82.12 \\
+		& ActAdd & 67.56 & 82.94 \\
+		& ReFT & 67.65 & 82.76 \\
+		& \textbf{MPRS} & \textbf{70.00} & \textbf{84.82} \\
+		
+		\midrule
+		
+		\multirow{4}{*}{Qwen3.5-9B}
+		& Direct & 74.28 & 86.96 \\
+		& ActAdd & 74.30 & 86.99 \\
+		& ReFT & \textbf{74.36} & 87.02 \\
+		& \textbf{MPRS} & 74.28 & \textbf{87.38} \\
+		
+		\bottomrule
+	\end{tabular}
+	\caption{Kết quả đánh giá tổng thể của MPRS so với các phương pháp activation steering trên ba mô hình ngôn ngữ lớn.}
+	\label{tab:mprs_overall}
+\end{table}
+
+
+\subsubsection{Phân tích hiệu quả theo từng ngôn ngữ đích}
+
+Hiệu quả của một phương pháp dịch máy đa ngôn ngữ không chỉ được đánh giá thông qua điểm số trung bình trên toàn bộ tập dữ liệu mà còn cần xem xét khả năng hoạt động trên từng ngôn ngữ đích. Trong thiết lập nhiều ngôn ngữ, các ngôn ngữ có mức độ phổ biến, nguồn dữ liệu huấn luyện và đặc điểm ngôn ngữ học khác nhau có thể dẫn đến sự chênh lệch đáng kể về chất lượng dịch thuật.
+
+Để phân tích khía cạnh này, chúng tôi xem xét kết quả của MPRS trên các nhóm hướng dịch có ngôn ngữ đích là tiếng Ý (it), tiếng Hàn (ko), tiếng Trung (zh) và nhóm các hướng dịch còn lại (x2x). Trong đó, x2x biểu thị điểm trung bình trên các hướng dịch còn lại trong bộ đánh giá, không phải một ngôn ngữ đích riêng biệt. Bảng~\ref{tab:mprs_language_analysis} trình bày kết quả của MPRS theo từng nhóm ngôn ngữ đích trên ba mô hình nền.
+
+\begin{table*}[t]
+	\centering
+	\scriptsize
+	\renewcommand{\arraystretch}{1.25}
+	\setlength{\tabcolsep}{5pt}
+	\begin{tabular}{llcccccccc}
+		\toprule
+		\multirow{2}{*}{\textbf{Mô hình}}
+		& \multirow{2}{*}{\textbf{Phương pháp}}
+		& \multicolumn{2}{c}{\textbf{x2it}}
+		& \multicolumn{2}{c}{\textbf{x2ko}}
+		& \multicolumn{2}{c}{\textbf{x2zh}}
+		& \multicolumn{2}{c}{\textbf{x2x}} \\
+		\cmidrule(lr){3-4}
+		\cmidrule(lr){5-6}
+		\cmidrule(lr){7-8}
+		\cmidrule(lr){9-10}
+		& & BLEURT & COMET & BLEURT & COMET
+		& BLEURT & COMET & BLEURT & COMET \\
+		\midrule
+		
+		\multirow{2}{*}{Llama 3-8B}
+		& Direct & 72.51 & 85.03 & 33.10 & 56.50
+		& 56.03 & 75.77 & 70.88 & 84.34 \\
+		& \textbf{MPRS} & \textbf{73.27} & \textbf{85.58}
+		& \textbf{45.72} & \textbf{59.13}
+		& \textbf{64.45} & \textbf{84.68}
+		& \textbf{71.60} & \textbf{85.67} \\
+		
+		\midrule
+		
+		\multirow{2}{*}{Qwen2.5-7B}
+		& Direct & 70.24 & 83.40 & 50.18 & 74.79
+		& 68.43 & 85.70 & 68.63 & 82.47 \\
+		& \textbf{MPRS} & \textbf{72.55} & \textbf{85.28}
+		& \textbf{59.71} & \textbf{78.73}
+		& \textbf{70.00} & \textbf{87.96}
+		& \textbf{71.15} & \textbf{85.18} \\
+		
+		\midrule
+		
+		\multirow{2}{*}{Qwen3.5-9B}
+		& Direct & 77.28 & 87.44 & 67.59 & 87.24
+		& 71.91 & 87.68 & 75.15 & 86.75 \\
+		& \textbf{MPRS} & \textbf{77.42} & \textbf{87.54}
+		& 67.40 & \textbf{88.16}
+		& 71.70 & \textbf{88.71}
+		& 75.15 & \textbf{87.05} \\
+		
+		\bottomrule
+	\end{tabular}
+	\caption{So sánh chất lượng dịch thuật của MPRS và phương pháp Direct theo từng nhóm ngôn ngữ đích. Các giá trị được lấy từ kết quả đánh giá trên các nhóm hướng dịch tương ứng.}
+	\label{tab:mprs_language_analysis}
+\end{table*}
+
+Kết quả cho thấy mức độ cải thiện của MPRS phụ thuộc đáng kể vào ngôn ngữ đích cũng như năng lực dịch thuật ban đầu của mô hình nền. Đối với tiếng Ý, MPRS mang lại những cải thiện tương đối ổn định trên cả ba mô hình. Trên Llama 3-8B-Instruct, BLEURT tăng từ 72.51 lên 73.27 và COMET tăng từ 85.03 lên 85.58. Trên Qwen2.5-7B-Instruct, mức cải thiện tương ứng là 2.31 điểm BLEURT và 1.88 điểm COMET. Đối với Qwen3.5-9B, mặc dù mức tăng nhỏ hơn, cả hai chỉ số vẫn được cải thiện so với phương pháp dịch trực tiếp.
+
+Đối với tiếng Hàn, hiệu quả của MPRS thể hiện rõ rệt nhất trên Llama 3 và Qwen2.5. Cụ thể, trên Llama 3-8B-Instruct, BLEURT tăng từ 33.10 lên 45.72, tương ứng mức cải thiện 12.62 điểm. Trên Qwen2.5-7B-Instruct, chỉ số này tăng từ 50.18 lên 59.71, tương ứng mức cải thiện 9.53 điểm. Đây là những mức cải thiện đáng chú ý, cho thấy MPRS có khả năng bổ sung các tín hiệu biểu diễn hữu ích trong những trường hợp mô hình gặp khó khăn khi chuyển đổi thông tin từ các ngôn ngữ nguồn sang tiếng Hàn.
+
+
+Đối với tiếng Trung, MPRS cũng thể hiện những cải thiện đáng kể trên hai mô hình Llama 3 và Qwen2.5. Trên Llama 3-8B-Instruct, BLEURT tăng 8.42 điểm, trong khi COMET tăng 8.91 điểm. Trên Qwen2.5-7B-Instruct, mức tăng tương ứng là 1.57 và 2.26 điểm. Đặc biệt, trên Qwen3.5-9B, MPRS đạt 88.71 COMET, cao hơn 1.03 điểm so với phương pháp Direct. Đây là mức cải thiện COMET đáng chú ý trên mô hình này. Đối với nhóm các hướng dịch còn lại, MPRS nhìn chung duy trì hiệu quả tích cực. Trên Llama 3, cả BLEURT và COMET đều được cải thiện. Trên Qwen2.5, hai chỉ số lần lượt tăng 2.52 và 2.71 điểm. Trong khi đó, trên Qwen3.5, BLEURT gần như không thay đổi nhưng COMET tăng 0.30 điểm.
+
+Từ những kết quả trên, có thể nhận thấy MPRS đặc biệt hữu ích trong những hướng dịch mà mô hình nền có chất lượng dịch thuật ban đầu còn hạn chế. Các hướng dịch sang tiếng Hàn và tiếng Trung trên Llama 3 và Qwen2.5 thể hiện mức cải thiện nổi bật. Ngược lại, trên Qwen3.5, khi chất lượng dịch thuật ban đầu đã tương đối cao, mức cải thiện thường nhỏ hơn và có thể khác nhau giữa các chỉ số đánh giá. Điều này cho thấy hiệu quả của activation steering không chỉ phụ thuộc vào cấu trúc phương pháp mà còn liên quan đến trạng thái biểu diễn và năng lực dịch thuật sẵn có của mô hình nền.
+
+\subsubsection{Ảnh hưởng của kiến trúc MLP}
+
+Một thành phần quan trọng trong MPRS là mạng MLP được sử dụng để thực hiện phép biến đổi activation tại các thành phần liên quan đến quá trình xử lý ứng viên dịch thuật. Kiến trúc MLP quyết định khả năng mô hình hóa mối quan hệ giữa biểu diễn được tạo ra từ phương pháp dịch trực tiếp và biểu diễn tương ứng với phương pháp Multi-Pivot Prompting. Để đánh giá ảnh hưởng của kiến trúc này, chúng tôi tiến hành thực nghiệm với hai cấu hình khác nhau. Cấu hình thứ nhất sử dụng phép chiếu tuyến tính với kích thước đầu vào và đầu ra bằng nhau, được biểu diễn như sau:
+
+\begin{equation}
+	F_{\mathrm{linear}}(a) = W a + b
+\end{equation}
+
+Trong đó, $a \in \mathbb{R}^{d}$ là activation đầu vào, $W$ là ma trận trọng số và $b$ là vector bias.
+
+Cấu hình thứ hai sử dụng MLP phi tuyến với một tầng ẩn có kích thước gấp đôi chiều biểu diễn ban đầu. Cấu trúc của mạng được biểu diễn như sau:
+
+\begin{equation}
+	F_{\mathrm{MLP}}(a)
+	=
+	W_2 \operatorname{ReLU}(W_1 a+b_1)+b_2
+\end{equation}
+
+Trong đó, tầng đầu tiên ánh xạ biểu diễn từ không gian có chiều $d$ sang không gian có chiều $2d$. Hàm kích hoạt ReLU được sử dụng để mô hình hóa các quan hệ phi tuyến, sau đó tầng thứ hai ánh xạ kết quả trở lại không gian ban đầu có chiều $d$. Bảng~\ref{tab:mprs_mlp_architecture} trình bày kết quả so sánh giữa hai kiến trúc trên ba mô hình nền.
+
+
+
+Kết quả trong Bảng~\ref{tab:mprs_mlp_architecture} cho thấy cấu hình MLP phi tuyến đạt kết quả tốt hơn cấu hình tuyến tính trên cả ba mô hình. Tuy nhiên, mức độ cải thiện có sự khác biệt giữa các kiến trúc.
+
+Trên Llama 3-8B-Instruct, việc chuyển từ phép chiếu tuyến tính sang MLP phi tuyến giúp COMET tăng từ 80.59 lên 82.91, tương ứng 2.32 điểm. Đồng thời, BLEURT tăng từ 66.67 lên 68.46, tương ứng 1.79 điểm. Đây là mức cải thiện lớn nhất trong ba mô hình được đánh giá. Kết quả cho thấy khả năng biểu diễn phi tuyến đóng vai trò quan trọng trong việc học sự thay đổi activation cần thiết để mô hình khai thác các tín hiệu dịch thuật được hình thành từ MPP.
+
+Trên Qwen2.5-7B-Instruct, kiến trúc MLP phi tuyến cũng đạt kết quả tốt hơn. COMET tăng 0.33 điểm, từ 84.49 lên 84.82, trong khi BLEURT tăng nhẹ từ 69.97 lên 70.00. Mặc dù mức cải thiện không lớn, kết quả vẫn cho thấy cấu hình mở rộng không gian ẩn giúp duy trì hoặc cải thiện chất lượng dịch thuật.
+
+Đối với Qwen3.5-9B, cấu hình phi tuyến tiếp tục đạt kết quả cao hơn, với COMET tăng từ 86.97 lên 87.38 và BLEURT tăng từ 74.02 lên 74.28. Điều này cho thấy lợi ích của MLP phi tuyến không chỉ giới hạn ở một kiến trúc mô hình cụ thể mà còn có khả năng khái quát trên nhiều mô hình nền khác nhau.
+
+Sự khác biệt giữa hai cấu hình có thể được giải thích thông qua khả năng mô hình hóa các quan hệ trong không gian biểu diễn. Phép chiếu tuyến tính chỉ có thể học một phép biến đổi tuyến tính giữa activation đầu vào và biểu diễn mục tiêu. Trong khi đó, MLP phi tuyến với tầng ẩn mở rộng cho phép học các quan hệ phức tạp hơn, từ đó mô phỏng tốt hơn những thay đổi biểu diễn được hình thành khi mô hình tiếp nhận các ứng viên dịch thuật từ nhiều ngôn ngữ cầu nối.
+
+Dựa trên kết quả thực nghiệm, chúng tôi lựa chọn kiến trúc $d \rightarrow 2d \rightarrow d$ với hàm kích hoạt ReLU cho toàn bộ các thực nghiệm chính của MPRS. Cấu hình này cung cấp sự cân bằng phù hợp giữa khả năng biểu diễn phi tuyến và chi phí bổ sung về tham số.
+\begin{table}[t]
+	\centering
+	\small
+	\renewcommand{\arraystretch}{1.2}
+	\setlength{\tabcolsep}{5pt}
+	\begin{tabular}{llcc}
+		\toprule
+		\textbf{Mô hình} & \textbf{Kiến trúc MLP}
+		& \textbf{COMET} & \textbf{BLEURT} \\
+		\midrule
+		
+		\multirow{2}{*}{Llama 3-8B}
+		& $d \rightarrow d$ & 80.59 & 66.67 \\
+		& \textbf{$d \rightarrow 2d \rightarrow d$}
+		& \textbf{82.91} & \textbf{68.46} \\
+		
+		\midrule
+		
+		\multirow{2}{*}{Qwen2.5-7B}
+		& $d \rightarrow d$ & 84.49 & 69.97 \\
+		& \textbf{$d \rightarrow 2d \rightarrow d$}
+		& \textbf{84.82} & \textbf{70.00} \\
+		
+		\midrule
+		
+		\multirow{2}{*}{Qwen3.5-9B}
+		& $d \rightarrow d$ & 86.97 & 74.02 \\
+		& \textbf{$d \rightarrow 2d \rightarrow d$}
+		& \textbf{87.38} & \textbf{74.28} \\
+		
+		\bottomrule
+	\end{tabular}
+	\caption{Đánh giá ảnh hưởng của kiến trúc MLP đến chất lượng dịch thuật của MPRS trên ba mô hình nền.}
+	\label{tab:mprs_mlp_architecture}
+\end{table}
+\subsubsection{So sánh chất lượng dịch giữa MPP và MPRS}
+
+
+
+Bảng~\ref{tab:mpp_mprs_quality} trình bày kết quả so sánh giữa hai phương pháp trên ba mô hình nền theo chỉ số COMET.
+
+
+
+Kết quả cho thấy MPRS đạt chất lượng dịch thuật gần với MPP trên cả ba mô hình nền. Tuy nhiên, khoảng cách giữa hai phương pháp có sự khác biệt đáng kể. Đối với Llama 3-8B-Instruct, MPP đạt 84.91 COMET, trong khi MPRS đạt 82.91, tạo ra khoảng cách 2.00 điểm. Đây là mức chênh lệch lớn nhất trong ba mô hình. Kết quả này cho thấy mặc dù MPRS có khả năng tái hiện phần lớn thông tin dịch thuật được hình thành từ các ứng viên pivot, một số tín hiệu ngữ nghĩa và thông tin bổ trợ từ các bản dịch trung gian vẫn chưa được mô hình hóa hoàn toàn trong không gian activation.
+
+Trên Qwen2.5-7B-Instruct, khoảng cách giữa hai phương pháp giảm xuống còn 0.48 điểm COMET. MPRS đạt 84.82, gần với mức 85.30 của MPP. Điều này cho thấy phương pháp điều khiển biểu diễn có khả năng bảo toàn phần lớn lợi ích của việc sử dụng nhiều ngôn ngữ cầu nối, đồng thời loại bỏ nhu cầu tạo các ứng viên dịch thuật riêng biệt trong giai đoạn suy luận. Đáng chú ý, trên Qwen3.5-9B, MPRS đạt 87.38 COMET, chỉ thấp hơn MPP 0.08 điểm. Khoảng cách rất nhỏ này cho thấy khả năng xấp xỉ biểu diễn của MPRS đặc biệt hiệu quả trên mô hình nền có năng lực xử lý đa ngôn ngữ cao.
+
+Nhìn chung, MPRS không hoàn toàn thay thế được mọi thông tin được cung cấp bởi các bản dịch trung gian của MPP, nhưng có thể giữ lại phần lớn lợi ích về chất lượng dịch thuật. Đặc biệt, trên Qwen2.5 và Qwen3.5, khoảng cách giữa hai phương pháp rất nhỏ. Đây là kết quả quan trọng vì MPRS đạt được chất lượng dịch thuật cạnh tranh mà không phải thực hiện quá trình tạo và tổng hợp nhiều ứng viên trong thời điểm suy luận.
+\begin{table}[t]
+	\centering
+	\small
+	\renewcommand{\arraystretch}{1.2}
+	\setlength{\tabcolsep}{8pt}
+	\begin{tabular}{lccc}
+		\toprule
+		\textbf{Mô hình} & \textbf{MPP} & \textbf{MPRS}
+		& \textbf{Chênh lệch} \\
+		\midrule
+		Llama 3-8B & 84.91 & 82.91 & 2.00 \\
+		Qwen2.5-7B & 85.30 & 84.82 & 0.48 \\
+		Qwen3.5-9B & 87.46 & 87.38 & 0.08 \\
+		\bottomrule
+	\end{tabular}
+	\caption{So sánh chất lượng dịch thuật giữa Multi-Pivot Prompting và Multi-Pivot Representation Steering theo chỉ số COMET. Chênh lệch được tính bằng điểm MPP trừ điểm MPRS.}
+	\label{tab:mpp_mprs_quality}
+\end{table}
+\subsubsection{Đánh giá hiệu quả và chi phí suy luận}
+
+Bên cạnh chất lượng dịch thuật, hiệu quả sử dụng tài nguyên tính toán là một tiêu chí quan trọng khi triển khai các phương pháp cải thiện năng lực dịch máy trên mô hình ngôn ngữ lớn. Mặc dù MPP mang lại chất lượng dịch thuật cao nhờ khai thác nhiều ngôn ngữ cầu nối, quá trình tạo các ứng viên trung gian và tổng hợp kết quả làm gia tăng đáng kể số lượng token cần xử lý. Để đánh giá mức độ tiết kiệm tài nguyên, chúng tôi xem xét ba yếu tố gồm tổng số token được xử lý, thời gian suy luận thực tế và số lượng tham số bổ sung của MPRS. Trước hết, Bảng~\ref{tab:mprs_token_efficiency} trình bày số lượng token được xử lý bởi MPP và MPRS trên toàn bộ tập kiểm thử FLORES-200. Kết quả cho thấy MPP cần xử lý tổng cộng 109,493,718 token, trong khi MPRS chỉ xử lý 12,409,837 token. Như vậy, MPRS giảm khoảng 88.67\% tổng số token được xử lý, tương đương giảm khoảng 8.8 lần so với MPP. Sự khác biệt này chủ yếu đến từ việc MPRS loại bỏ hoàn toàn các bước sinh ứng viên pivot và tổng hợp ứng viên trong giai đoạn suy luận. Trong khi đó, MPP phải thực hiện nhiều lượt dịch qua các ngôn ngữ trung gian trước khi tạo ra kết quả cuối cùng. Việc loại bỏ những bước này giúp giảm đáng kể khối lượng tính toán cần thiết mà vẫn duy trì chất lượng dịch thuật cạnh tranh.
+ 
+ \begin{table}[t]
+ 	\centering
+ 	\small
+ 	\renewcommand{\arraystretch}{1.2}
+ 	\setlength{\tabcolsep}{5pt}
+ 	\begin{tabular}{lrr}
+ 		\toprule
+ 		\textbf{Giai đoạn} & \textbf{MPP} & \textbf{MPRS} \\
+ 		\midrule
+ 		Dịch trực tiếp & 12,409,837 & 12,409,837 \\
+ 		Sinh ứng viên pivot & 62,051,830 & -- \\
+ 		Tổng hợp ứng viên & 35,032,051 & -- \\
+ 		\midrule
+ 		\textbf{Tổng số token} & \textbf{109,493,718}
+ 		& \textbf{12,409,837} \\
+ 		\bottomrule
+ 	\end{tabular}
+ 	\caption{So sánh số lượng token được xử lý giữa MPP và MPRS trên tập kiểm thử FLORES-200.}
+ 	\label{tab:mprs_token_efficiency}
+ \end{table}
+ 
+ 
+ 
+ 
+Tiếp theo, chúng tôi đánh giá thời gian suy luận thực tế của hai phương pháp trên Qwen2.5-7B-Instruct. Các phép đo được thực hiện trên cùng thiết lập đánh giá, bao gồm ba nhóm hướng dịch là x2it, x2ko và x2zh. Từ Bảng~\ref{tab:mprs_inference_efficiency}, có thể thấy MPRS giúp giảm đáng kể thời gian suy luận trên cả ba nhóm hướng dịch. Đối với nhóm x2it, thời gian giảm từ 19,834 giây xuống 1,691 giây. Đối với x2ko, thời gian giảm từ 33,188 giây xuống 4,885 giây. Trong khi đó, đối với x2zh, thời gian giảm từ 12,380 giây xuống 1,086 giây. Xét trên giá trị trung bình, thời gian suy luận giảm từ 21,801 giây xuống còn 2,554 giây, tương đương tốc độ suy luận nhanh hơn khoảng 8.5 lần. Kết quả này phù hợp với phân tích về số lượng token được xử lý ở trên, cho thấy việc loại bỏ các bước sinh ứng viên trung gian là yếu tố chính giúp MPRS giảm độ trễ suy luận.
+
+
+\begin{table}[t]
+	\centering
+	\small
+	\renewcommand{\arraystretch}{1.2}
+	\setlength{\tabcolsep}{8pt}
+	\begin{tabular}{lrr}
+		\toprule
+		\textbf{Hướng dịch} & \textbf{MPP (giây)}
+		& \textbf{MPRS (giây)} \\
+		\midrule
+		x2it & 19,834 & 1,691 \\
+		x2ko & 33,188 & 4,885 \\
+		x2zh & 12,380 & 1,086 \\
+		\midrule
+		\textbf{Trung bình} & \textbf{21,801} & \textbf{2,554} \\
+		\bottomrule
+	\end{tabular}
+	\caption{So sánh thời gian suy luận thực tế giữa MPP và MPRS trên Qwen2.5-7B-Instruct. Đơn vị tính là giây.}
+	\label{tab:mprs_inference_efficiency}
+\end{table}
+
+Ngoài chi phí suy luận, chúng tôi cũng đánh giá số lượng tham số bổ sung được đưa vào mô hình thông qua các MLP điều khiển biểu diễn. Trong MPRS, toàn bộ tham số của mô hình nền được giữ cố định. Chỉ các tham số của những MLP được lựa chọn mới được cập nhật trong quá trình huấn luyện. Bảng~\ref{tab:mprs_parameter_efficiency} trình bày số lượng tham số bổ sung và tỷ lệ overhead tương ứng trên ba mô hình nền.
+
+\begin{table}[t]
+	\centering
+	\small
+	\renewcommand{\arraystretch}{1.2}
+	\setlength{\tabcolsep}{8pt}
+	\begin{tabular}{lcc}
+		\toprule
+		\textbf{Mô hình} & \textbf{Tham số MLP}
+		& \textbf{Overhead (\%)} \\
+		\midrule
+		Llama 3-8B & 204.73M & 2.56 \\
+		Qwen2.5-7B & 156.74M & 2.24 \\
+		Qwen3.5-9B & 204.00M & 2.27 \\
+		\bottomrule
+	\end{tabular}
+	\caption{Số lượng tham số huấn luyện bổ sung của MPRS trên các mô hình nền.}
+	\label{tab:mprs_parameter_efficiency}
+\end{table}
+
+Kết quả cho thấy MPRS chỉ bổ sung từ 2.24\% đến 2.56\% số lượng tham số so với mô hình nền tương ứng. Cụ thể, Llama 3-8B có 204.73 triệu tham số MLP bổ sung, tương ứng overhead 2.56\%. Qwen2.5-7B có 156.74 triệu tham số bổ sung, tương ứng 2.24\%. Trong khi đó, Qwen3.5-9B có 204 triệu tham số bổ sung, tương ứng 2.27\%. Mặc dù sử dụng thêm các MLP để thực hiện điều khiển biểu diễn, mức tăng về số lượng tham số vẫn tương đối nhỏ so với tổng quy mô của mô hình nền. Quan trọng hơn, MPRS không yêu cầu cập nhật toàn bộ trọng số của LLM, giúp hạn chế chi phí huấn luyện và duy trì nguyên trạng các tham số nền đã được tiền huấn luyện.
+
+Những kết quả này khẳng định ưu điểm của hướng tiếp cận điều khiển biểu diễn được đề xuất. Thay vì phải thực hiện nhiều lượt dịch qua các ngôn ngữ cầu nối ở mỗi lần suy luận, MPRS tận dụng các tín hiệu đã được học để điều chỉnh trực tiếp biểu diễn nội tại của mô hình. Qua đó, phương pháp vừa duy trì được chất lượng dịch thuật cạnh tranh, vừa đáp ứng tốt hơn yêu cầu về hiệu quả tính toán khi triển khai dịch máy đa ngôn ngữ trên các mô hình ngôn ngữ lớn.
+
+\section{Kết luận chung}
+
+\subsection{Tổng kết nội dung nghiên cứu}
+
+Trong khuôn khổ đồ án này, nghiên cứu đã tập trung giải quyết bài toán nâng cao chất lượng dịch máy đa ngôn ngữ theo thiết lập many-to-many bằng cách khai thác khả năng chuyển giao tri thức giữa các ngôn ngữ trong các mô hình ngôn ngữ lớn (Large Language Models -- LLMs). Mặc dù các mô hình ngôn ngữ lớn đã thể hiện năng lực xử lý đa ngôn ngữ đáng kể, hiệu quả dịch thuật vẫn chưa đồng đều giữa các cặp ngôn ngữ. Đặc biệt, đối với những ngôn ngữ có nguồn tài nguyên hạn chế hoặc có khoảng cách ngôn ngữ lớn, chất lượng dịch trực tiếp vẫn còn nhiều hạn chế. Đây là động lực chính để nghiên cứu xây dựng các phương pháp cải thiện chất lượng dịch thuật mà không cần thực hiện quá trình tinh chỉnh toàn bộ mô hình với chi phí tính toán lớn.
+
+Để giải quyết vấn đề trên, đồ án đã đề xuất hai phương pháp chính là \textbf{Multi-Pivot Prompting (MPP)} và \textbf{Multi-Pivot Representation Steering (MPRS)}. Hai phương pháp được thiết kế theo hai hướng bổ trợ cho nhau: MPP khai thác thông tin từ nhiều ngôn ngữ trung gian trong quá trình xây dựng bản dịch, trong khi MPRS học cách chuyển hóa trực tiếp biểu diễn nội tại của mô hình để tái hiện những lợi ích của MPP mà không cần tạo ra các bản dịch trung gian tại thời điểm suy luận.
+
+Cụ thể, phương pháp Multi-Pivot Prompting được xây dựng dựa trên ý tưởng phân rã một hướng dịch trực tiếp thành nhiều đường dịch thông qua các ngôn ngữ trung gian. Thay vì cố định một ngôn ngữ trung gian duy nhất, phương pháp thực hiện lựa chọn động nhiều ngôn ngữ pivot dựa trên chất lượng dịch thuật ước lượng giữa các cặp ngôn ngữ. Điểm số lựa chọn pivot kết hợp chất lượng dịch từ ngôn ngữ nguồn sang ngôn ngữ trung gian và từ ngôn ngữ trung gian sang ngôn ngữ đích, trong đó giai đoạn dịch từ pivot sang ngôn ngữ đích được ưu tiên với trọng số lớn hơn. Sau đó, các bản dịch ứng viên được tạo ra thông qua những đường dịch đã lựa chọn và được đánh giá bằng phương pháp ước lượng chất lượng không cần tham chiếu COMETKiwi-DA. Những ứng viên có chất lượng thấp hơn bản dịch trực tiếp sẽ bị loại bỏ. Các ứng viên còn lại được sử dụng làm tài liệu tham chiếu bổ trợ để định hướng quá trình sinh bản dịch cuối cùng. Cách tiếp cận này giúp mô hình khai thác thông tin ngữ nghĩa, từ vựng và cấu trúc từ nhiều ngôn ngữ trung gian, đồng thời hạn chế ảnh hưởng của những bản dịch pivot không đáng tin cậy.
+
+Bên cạnh việc cải thiện chất lượng dịch thuật thông qua thông tin bổ trợ từ các ngôn ngữ trung gian, đồ án còn nghiên cứu cơ chế xử lý những thông tin này bên trong mô hình ngôn ngữ lớn. Thông qua phân tích cơ chế hoạt động của mô hình với các cặp đầu vào tương phản giữa Direct Prompting và Multi-Pivot Prompting, nghiên cứu xác định những thành phần tính toán có mức độ liên quan cao đến quá trình tiếp nhận và tích hợp các bản dịch ứng viên. Trên cơ sở đó, phương pháp Multi-Pivot Representation Steering được đề xuất nhằm học các phép biến đổi biểu diễn nội tại tại những thành phần quan trọng này. Cụ thể, các mạng MLP có kích thước nhỏ được huấn luyện để điều chỉnh activation theo hướng tái hiện biểu diễn được tạo ra dưới tác động của Multi-Pivot Prompting, trong khi vẫn giữ nguyên tham số của mô hình ngôn ngữ nền. Khi suy luận, MPRS chỉ sử dụng đầu vào dịch trực tiếp và áp dụng các phép biến đổi activation đã học trong quá trình sinh tự hồi quy. Nhờ vậy, mô hình có thể khai thác những tín hiệu dịch thuật tương tự MPP mà không cần thực hiện các bước sinh bản dịch trung gian.
+
+Để đánh giá hiệu quả của hai phương pháp, đồ án tiến hành thực nghiệm trên tập dữ liệu FLORES-200, bao gồm 10 ngôn ngữ và 90 hướng dịch đa ngôn ngữ. Ba mô hình ngôn ngữ lớn được sử dụng trong đánh giá là Llama 3-8B-Instruct, Qwen2.5-7B-Instruct và Qwen3.5-9B. Chất lượng bản dịch được đánh giá thông qua hai chỉ số BLEURT và COMET, là những thước đo dựa trên mô hình học máy nhằm đánh giá mức độ tương đồng về ngữ nghĩa và chất lượng bản dịch \cite{sellam-etal-2020-bleurt,rei-etal-2022-comet}. Tập dữ liệu FLORES-200 được lựa chọn nhằm đảm bảo khả năng đánh giá trên nhiều ngôn ngữ và hướng dịch khác nhau \cite{nllbteam2022languageleftbehindscaling}.
+
+Nhìn chung, nội dung nghiên cứu đã xây dựng được một quy trình hoàn chỉnh từ khai thác tri thức đa ngôn ngữ thông qua nhiều ngôn ngữ trung gian, phân tích các thành phần biểu diễn quan trọng của mô hình, cho đến học các phép biến đổi activation nhằm cải thiện chất lượng dịch thuật. Hai phương pháp MPP và MPRS không chỉ giải quyết vấn đề chất lượng dịch thuật từ hai góc độ khác nhau mà còn thể hiện khả năng kết hợp giữa kỹ thuật prompting và phân tích biểu diễn nội tại trong việc nâng cao năng lực đa ngôn ngữ của các mô hình ngôn ngữ lớn.
+
+\subsection{Các kết quả và đóng góp đạt được}
+
+Thông qua quá trình xây dựng phương pháp và thực nghiệm, đồ án đã đạt được một số kết quả và đóng góp chính như sau:
+
+\textbf{Thứ nhất, đề xuất thành công phương pháp Multi-Pivot Prompting nhằm cải thiện chất lượng dịch máy đa ngôn ngữ.}
+
+Khác với các phương pháp chỉ sử dụng một ngôn ngữ trung gian cố định, MPP thực hiện lựa chọn động nhiều ngôn ngữ pivot dựa trên chất lượng dịch thuật ước lượng của từng đường dịch. Việc kết hợp nhiều bản dịch ứng viên cùng cơ chế đánh giá và lọc chất lượng giúp mô hình tận dụng được những thông tin bổ trợ hữu ích, đồng thời giảm thiểu nguy cơ lan truyền lỗi từ các bước dịch trung gian. Các kết quả thực nghiệm cho thấy MPP đạt hiệu quả tốt hơn phương pháp dịch trực tiếp và các phương pháp prompting được sử dụng làm đối chứng trên cả ba mô hình được đánh giá.
+
+Cụ thể, trên mô hình Llama 3-8B-Instruct, MPP đạt 70.52 BLEURT và 84.91 COMET, cải thiện lần lượt 4.74 và 4.14 điểm so với phương pháp dịch trực tiếp. Trên Qwen2.5-7B-Instruct, phương pháp đạt 71.02 BLEURT và 85.30 COMET, tương ứng mức cải thiện 4.09 BLEURT và 3.18 COMET. Đối với Qwen3.5-9B, MPP đạt 75.10 BLEURT và 87.46 COMET, cao hơn phương pháp dịch trực tiếp lần lượt 0.82 và 0.50 điểm. Những kết quả này cho thấy việc khai thác nhiều đường dịch trung gian có chất lượng phù hợp là một hướng tiếp cận hiệu quả để cải thiện khả năng chuyển giao tri thức giữa các ngôn ngữ, đặc biệt trong những hướng dịch có chất lượng dịch trực tiếp còn hạn chế.
+
+\textbf{Thứ hai, xây dựng phương pháp Multi-Pivot Representation Steering nhằm chuyển hóa lợi ích của prompting thành các phép can thiệp trực tiếp trên biểu diễn nội tại.}
+
+Một đóng góp quan trọng của đồ án là không chỉ dừng lại ở việc sử dụng các bản dịch trung gian như thông tin bổ trợ trong prompt, mà còn nghiên cứu cách mô hình xử lý và tích hợp những thông tin này ở cấp độ biểu diễn nội tại. Thông qua phân tích tương phản giữa Direct Prompting và Multi-Pivot Prompting, nghiên cứu xác định các thành phần attention head và MLP layer có vai trò quan trọng trong quá trình xử lý các bản dịch ứng viên.
+
+Dựa trên kết quả phân tích, MPRS sử dụng các mạng MLP có quy mô nhỏ để học phép biến đổi activation tại những thành phần được lựa chọn. Phương pháp không yêu cầu cập nhật tham số của mô hình ngôn ngữ nền, qua đó hạn chế đáng kể chi phí huấn luyện so với việc tinh chỉnh toàn bộ mô hình. Đồng thời, việc giới hạn can thiệp vào các thành phần liên quan giúp phương pháp tập trung vào những biểu diễn có ảnh hưởng trực tiếp đến quá trình dịch thuật.
+
+Kết quả thực nghiệm cho thấy MPRS đạt được những cải thiện đáng kể so với phương pháp dịch trực tiếp và các phương pháp activation steering được sử dụng làm đối chứng. Trên Llama 3-8B-Instruct, MPRS đạt 68.46 BLEURT và 82.91 COMET. Trên Qwen2.5-7B-Instruct, phương pháp đạt 70.00 BLEURT và 84.82 COMET. Đối với Qwen3.5-9B, MPRS đạt 74.28 BLEURT và 87.38 COMET, trong đó chỉ số COMET cao hơn phương pháp dịch trực tiếp 0.42 điểm.
+
+Đáng chú ý, MPRS thể hiện khả năng cải thiện rõ rệt trên những hướng dịch khó như các hướng dịch có ngôn ngữ đích là tiếng Hàn. Cụ thể, chỉ số BLEURT tăng 12.62 điểm trên Llama 3-8B-Instruct và 9.53 điểm trên Qwen2.5-7B-Instruct so với phương pháp dịch trực tiếp. Kết quả này cho thấy việc học các phép biến đổi biểu diễn có chọn lọc có thể khai thác hiệu quả hơn những tín hiệu dịch thuật tiềm ẩn bên trong mô hình.
+
+\textbf{Thứ ba, đạt được sự cân bằng giữa chất lượng dịch thuật và hiệu quả tính toán.}
+
+Bên cạnh chất lượng bản dịch, đồ án còn đánh giá chi phí tính toán của hai phương pháp. Mặc dù MPP mang lại những cải thiện đáng kể về chất lượng dịch thuật, phương pháp phải thực hiện nhiều lượt sinh bản dịch thông qua các ngôn ngữ trung gian trước khi tạo ra kết quả cuối cùng. Điều này làm tăng số lượng token được xử lý và thời gian suy luận.
+
+MPRS được xây dựng nhằm khắc phục hạn chế này bằng cách chuyển hóa thông tin từ MPP thành các phép biến đổi activation có thể áp dụng trực tiếp trong quá trình sinh bản dịch. Kết quả thực nghiệm cho thấy MPRS giảm khoảng 8.8 lần số lượng token được xử lý so với MPP trên toàn bộ tập kiểm thử FLORES-200. Trong phép đo thời gian suy luận trên Qwen2.5-7B-Instruct, MPRS đạt tốc độ nhanh hơn khoảng 8.5 lần so với MPP. Mặc dù vậy, phương pháp chỉ bổ sung khoảng 2.24--2.56\% số lượng tham số có thể huấn luyện so với mô hình nền.
+
+Những kết quả này cho thấy MPRS có khả năng duy trì phần lớn lợi ích về chất lượng dịch thuật của MPP trong khi giảm đáng kể chi phí suy luận. Đây là đóng góp quan trọng về mặt thực tiễn, đặc biệt đối với các ứng dụng dịch máy đa ngôn ngữ cần xử lý số lượng lớn dữ liệu và có yêu cầu về thời gian phản hồi.
+
+\textbf{Thứ tư, thực hiện đánh giá và phân tích có hệ thống trên nhiều mô hình và hướng dịch khác nhau.}
+
+Đồ án đã tiến hành đánh giá trên ba mô hình ngôn ngữ lớn thuộc các dòng kiến trúc khác nhau, với 90 hướng dịch trên 10 ngôn ngữ của FLORES-200. Bên cạnh việc so sánh với các phương pháp prompting như English Pivot, Few-shot, Chain-of-Dictionary, TEaR và MAPS, nghiên cứu còn đánh giá MPRS với các phương pháp can thiệp biểu diễn như Activation Addition và Representation Fine-tuning.
+
+Ngoài ra, các thí nghiệm ablation được thực hiện nhằm phân tích ảnh hưởng của chiến lược lựa chọn pivot, trọng số tính điểm pivot, số lượng ngôn ngữ trung gian, cách lựa chọn thành phần can thiệp và kiến trúc MLP. Các kết quả cho thấy việc lựa chọn pivot dựa trên chất lượng dịch thuật, thực hiện đầy đủ hai bước dịch qua ngôn ngữ trung gian và lựa chọn chính xác các thành phần biểu diễn quan trọng đều đóng vai trò thiết yếu đối với hiệu quả của phương pháp.
+
+Thông qua những đánh giá này, đồ án không chỉ xác nhận hiệu quả của hai phương pháp đề xuất mà còn cung cấp cơ sở thực nghiệm cho việc nghiên cứu và ứng dụng các kỹ thuật khai thác biểu diễn nội tại nhằm cải thiện khả năng dịch thuật của mô hình ngôn ngữ lớn.
+
+\subsection{Hạn chế của nghiên cứu}
+
+Mặc dù đạt được những kết quả tích cực, các phương pháp được đề xuất trong đồ án vẫn tồn tại một số hạn chế cần được xem xét.
+
+\textbf{Thứ nhất, chi phí suy luận của Multi-Pivot Prompting vẫn còn tương đối lớn.}
+
+MPP cần thực hiện nhiều lượt sinh bản dịch qua các ngôn ngữ trung gian, trong đó mỗi ngôn ngữ pivot yêu cầu hai bước dịch trước khi tạo ra bản dịch cuối cùng. Mặc dù các thí nghiệm ablation cho thấy việc sử dụng khoảng 4--5 ngôn ngữ pivot mang lại hiệu quả tốt, số lượng lượt suy luận bổ sung vẫn làm tăng đáng kể thời gian xử lý và lượng token được sử dụng so với phương pháp dịch trực tiếp. Điều này có thể gây khó khăn khi triển khai phương pháp trong những môi trường có tài nguyên tính toán hạn chế hoặc yêu cầu tốc độ xử lý cao. MPRS đã phần nào khắc phục được hạn chế trên bằng cách loại bỏ các lượt sinh bản dịch trung gian tại thời điểm suy luận. Tuy nhiên, phương pháp này vẫn cần một giai đoạn huấn luyện riêng để xây dựng các mạng MLP điều chỉnh biểu diễn.
+
+\textbf{Thứ hai, MPRS vẫn phụ thuộc vào dữ liệu song ngữ trong giai đoạn huấn luyện.}
+
+Mặc dù không yêu cầu cập nhật tham số của mô hình ngôn ngữ nền, MPRS vẫn cần một lượng nhỏ dữ liệu song ngữ cho từng ngôn ngữ đích để tạo các bản dịch giả lập thông qua MPP và huấn luyện các mạng steering MLP. Do đó, khả năng áp dụng phương pháp trong những thiết lập hoàn toàn không có dữ liệu song ngữ (zero-resource) vẫn còn hạn chế. Đây là một vấn đề đáng quan tâm đối với các ngôn ngữ có rất ít tài nguyên số và dữ liệu dịch thuật.
+
+\textbf{Thứ ba, phạm vi đánh giá ngôn ngữ chưa bao quát đầy đủ các ngôn ngữ có nguồn tài nguyên cực thấp.}
+
+Các thực nghiệm hiện tại được tiến hành trên 10 ngôn ngữ thuộc một số nhóm ngôn ngữ lớn, bao gồm các ngôn ngữ thuộc hệ Ấn-Âu và Hán-Tạng. Mặc dù phạm vi này cho phép đánh giá trên nhiều hướng dịch khác nhau, kết quả chưa đủ để khẳng định khả năng tổng quát hóa của phương pháp đối với những ngôn ngữ có nguồn tài nguyên cực thấp, ít dữ liệu văn bản số hoặc có đặc điểm ngôn ngữ học khác biệt đáng kể so với các ngôn ngữ được sử dụng trong thực nghiệm. Do đó, hiệu quả của MPP và MPRS trong các thiết lập ngôn ngữ có mức độ thiếu hụt dữ liệu nghiêm trọng hơn vẫn cần được nghiên cứu và đánh giá bổ sung.
+
+\textbf{Thứ tư, MPRS chưa thể tái hiện hoàn toàn hiệu quả của Multi-Pivot Prompting trên mọi hướng dịch.}
+
+Mặc dù MPRS đạt được kết quả cạnh tranh với MPP trên cả ba mô hình được đánh giá, vẫn tồn tại khoảng cách nhất định về chất lượng dịch thuật giữa hai phương pháp. Khoảng cách này thể hiện rõ hơn trên một số hướng dịch khó, đặc biệt là các hướng dịch có ngôn ngữ đích là tiếng Hàn. Điều này cho thấy các bản dịch ứng viên được tạo ra từ những ngôn ngữ trung gian vẫn chứa những thông tin ngữ nghĩa, từ vựng và cấu trúc mà các phép biến đổi activation hiện tại chưa thể mã hóa và tái hiện đầy đủ. Bên cạnh đó, hiệu quả của MPRS phụ thuộc vào khả năng xác định chính xác các thành phần biểu diễn có liên quan đến quá trình tích hợp thông tin từ các bản dịch pivot. Việc lựa chọn chưa phù hợp hoặc can thiệp vào những thành phần ít liên quan có thể làm giảm hiệu quả của phương pháp. Những hạn chế trên cho thấy vẫn còn nhiều không gian để tiếp tục cải thiện khả năng tổng quát hóa, tính hiệu quả và mức độ thích ứng của các phương pháp được đề xuất.
+
+\subsection{Hướng phát triển trong tương lai}
+
+Từ những kết quả đạt được và các hạn chế đã phân tích, nghiên cứu có thể được tiếp tục phát triển theo một số hướng sau:
+
+\textbf{Thứ nhất, mở rộng MPRS sang thiết lập zero-resource.}
+
+Một hướng nghiên cứu quan trọng là giảm hoặc loại bỏ sự phụ thuộc của MPRS vào dữ liệu song ngữ trong giai đoạn huấn luyện. Thay vì yêu cầu các cặp câu song ngữ cho từng ngôn ngữ đích, có thể nghiên cứu các chiến lược học biểu diễn dựa trên dữ liệu đơn ngữ, tín hiệu tự giám sát hoặc các quan hệ ngữ nghĩa được chia sẻ giữa nhiều ngôn ngữ. Ngoài ra, việc khai thác các biểu diễn đã được học từ những ngôn ngữ có nguồn tài nguyên cao có thể mở ra khả năng chuyển giao các phép steering sang những ngôn ngữ chưa xuất hiện trong quá trình huấn luyện. Hướng phát triển này sẽ giúp mở rộng phạm vi ứng dụng của MPRS đối với các ngôn ngữ có nguồn tài nguyên hạn chế.
+
+\textbf{Thứ hai, cải thiện cơ chế lựa chọn và tích hợp các ngôn ngữ pivot.}
+
+Trong MPP, việc lựa chọn ngôn ngữ trung gian hiện tại chủ yếu dựa trên điểm số chất lượng dịch thuật ước lượng giữa các cặp ngôn ngữ. Trong tương lai, có thể nghiên cứu các cơ chế lựa chọn pivot thích ứng theo từng câu đầu vào, thay vì chỉ dựa trên chất lượng dịch thuật được ước lượng trên tập phát triển. Bên cạnh đó, có thể kết hợp thêm các thông tin về mức độ tương đồng ngôn ngữ, độ tin cậy của bản dịch, sự khác biệt về nội dung giữa các ứng viên và khả năng bổ trợ ngữ nghĩa giữa các đường dịch. Điều này có thể giúp giảm số lượng ngôn ngữ pivot cần sử dụng nhưng vẫn duy trì được chất lượng dịch thuật, qua đó cải thiện hiệu quả tính toán của MPP.
+
+\textbf{Thứ ba, nâng cao khả năng tái hiện biểu diễn của MPP trong MPRS.}
+
+Một hướng phát triển khác là nghiên cứu các kiến trúc steering có khả năng biểu diễn linh hoạt hơn để thu hẹp khoảng cách chất lượng giữa MPRS và MPP. Cụ thể, có thể xem xét các phép biến đổi activation có điều kiện theo ngữ cảnh, cơ chế điều chỉnh cường độ steering theo từng token hoặc từng hướng dịch, cũng như các kiến trúc có khả năng phối hợp thông tin giữa nhiều attention head và MLP layer. Ngoài ra, việc nghiên cứu sâu hơn mối quan hệ giữa các thành phần biểu diễn và thông tin ngôn ngữ được tích hợp từ các bản dịch pivot có thể giúp xác định chính xác hơn những vị trí cần can thiệp, từ đó nâng cao hiệu quả và tính ổn định của MPRS.
+
+\textbf{Thứ tư, mở rộng cơ chế phân tích biểu diễn sang các phương pháp cải thiện dịch thuật khác.}
+
+Khung phân tích cơ chế hoạt động được xây dựng trong nghiên cứu không chỉ giới hạn ở Multi-Pivot Prompting mà còn có tiềm năng áp dụng cho các phương pháp prompting khác. Trong tương lai, có thể sử dụng các cặp đầu vào tương phản giữa những chiến lược prompting khác nhau để xác định các thành phần biểu diễn liên quan đến việc tiếp nhận, xử lý và tích hợp thông tin bổ trợ. Từ đó, các phép biến đổi activation có thể được học nhằm chuyển hóa lợi ích của nhiều phương pháp prompting thành những can thiệp trực tiếp trong không gian biểu diễn của mô hình. Hướng tiếp cận này có thể mở rộng ứng dụng của kỹ thuật representation steering sang nhiều nhiệm vụ xử lý ngôn ngữ tự nhiên khác ngoài dịch máy.
+
+\textbf{Thứ năm, mở rộng phạm vi thực nghiệm và đánh giá khả năng tổng quát hóa.}
+
+Các nghiên cứu tiếp theo cần mở rộng đánh giá sang nhiều ngôn ngữ hơn, đặc biệt là những ngôn ngữ có nguồn tài nguyên cực thấp và các nhóm ngôn ngữ chưa được khảo sát trong thực nghiệm hiện tại. Đồng thời, cần đánh giá phương pháp trên nhiều kiến trúc mô hình, quy mô tham số và thiết lập dịch thuật khác nhau nhằm xác định mức độ phụ thuộc của hiệu quả phương pháp vào kiến trúc mô hình nền. Bên cạnh các chỉ số BLEURT và COMET, có thể bổ sung đánh giá của con người để xem xét sâu hơn tính chính xác về ngữ nghĩa, độ tự nhiên, tính nhất quán và khả năng bảo toàn thông tin của bản dịch.
+
+Nhìn chung, các hướng phát triển trên tập trung vào ba mục tiêu chính: mở rộng khả năng ứng dụng của phương pháp trong điều kiện thiếu tài nguyên, nâng cao chất lượng và tính thích ứng của các phép can thiệp biểu diễn, đồng thời cải thiện hiệu quả tính toán khi triển khai trên quy mô lớn.
+
+Tổng kết lại, đồ án đã đề xuất và xây dựng hai phương pháp Multi-Pivot Prompting và Multi-Pivot Representation Steering nhằm cải thiện chất lượng dịch máy đa ngôn ngữ bằng cách khai thác tri thức từ nhiều ngôn ngữ trung gian và điều chỉnh trực tiếp biểu diễn nội tại của mô hình ngôn ngữ lớn. Các kết quả thực nghiệm trên FLORES-200 cho thấy hai phương pháp có khả năng cải thiện chất lượng dịch thuật trên nhiều mô hình và hướng dịch khác nhau. Đặc biệt, MPRS cho thấy tiềm năng chuyển hóa những lợi ích của quá trình prompting nhiều bước thành các phép can thiệp biểu diễn có chi phí suy luận thấp hơn đáng kể. Những kết quả này không chỉ góp phần giải quyết bài toán nâng cao chất lượng dịch máy many-to-many mà còn mở ra hướng nghiên cứu kết hợp giữa prompting, phân tích cơ chế hoạt động và representation steering trong việc khai thác hiệu quả năng lực đa ngôn ngữ của các mô hình ngôn ngữ lớn.

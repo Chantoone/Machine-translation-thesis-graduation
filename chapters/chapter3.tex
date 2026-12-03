@@ -5,9 +5,7 @@
 
 Trong đồ án này, chúng tôi tập trung nghiên cứu bài toán dịch máy đa ngôn ngữ sử dụng mô hình ngôn ngữ lớn (Large Language Models -- LLMs), với mục tiêu cải thiện chất lượng dịch giữa nhiều cặp ngôn ngữ khác nhau. Mặc dù các LLM hiện đại có khả năng xử lý nhiều ngôn ngữ trong cùng một mô hình, hiệu năng dịch vẫn có sự khác biệt đáng kể giữa các hướng dịch. Đặc biệt, mô hình thường gặp khó khăn khi dịch giữa những ngôn ngữ có mức độ tài nguyên hạn chế hoặc không có sự hỗ trợ trực tiếp tốt trong quá trình huấn luyện \cite{zhu-etal-2024-multilingual}.
 
-Xét một câu nguồn $x$ thuộc ngôn ngữ $s$ và yêu cầu dịch sang ngôn ngữ đích $t$. Mục tiêu của hệ thống là sinh ra câu dịch $y$ sao cho nội dung ngữ nghĩa của câu nguồn được bảo toàn, đồng thời câu đầu ra có tính tự nhiên và phù hợp với ngôn ngữ đích.
-
-Với mô hình ngôn ngữ lớn có tham số $\Phi$, phương pháp dịch trực tiếp (Direct Prompting) có thể được biểu diễn dưới dạng:
+Xét một câu nguồn $x$ thuộc ngôn ngữ $s$ và yêu cầu dịch sang ngôn ngữ đích $t$. Mục tiêu của hệ thống là sinh ra câu dịch $y$ sao cho nội dung ngữ nghĩa của câu nguồn được bảo toàn, đồng thời câu đầu ra có tính tự nhiên và phù hợp với ngôn ngữ đích. Với mô hình ngôn ngữ lớn có tham số $\Phi$, phương pháp dịch trực tiếp (Direct Prompting) có thể được biểu diễn dưới dạng:
 
 \begin{equation}
 	y^{\mathrm{direct}}
@@ -15,7 +13,7 @@ Với mô hình ngôn ngữ lớn có tham số $\Phi$, phương pháp dịch tr
 	\arg\max_y P_{\Phi}(y\mid x,s,t),
 \end{equation}
 
-trong đó $P_{\Phi}$ là phân phối xác suất do mô hình xác định, còn thông tin $s$ và $t$ được cung cấp thông qua chỉ dẫn trong prompt. Trong thực tế, quá trình sinh được thực hiện theo cơ chế tự hồi quy, tức là mô hình lần lượt dự đoán từng token của câu đích dựa trên câu nguồn và các token đã sinh trước đó.
+Trong đó $P_{\Phi}$ là phân phối xác suất do mô hình xác định, còn thông tin $s$ và $t$ được cung cấp thông qua chỉ dẫn trong prompt. Trong thực tế, quá trình sinh được thực hiện theo cơ chế tự hồi quy, tức là mô hình lần lượt dự đoán từng token của câu đích dựa trên câu nguồn và các token đã sinh trước đó.
 
 Tuy nhiên, chất lượng dịch trực tiếp có thể chưa tối ưu đối với một số hướng dịch. Nguyên nhân có thể đến từ sự mất cân bằng dữ liệu đa ngôn ngữ, mức độ tương đồng giữa các ngôn ngữ và khả năng chuyển giao tri thức không đồng đều giữa các cặp ngôn ngữ. Một hướng tiếp cận có thể khai thác là sử dụng các ngôn ngữ trung gian (pivot languages) để cung cấp thêm thông tin hỗ trợ cho quá trình dịch.
 
@@ -219,7 +217,7 @@ Nhìn chung, MPP kết hợp ba cơ chế: lựa chọn pivot dựa trên chất
 
 
 \subsection{Phân tích cơ chế hoạt động của Multi-Pivot Prompting}
-
+\label{sec3.3}
 Để tìm hiểu cơ chế bên trong mô hình ngôn ngữ lớn khi thực hiện dịch máy với Multi-Pivot Prompting (MPP), chúng tôi kế thừa khung phân tích cơ chế được đề xuất trong nghiên cứu \textit{Exploring the Translation Mechanism of Large Language Models} \cite{zhang2026exploring}. Nghiên cứu này đưa ra một phương pháp phân tích nhằm xác định các thành phần tính toán bên trong mô hình có vai trò quan trọng đối với quá trình dịch máy. Cụ thể, phương pháp sử dụng các cặp đầu vào tương phản để xác định sự thay đổi trong biểu diễn nội bộ của mô hình, sau đó áp dụng kỹ thuật can thiệp vào đường truyền thông tin nhằm đánh giá mức độ đóng góp của từng thành phần đối với kết quả dịch.
 
 Dựa trên khung phân tích nói trên, chúng tôi điều chỉnh cách xây dựng cặp đầu vào tương phản để phù hợp với mục tiêu nghiên cứu tác động của MPP. Thay vì sử dụng cặp prompt phân biệt giữa trường hợp có và không có tín hiệu dịch như trong nghiên cứu trước, chúng tôi xây dựng cặp prompt dựa trên hai chiến lược dịch máy khác nhau: dịch trực tiếp (Direct Prompting) và dịch sử dụng nhiều ngôn ngữ trung gian (Multi-Pivot Prompting). Cụ thể, hai đầu vào tương phản được xác định như sau:
@@ -256,11 +254,7 @@ Như vậy, phương pháp phân tích trong đồ án kế thừa khung xác đ
 
 Mặc dù MPP có khả năng cải thiện chất lượng dịch thông qua việc bổ sung các bản dịch tham chiếu, phương pháp này yêu cầu thực hiện thêm nhiều bước suy luận. Cụ thể, hệ thống phải sinh bản dịch qua các ngôn ngữ pivot, đánh giá chất lượng của từng ứng viên và đưa những kết quả phù hợp vào prompt cuối cùng. Điều này làm tăng chi phí tính toán và độ trễ trong quá trình suy luận.
 
-Để khắc phục hạn chế trên, đồ án đề xuất Multi-Pivot Representation Steering (MPRS). Đây là phương pháp điều hướng activation nhằm xấp xỉ tác động của MPP trực tiếp trong không gian biểu diễn nội tại của LLM.
-
-Ý tưởng chính của MPRS là sử dụng các bản dịch chất lượng cao do MPP tạo ra làm tín hiệu mục tiêu trong quá trình huấn luyện. Thay vì yêu cầu mô hình tạo các bản dịch pivot trong mỗi lần suy luận, MPRS huấn luyện những mạng MLP nhỏ để biến đổi activation của các thành phần quan trọng, hướng chúng đến những biểu diễn có liên quan đến kết quả dịch được cải thiện bởi MPP.
-
-MPRS chỉ can thiệp vào những thành phần đã được lựa chọn thông qua phân tích cơ chế ở mục 3.3. Các thành phần còn lại của mô hình được giữ nguyên. Nhờ đó, phương pháp hạn chế phạm vi can thiệp và không yêu cầu cập nhật toàn bộ tham số của LLM nền.
+Để khắc phục hạn chế trên, đồ án đề xuất Multi-Pivot Representation Steering (MPRS). Đây là phương pháp điều hướng activation nhằm xấp xỉ tác động của MPP trực tiếp trong không gian biểu diễn nội tại của LLM. Ý tưởng chính của MPRS là sử dụng các bản dịch chất lượng cao do MPP tạo ra làm tín hiệu mục tiêu trong quá trình huấn luyện. Thay vì yêu cầu mô hình tạo các bản dịch pivot trong mỗi lần suy luận, MPRS huấn luyện những mạng MLP nhỏ để biến đổi activation của các thành phần quan trọng, hướng chúng đến những biểu diễn có liên quan đến kết quả dịch được cải thiện bởi MPP. MPRS chỉ can thiệp vào những thành phần đã được lựa chọn thông qua phân tích cơ chế ở mục \ref{sec3.3} Các thành phần còn lại của mô hình được giữ nguyên. Nhờ đó, phương pháp hạn chế phạm vi can thiệp và không yêu cầu cập nhật toàn bộ tham số của LLM nền. Hình \ref{fig:mprs} minh họa phương pháp MPRS
 
 \begin{figure}[ht]
 	\centering
@@ -273,9 +267,7 @@ MPRS chỉ can thiệp vào những thành phần đã được lựa chọn th�
 
 Để huấn luyện MPRS, trước tiên cần xây dựng dữ liệu mục tiêu phản ánh hành vi dịch của MPP.
 
-Với mỗi câu nguồn $x$, hệ thống sử dụng MPP để tạo ra một bản dịch mục tiêu giả lập, được ký hiệu là $\hat{y}^{+}$. Bản dịch này đóng vai trò là tín hiệu giám sát cho quá trình huấn luyện các mạng điều hướng.
-
-Có thể biểu diễn quá trình tạo dữ liệu như sau:
+Với mỗi câu nguồn $x$, hệ thống sử dụng MPP để tạo ra một bản dịch mục tiêu giả lập, được ký hiệu là $\hat{y}^{+}$. Bản dịch này đóng vai trò là tín hiệu giám sát cho quá trình huấn luyện các mạng điều hướng. Có thể biểu diễn quá trình tạo dữ liệu như sau:
 
 \begin{equation}
 	\hat{y}^{+}
@@ -335,17 +327,11 @@ với $i=1,\ldots,K$.
 
 Trong công thức trên, $\tilde{a}_{c_i}^{t}$ là activation sau điều hướng, còn $F_i(\cdot)$ là phần biến đổi được mạng MLP học từ dữ liệu huấn luyện.
 
-Việc sử dụng kết nối dư giúp giữ lại activation ban đầu và chỉ bổ sung phần biến đổi cần thiết. Do đó, MPRS không thay thế hoàn toàn biểu diễn của mô hình nền mà điều chỉnh biểu diễn hiện có theo hướng có lợi cho quá trình dịch.
-
-Mỗi thành phần quan trọng được gán một mạng MLP riêng. Cách thiết kế này cho phép mô hình học những phép biến đổi khác nhau tùy theo vai trò của từng Attention Head hoặc lớp MLP, thay vì áp dụng một phép biến đổi chung cho toàn bộ mạng.
+Việc sử dụng kết nối dư giúp giữ lại activation ban đầu và chỉ bổ sung phần biến đổi cần thiết. Do đó, MPRS không thay thế hoàn toàn biểu diễn của mô hình nền mà điều chỉnh biểu diễn hiện có theo hướng có lợi cho quá trình dịch. Mỗi thành phần quan trọng được gán một mạng MLP riêng. Cách thiết kế này cho phép mô hình học những phép biến đổi khác nhau tùy theo vai trò của từng Attention Head hoặc lớp MLP, thay vì áp dụng một phép biến đổi chung cho toàn bộ mạng.
 
 \subsubsection*{Huấn luyện MPRS}
 
-Sau khi xây dựng các mạng điều hướng, MPRS tiến hành tối ưu hóa các tham số của chúng thông qua hàm mất mát Cross-Entropy ở cấp độ token.
-
-Gọi $\Phi$ là tập tham số của LLM nền và $\phi=\{\phi_i\}_{i=1}^{K}$ là tập tham số của các mạng điều hướng. Trong quá trình huấn luyện, $\Phi$ được giữ cố định, trong khi $\phi$ được cập nhật để mô hình sinh ra chuỗi mục tiêu $\hat{y}^{+}$.
-
-Quá trình huấn luyện sử dụng Teacher Forcing. Tại mỗi bước $t$, mô hình nhận câu nguồn và phần tiền tố thực tế của chuỗi mục tiêu $\hat{y}_{<t}^{+}$, sau đó dự đoán token tiếp theo $\hat{y}_{t}^{+}$.
+Sau khi xây dựng các mạng điều hướng, MPRS tiến hành tối ưu hóa các tham số của chúng thông qua hàm mất mát Cross-Entropy ở cấp độ token. Gọi $\Phi$ là tập tham số của LLM nền và $\phi=\{\phi_i\}_{i=1}^{K}$ là tập tham số của các mạng điều hướng. Trong quá trình huấn luyện, $\Phi$ được giữ cố định, trong khi $\phi$ được cập nhật để mô hình sinh ra chuỗi mục tiêu $\hat{y}^{+}$. Quá trình huấn luyện sử dụng Teacher Forcing. Tại mỗi bước $t$, mô hình nhận câu nguồn và phần tiền tố thực tế của chuỗi mục tiêu $\hat{y}_{<t}^{+}$, sau đó dự đoán token tiếp theo $\hat{y}_{t}^{+}$.
 
 Hàm mất mát được xác định như sau:
 
@@ -374,17 +360,11 @@ trong đó:
 	\item $\phi$ là tập tham số cần tối ưu của các mạng MLP điều hướng.
 \end{itemize}
 
-Thông qua việc tối thiểu hóa hàm mất mát, các mạng MLP học cách điều chỉnh activation sao cho mô hình có xu hướng dự đoán chuỗi mục tiêu do MPP tạo ra. Như vậy, lợi ích từ những thông tin tham chiếu đa pivot được chuyển hóa thành các phép biến đổi trên biểu diễn nội tại của mô hình.
-
-Điểm khác biệt quan trọng so với fine-tuning truyền thống là quá trình tối ưu chỉ cập nhật các tham số điều hướng $\phi$. Toàn bộ tham số của LLM nền $\Phi$ được giữ nguyên. Điều này giúp giảm số lượng tham số cần huấn luyện và hạn chế sự can thiệp vào năng lực đã có của mô hình.
+Thông qua việc tối thiểu hóa hàm mất mát, các mạng MLP học cách điều chỉnh activation sao cho mô hình có xu hướng dự đoán chuỗi mục tiêu do MPP tạo ra. Như vậy, lợi ích từ những thông tin tham chiếu đa pivot được chuyển hóa thành các phép biến đổi trên biểu diễn nội tại của mô hình. Điểm khác biệt quan trọng so với fine-tuning truyền thống là quá trình tối ưu chỉ cập nhật các tham số điều hướng $\phi$. Toàn bộ tham số của LLM nền $\Phi$ được giữ nguyên. Điều này giúp giảm số lượng tham số cần huấn luyện và hạn chế sự can thiệp vào năng lực đã có của mô hình.
 
 \subsubsection*{Suy luận với MPRS}
 
-Sau khi hoàn thành huấn luyện, MPRS được sử dụng trong quá trình suy luận mà không cần tạo các bản dịch trung gian.
-
-Khác với MPP, MPRS chỉ sử dụng Direct Prompting làm đầu vào. Khi mô hình bắt đầu sinh bản dịch, các mạng MLP điều hướng được áp dụng lên activation của những thành phần đã lựa chọn ở từng bước sinh.
-
-Tại bước $t$, activation của thành phần $c_i$ được tính từ câu nguồn và phần tiền tố đã thực sự được sinh ra, ký hiệu là $y_{<t}$:
+Sau khi hoàn thành huấn luyện, MPRS được sử dụng trong quá trình suy luận mà không cần tạo các bản dịch trung gian. Khác với MPP, MPRS chỉ sử dụng Direct Prompting làm đầu vào. Khi mô hình bắt đầu sinh bản dịch, các mạng MLP điều hướng được áp dụng lên activation của những thành phần đã lựa chọn ở từng bước sinh. Tại bước $t$, activation của thành phần $c_i$ được tính từ câu nguồn và phần tiền tố đã thực sự được sinh ra, ký hiệu là $y_{<t}$:
 
 \begin{equation}
 	\begin{aligned}
@@ -401,22 +381,7 @@ Tại bước $t$, activation của thành phần $c_i$ được tính từ câu
 
 với $i=1,\ldots,K$.
 
-Ở đây, $y_{<t}$ là các token đã được mô hình sinh ra trước bước hiện tại. Phép biến đổi activation được áp dụng lặp lại trong quá trình sinh tự hồi quy, trước khi mô hình dự đoán token tiếp theo.
-
-Nhờ đó, MPRS có thể điều chỉnh hoạt động của mô hình trong suốt quá trình tạo bản dịch, thay vì chỉ tác động một lần tại thời điểm tiếp nhận prompt.
-
-Quá trình suy luận có thể được mô tả qua các bước:
-
-\begin{enumerate}
-	\item Tiếp nhận câu nguồn và chỉ dẫn dịch trực tiếp.
-	\item Đưa đầu vào qua LLM nền với các tham số $\Phi$ được giữ cố định.
-	\item Tại những thành phần đã lựa chọn, trích xuất activation và áp dụng mạng MLP điều hướng tương ứng.
-	\item Sử dụng activation sau điều hướng để tiếp tục tính toán phân phối xác suất của token tiếp theo.
-	\item Sinh token tiếp theo và cập nhật ngữ cảnh.
-	\item Lặp lại quá trình cho đến khi hoàn thành bản dịch.
-\end{enumerate}
-
-Có thể thấy, MPRS không cần mở rộng prompt bằng các bản dịch tham chiếu và cũng không cần thực hiện thêm các lượt giải mã cho từng ngôn ngữ pivot trong quá trình suy luận. Thay vào đó, thông tin hữu ích được học từ dữ liệu mục tiêu do MPP tạo ra và được sử dụng thông qua các phép biến đổi activation.
+Ở đây, $y_{<t}$ là các token đã được mô hình sinh ra trước bước hiện tại. Phép biến đổi activation được áp dụng lặp lại trong quá trình sinh tự hồi quy, trước khi mô hình dự đoán token tiếp theo. Nhờ đó, MPRS có thể điều chỉnh hoạt động của mô hình trong suốt quá trình tạo bản dịch, thay vì chỉ tác động một lần tại thời điểm tiếp nhận prompt. Có thể thấy, MPRS không cần mở rộng prompt bằng các bản dịch tham chiếu và cũng không cần thực hiện thêm các lượt giải mã cho từng ngôn ngữ pivot trong quá trình suy luận. Thay vào đó, thông tin hữu ích được học từ dữ liệu mục tiêu do MPP tạo ra và được sử dụng thông qua các phép biến đổi activation.
 
 \subsubsection*{Tổng kết phương pháp}
 

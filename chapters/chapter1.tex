@@ -254,20 +254,8 @@ Ngoài ra, nghiên cứu phân tích những thành phần nội tại của LLM
 
 \subsubsection{Kết quả nghiên cứu và công bố khoa học}
 
-Các phương pháp được trình bày trong đồ án đã được phát triển và đánh giá trong khuôn khổ nghiên cứu khoa học, với nội dung được thể hiện trong bài báo có tiêu đề:
+Các phương pháp được trình bày trong đồ án đã được phát triển và đánh giá trong khuôn khổ nghiên cứu khoa học, với nội dung được thể hiện trong bài báo có tiêu đề:\textbf{`Many-to-Many Machine Translation Representation Steering through Multi-Pivot Prompting'} Bài báo nghiên cứu hai hướng tiếp cận bổ trợ cho nhau: Multi-Pivot Prompting nhằm cải thiện chất lượng dịch thông qua việc khai thác nhiều ngôn ngữ trung gian và Multi-Pivot Representation Steering nhằm giảm chi phí suy luận bằng cách điều chỉnh các biểu diễn nội tại của LLM. \textbf{Bài báo đã được chấp nhận (accepted) tại hội nghị European Chapter of the Association for Computational Linguistics (EACL) 2027.} Đây là một dấu mốc quan trọng trong quá trình nghiên cứu, thể hiện việc các phương pháp đề xuất đã trải qua quá trình đánh giá khoa học và được chấp nhận để công bố tại một hội nghị quốc tế trong lĩnh vực xử lý ngôn ngữ tự nhiên.
 
-\begin{center}
-    \textbf{Multi-Pivot Prompting and Multi-Pivot Representation Steering for Multilingual Machine Translation}
-\end{center}
-
-Bài báo nghiên cứu hai hướng tiếp cận bổ trợ cho nhau: Multi-Pivot Prompting nhằm cải thiện chất lượng dịch thông qua việc khai thác nhiều ngôn ngữ trung gian và Multi-Pivot Representation Steering nhằm giảm chi phí suy luận bằng cách điều chỉnh các biểu diễn nội tại của LLM.
-
-\textbf{Bài báo đã được chấp nhận (accepted) tại hội nghị European Chapter of the Association for Computational Linguistics (EACL) 2027.} Đây là một dấu mốc quan trọng trong quá trình nghiên cứu, thể hiện việc các phương pháp đề xuất đã trải qua quá trình đánh giá khoa học và được chấp nhận để công bố tại một hội nghị quốc tế trong lĩnh vực xử lý ngôn ngữ tự nhiên.
-
-Về kết quả thực nghiệm, trên mô hình Llama-3-8B-Instruct, MPP đạt điểm trung bình 70.52 BLEURT và 84.91 COMET, cải thiện lần lượt 4.74 điểm BLEURT và 4.14 điểm COMET so với phương pháp dịch trực tiếp. Trên Qwen2.5-7B-Instruct, MPP đạt 71.02 BLEURT và 85.30 COMET, tương ứng cải thiện 4.09 điểm BLEURT và 3.18 điểm COMET so với phương pháp cơ sở dịch trực tiếp.
-
-Đối với MPRS, phương pháp đạt 68.46 BLEURT và 82.91 COMET trên Llama-3-8B-Instruct, trong khi đạt 70.00 BLEURT và 84.82 COMET trên Qwen2.5-7B-Instruct. Các kết quả này cho thấy MPRS có khả năng cải thiện chất lượng dịch so với dịch trực tiếp, đồng thời giữ được lợi thế về hiệu quả suy luận do không cần tạo thêm các bản dịch trung gian trong quá trình dịch.
-
-Những kết quả trên là cơ sở thực nghiệm quan trọng để chứng minh tiềm năng của việc kết hợp thông tin đa pivot với cơ chế điều chỉnh biểu diễn nội tại trong dịch máy đa ngôn ngữ.
+Về kết quả thực nghiệm, trên mô hình Llama-3-8B-Instruct, MPP đạt điểm trung bình 70.52 BLEURT và 84.91 COMET, cải thiện lần lượt 4.74 điểm BLEURT và 4.14 điểm COMET so với phương pháp dịch trực tiếp. Trên Qwen2.5-7B-Instruct, MPP đạt 71.02 BLEURT và 85.30 COMET, tương ứng cải thiện 4.09 điểm BLEURT và 3.18 điểm COMET so với phương pháp cơ sở dịch trực tiếp. Đối với MPRS, phương pháp đạt 68.46 BLEURT và 82.91 COMET trên Llama-3-8B-Instruct, trong khi đạt 70.00 BLEURT và 84.82 COMET trên Qwen2.5-7B-Instruct. Các kết quả này cho thấy MPRS có khả năng cải thiện chất lượng dịch so với dịch trực tiếp, đồng thời giữ được lợi thế về hiệu quả suy luận do không cần tạo thêm các bản dịch trung gian trong quá trình dịch. Những kết quả trên là cơ sở thực nghiệm quan trọng để chứng minh tiềm năng của việc kết hợp thông tin đa pivot với cơ chế điều chỉnh biểu diễn nội tại trong dịch máy đa ngôn ngữ.
 
 Thông qua đồ án, các nội dung nghiên cứu được hệ thống hóa từ cơ sở lý thuyết, phân tích bài toán, phương pháp đề xuất đến thiết kế thực nghiệm và đánh giá kết quả. Qua đó, đồ án hướng đến việc làm rõ cả giá trị ứng dụng lẫn cơ sở khoa học của hai phương pháp MPP và MPRS đối với bài toán dịch máy sử dụng các mô hình ngôn ngữ lớn.

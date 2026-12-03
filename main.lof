@@ -1,4 +1,28 @@
 \babel@toc {vietnamese}{}\relax 
-\contentsline {figure}{\numberline {1}{\ignorespaces Kiến trúc Transformer tổng quát.}}{22}{figure.1}%
-\contentsline {figure}{\numberline {2}{\ignorespaces Tổng quan quy trình hoạt động của phương pháp Multi-Pivot Prompting.}}{35}{figure.2}%
-\contentsline {figure}{\numberline {3}{\ignorespaces Tổng quan phương pháp Multi-Pivot Representation Steering.}}{40}{figure.3}%
+\contentsline {figure}{\numberline {1}{\ignorespaces Kiến trúc Transformer tổng quát.}}{25}{figure.1}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Tổng quan quy trình hoạt động của phương pháp Multi-Pivot Prompting.}}{37}{figure.2}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Tổng quan phương pháp Multi-Pivot Representation Steering.}}{43}{figure.3}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Tổng quan phương pháp Chain-of-Dictionary.}}{50}{figure.4}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Tổng quan phương pháp Translate, Estimate, and Refine.}}{51}{figure.5}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Tổng quan phương pháp Multi-Aspect Prompting and Selection.}}{52}{figure.6}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Tổng quan phương pháp Activation Addition.}}{53}{figure.7}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Tổng quan phương pháp Representation Fine-tuning.}}{54}{figure.8}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Sơ đồ Use Case tổng quan}}{81}{figure.9}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Use Case quản lý tài liệu, dịch máy và trình đọc}}{82}{figure.10}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Use Case trợ lý AI, luyện tập và phân tích học tập}}{82}{figure.11}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Use Case lập kế hoạch, tài nguyên công khai và quản trị}}{82}{figure.12}%
+\contentsline {figure}{\numberline {13}{\ignorespaces Sơ đồ kiến trúc thành phần StudySpace}}{87}{figure.13}%
+\contentsline {figure}{\numberline {14}{\ignorespaces Biểu đồ lớp thực thể (domain class diagram)}}{88}{figure.14}%
+\contentsline {figure}{\numberline {15}{\ignorespaces Biểu đồ quan hệ thực thể (ERD) PostgreSQL đề xuất}}{88}{figure.15}%
+\contentsline {figure}{\numberline {16}{\ignorespaces Biểu đồ lớp chi tiết phân hệ dịch tài liệu}}{89}{figure.16}%
+\contentsline {figure}{\numberline {17}{\ignorespaces Hoạt động nhập và dịch tài liệu}}{90}{figure.17}%
+\contentsline {figure}{\numberline {18}{\ignorespaces Hoạt động tương tác và hỏi đáp theo tài liệu}}{90}{figure.18}%
+\contentsline {figure}{\numberline {19}{\ignorespaces Hoạt động luyện tập và phân tích}}{90}{figure.19}%
+\contentsline {figure}{\numberline {20}{\ignorespaces Hoạt động lập kế hoạch học}}{90}{figure.20}%
+\contentsline {figure}{\numberline {21}{\ignorespaces Tuần tự tải lên và dịch tài liệu}}{90}{figure.21}%
+\contentsline {figure}{\numberline {22}{\ignorespaces Tuần tự xem bản dịch và dịch lại đoạn văn}}{90}{figure.22}%
+\contentsline {figure}{\numberline {23}{\ignorespaces Tuần tự hỏi đáp AI theo tài liệu}}{91}{figure.23}%
+\contentsline {figure}{\numberline {24}{\ignorespaces Tuần tự tạo, làm và chấm bài luyện tập}}{91}{figure.24}%
+\contentsline {figure}{\numberline {25}{\ignorespaces Tuần tự lập kế hoạch học}}{91}{figure.25}%
+\contentsline {figure}{\numberline {26}{\ignorespaces Triển khai bản demo hiện có}}{91}{figure.26}%
+\contentsline {figure}{\numberline {27}{\ignorespaces Triển khai logic đề xuất của StudySpace}}{91}{figure.27}%

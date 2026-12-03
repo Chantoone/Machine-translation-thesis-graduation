@@ -2,6 +2,7 @@
 
 import io
 import os
+import sqlite3
 import unittest
 import tempfile
 from pathlib import Path
@@ -131,6 +132,95 @@ class DocumentApiTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("Write the entire summary in English", calls[0]["system"])
         self.assertIn("Respond in English", calls[0]["system"])
+
+    def test_subject_assistant_uses_selected_documents_and_resolves_citations(self):
+        first = self.submit("first.txt", b"Attention scales by square root.").json()["id"]
+        second = self.submit("second.txt", b"Softmax turns scores into weights.").json()["id"]
+        for job_id, text in ((first, "Attention scales by square root."),
+                             (second, "Softmax turns scores into weights.")):
+            _jobs[job_id]["status"] = "complete"
+            _jobs[job_id]["passages"] = [{"page": 1, "text": text}]
+        calls = []
+        def answer_from_ai(**kwargs):
+            calls.append(kwargs)
+            return SimpleNamespace(content=[SimpleNamespace(type="text", text="Both are related [S1] [S2].")])
+        fake = SimpleNamespace(messages=SimpleNamespace(create=answer_from_ai))
+        with patch.dict(os.environ, {"CLAUDE_API_KEY": "test"}), patch("api.get_client", return_value=fake):
+            response = self.client.post("/api/subjects/ask", json={
+                "question": "How do attention and softmax interact?", "job_ids": [first, second],
+                "target": "English",
+            })
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual({item["job_id"] for item in response.json()["citations"]}, {first, second})
+        self.assertEqual({item["text"] for item in response.json()["citations"]},
+                         {"Attention scales by square root.", "Softmax turns scores into weights."})
+        self.assertIn("first.txt", calls[0]["messages"][0]["content"])
+        self.assertIn("second.txt", calls[0]["messages"][0]["content"])
+
+    def test_locate_cited_passage_returns_page_rects(self):
+        with pymupdf.open() as document:
+            page = document.new_page(width=300, height=200)
+            page.insert_text((30, 50), "Attention scales by dimension.")
+            source = document.tobytes()
+        job_id = self.submit("source.pdf", source).json()["id"]
+        _jobs[job_id]["passages"] = [{"page": 1, "text": "Attention scales by dimension."}]
+        response = self.client.post(f"/api/jobs/{job_id}/locate-passage", json={
+            "page": 1, "text": "Attention scales by dimension.",
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.json()["rects"])
+        self.assertAlmostEqual(response.json()["rects"][0]["x"], 0.1, delta=0.03)
+        self.assertEqual(self.client.post(f"/api/jobs/{job_id}/locate-passage", json={
+            "page": 1, "text": "Unrelated text",
+        }).status_code, 404)
+
+    def test_subject_assistant_rejects_unfinished_document(self):
+        job_id = self.submit("pending.txt", b"Not finished").json()["id"]
+        response = self.client.post("/api/subjects/ask", json={
+            "question": "What is this?", "job_ids": [job_id], "target": "English",
+        })
+        self.assertEqual(response.status_code, 409)
+
+    def test_subject_assistant_rejects_another_users_document(self):
+        job_id = self.submit("private.txt", b"Private notes").json()["id"]
+        _jobs[job_id]["status"] = "complete"
+        other = TestClient(app)
+        try:
+            other.post("/api/auth/register", json={
+                "name": "Other", "email": "other@example.com", "password": "password123",
+            })
+            response = other.post("/api/subjects/ask", json={
+                "question": "What is this?", "job_ids": [job_id], "target": "English",
+            })
+            self.assertEqual(response.status_code, 404)
+        finally:
+            other.close()
+
+    def test_note_saves_translated_text_position(self):
+        job_id = self.submit("notes.txt", b"A translated passage").json()["id"]
+        rects = [{"x": 0.2, "y": 0.3, "width": 0.4, "height": 0.05}]
+        response = self.client.post(f"/api/jobs/{job_id}/notes", json={
+            "text": "A translated passage", "note": "Review this", "kind": "note",
+            "page": 1, "rects": rects,
+        })
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.json()["rects"], rects)
+        self.assertEqual(self.client.get(f"/api/jobs/{job_id}/notes").json()["notes"][0]["rects"], rects)
+
+    def test_existing_notes_table_accepts_positioned_notes(self):
+        with sqlite3.connect(job_store.DB_PATH) as connection:
+            connection.execute("""CREATE TABLE notes (
+                id TEXT PRIMARY KEY, job_id TEXT NOT NULL, owner_id INTEGER NOT NULL,
+                text TEXT NOT NULL, note TEXT NOT NULL, kind TEXT NOT NULL,
+                page INTEGER, created_at TEXT NOT NULL
+            )""")
+        job_id = self.submit("legacy.txt", b"Existing document").json()["id"]
+        response = self.client.post(f"/api/jobs/{job_id}/notes", json={
+            "text": "Existing document", "note": "New note", "kind": "note", "page": 1,
+            "rects": [{"x": 0.1, "y": 0.2, "width": 0.3, "height": 0.04}],
+        })
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(len(job_store.list_notes(job_id)[0]["rects"]), 1)
 
     def test_session_role_and_document_ownership(self):
         job_id = self.submit("private.txt", b"Private notes").json()["id"]

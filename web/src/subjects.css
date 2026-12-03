@@ -4,3 +4,5 @@
 .subject-document-entry .subject-document-row { flex: 1; min-width: 0; border-bottom: 0; }
 .subject-document-delete { flex: none; border: 1px solid #d7d7dc; border-radius: 7px; background: #fff; color: #9b2929; padding: 7px 10px; font: inherit; font-size: 12px; cursor: pointer; }
 .subject-document-delete:hover { background: #fff1f1; }
+.product-page.without-title{padding-top:18px}
+.product-page.without-title .subject-detail-head{margin-bottom:12px}

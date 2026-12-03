@@ -171,7 +171,7 @@ const pages = [
   { path: '/processing', title: 'Tiến trình dịch', component: AdditionalPages },
   { path: '/reader', title: 'Trình đọc tài liệu', component: LiveReader },
   { path: '/notes', title: 'Ghi chú & tô sáng', component: AdditionalPages },
-  { path: '/assistant', title: 'Trợ lý AI môn học', component: LiveReader },
+  { path: '/assistant', title: 'Trợ lý AI môn học', component: SubjectPages },
   { path: '/practice', title: 'Thư viện luyện tập', component: AdditionalPages },
   { path: '/practice/generate', title: 'Tạo câu hỏi luyện tập', component: AdditionalPages },
   { path: '/practice/session', title: 'Làm bài luyện tập', component: AdditionalPages },

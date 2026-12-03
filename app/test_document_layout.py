@@ -5,11 +5,46 @@ from pathlib import Path
 
 import pymupdf
 
-from document_layout import render_regions
+from document_layout import Region, render_regions
 from engine import extract_page_regions
 
 
 REPORT = Path(__file__).with_name("Nguyễn Thị Minh - Báo cáo công tác.pdf")
+
+
+class TextBoxFitTests(unittest.TestCase):
+    def render(self, source_box, blocker=None):
+        document = pymupdf.open()
+        page = document.new_page(width=220, height=120)
+        region = Region(pymupdf.Rect(source_box), "source", [pymupdf.Rect(source_box)],
+                        12, (0, 0, 0), (1, 1, 1), 100)
+        regions = [region]
+        translations = ["one two three four five six"]
+        if blocker:
+            regions.append(Region(pymupdf.Rect(blocker), "other", [pymupdf.Rect(blocker)],
+                                  12, (0, 0, 0), (1, 1, 1), 100))
+            translations.append("other")
+        render_regions(page, regions, translations)
+        spans = [span for block in page.get_text("dict")["blocks"] if block["type"] == 0
+                 for line in block["lines"] for span in line["spans"]]
+        document.close()
+        return spans
+
+    def test_wraps_inside_original_box_when_it_fits(self):
+        spans = self.render((20, 20, 110, 65))
+        self.assertGreater(len(spans), 1)
+        self.assertLessEqual(max(span["bbox"][2] for span in spans), 110)
+        self.assertAlmostEqual(spans[0]["size"], 13.2, places=1)
+
+    def test_expands_right_before_shrinking(self):
+        spans = self.render((20, 20, 70, 38))
+        self.assertGreater(max(span["bbox"][2] for span in spans), 70)
+        self.assertAlmostEqual(spans[0]["size"], 13.2, places=1)
+
+    def test_shrinks_when_another_box_blocks_expansion(self):
+        spans = self.render((20, 20, 70, 38), (95, 20, 150, 38))
+        self.assertLess(max(span["bbox"][2] for span in spans), 95)
+        self.assertLess(spans[0]["size"], 13.2)
 
 
 class ReportLayoutTests(unittest.TestCase):

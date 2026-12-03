@@ -1,13 +1,14 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { getDocument, GlobalWorkerOptions } from 'pdfjs-dist/build/pdf.mjs'
+import { getDocument, GlobalWorkerOptions, TextLayer } from 'pdfjs-dist/build/pdf.mjs'
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import './pdf-page.css'
 
 GlobalWorkerOptions.workerSrc = workerUrl
 
-function CanvasPage({ document, number, visible, label }) {
+function CanvasPage({ document, number, visible, label, selectable, onTextSelect, notes, citationHighlight }) {
   const wrapperRef = useRef(null)
   const canvasRef = useRef(null)
+  const textLayerRef = useRef(null)
   const [width, setWidth] = useState(0)
   const [error, setError] = useState('')
 
@@ -23,11 +24,13 @@ function CanvasPage({ document, number, visible, label }) {
     if (!visible || !width || !canvasRef.current) return
     let cancelled = false
     let renderTask
+    let textTask
     setError('')
     document.getPage(number).then(page => {
       if (cancelled) return
       const base = page.getViewport({ scale: 1 })
       const viewport = page.getViewport({ scale: width / base.width })
+      wrapperRef.current?.style.setProperty('--scale-factor', String(viewport.scale))
       const canvas = canvasRef.current
       if (!canvas) return
       const pixelRatio = Math.min(window.devicePixelRatio || 1, 2)
@@ -36,20 +39,54 @@ function CanvasPage({ document, number, visible, label }) {
       canvas.style.width = `${viewport.width}px`
       canvas.style.height = `${viewport.height}px`
       renderTask = page.render({ canvasContext: canvas.getContext('2d'), viewport, transform: [pixelRatio, 0, 0, pixelRatio, 0, 0] })
+      if (selectable && textLayerRef.current) {
+        textLayerRef.current.replaceChildren()
+        textTask = new TextLayer({ textContentSource: page.streamTextContent(), container: textLayerRef.current, viewport })
+        textTask.render().catch(cause => {
+          if (!cancelled && cause?.name !== 'AbortException') setError('Không hiển thị được lớp văn bản.')
+        })
+      }
       return renderTask.promise
     }).catch(cause => {
       if (!cancelled && cause?.name !== 'RenderingCancelledException') setError('Không hiển thị được trang PDF.')
     })
-    return () => { cancelled = true; renderTask?.cancel() }
-  }, [document, number, visible, width])
+    return () => { cancelled = true; renderTask?.cancel(); textTask?.cancel() }
+  }, [document, number, visible, width, selectable])
+
+  function selectText() {
+    const selection = window.getSelection()
+    const layer = textLayerRef.current
+    const wrapper = wrapperRef.current
+    if (!selection || selection.isCollapsed || !layer || !wrapper ||
+        !layer.contains(selection.anchorNode) || !layer.contains(selection.focusNode)) return
+    const text = selection.toString().trim().slice(0, 1200)
+    if (!text) return
+    const bounds = wrapper.getBoundingClientRect()
+    const rectangles = [...selection.getRangeAt(0).getClientRects()]
+      .filter(rect => rect.width > 0 && rect.height > 0)
+      .map(rect => ({
+        x: Math.max(0, (rect.left - bounds.left) / bounds.width),
+        y: Math.max(0, (rect.top - bounds.top) / bounds.height),
+        width: Math.min(1, rect.width / bounds.width),
+        height: Math.min(1, rect.height / bounds.height),
+      })).filter(rect => rect.x + rect.width <= 1.01 && rect.y + rect.height <= 1.01).slice(0, 50)
+    if (!rectangles.length) return
+    const last = rectangles[rectangles.length - 1]
+    onTextSelect?.({ text, page: number, rects: rectangles,
+      popup: { left: Math.min(window.innerWidth - 320, Math.max(12, bounds.left + (last.x + last.width) * bounds.width)),
+               top: Math.min(window.innerHeight - 76, Math.max(12, bounds.top + (last.y + last.height) * bounds.height + 8)) } })
+  }
 
   return <div className="pdf-page-canvas" ref={wrapperRef}>
     {visible && <canvas key={width} ref={canvasRef} role="img" aria-label={`${label}, trang ${number}`} />}
+    {selectable && visible && <div className="textLayer pdf-page-text-layer" ref={textLayerRef} onMouseUp={selectText} />}
+    {notes?.flatMap(note => (note.rects || []).map((rect, index) => <span key={`${note.id}-${index}`} className="pdf-page-note-highlight" title={note.note || note.text} style={{ left: `${rect.x * 100}%`, top: `${rect.y * 100}%`, width: `${rect.width * 100}%`, height: `${rect.height * 100}%` }} />))}
+    {citationHighlight?.page === number && citationHighlight.rects.map((rect, index) => <span key={index} className="pdf-page-citation-highlight" style={{ left: `${rect.x * 100}%`, top: `${rect.y * 100}%`, width: `${rect.width * 100}%`, height: `${rect.height * 100}%` }} />)}
     {error && <p className="pdf-page-error" role="alert">{error}</p>}
   </div>
 }
 
-const PdfPage = forwardRef(function PdfPage({ url, pageNumber, zoom, label, image = false, onPositionChange }, ref) {
+const PdfPage = forwardRef(function PdfPage({ url, pageNumber, zoom, label, image = false, onPositionChange, selectable = false, onTextSelect, notes = [], citationHighlight = null }, ref) {
   const scrollerRef = useRef(null)
   const pageRefs = useRef([])
   const pendingPosition = useRef(null)
@@ -133,7 +170,7 @@ const PdfPage = forwardRef(function PdfPage({ url, pageNumber, zoom, label, imag
     {error && <p className="pdf-page-error" role="alert">{error}</p>}
     {!sizes.length && !error && <p className="pdf-page-status" role="status">Đang tải tài liệu…</p>}
     <div className="pdf-page-list">
-      {image ? <div className="pdf-page-sheet" ref={element => { pageRefs.current[0] = element }} style={{ width: `${zoom}%` }}><img src={url} alt={label} onError={() => setError('Không tải được ảnh.')} /></div> : sizes.map((size, index) => <div className="pdf-page-sheet" key={index} data-page={index + 1} ref={element => { pageRefs.current[index] = element }} style={{ width: `${zoom}%`, aspectRatio: `${size.width} / ${size.height}` }}><CanvasPage document={document} number={index + 1} visible={visiblePages.has(index + 1)} label={label} /></div>)}
+    {image ? <div className="pdf-page-sheet" ref={element => { pageRefs.current[0] = element }} style={{ width: `${zoom}%` }}><img src={url} alt={label} onError={() => setError('Không tải được ảnh.')} />{citationHighlight?.page === 1 && citationHighlight.rects.map((rect, index) => <span key={index} className="pdf-page-citation-highlight" style={{ left: `${rect.x * 100}%`, top: `${rect.y * 100}%`, width: `${rect.width * 100}%`, height: `${rect.height * 100}%` }} />)}</div> : sizes.map((size, index) => <div className="pdf-page-sheet" key={index} data-page={index + 1} ref={element => { pageRefs.current[index] = element }} style={{ width: `${zoom}%`, aspectRatio: `${size.width} / ${size.height}` }}><CanvasPage document={document} number={index + 1} visible={visiblePages.has(index + 1)} label={label} selectable={selectable} onTextSelect={onTextSelect} notes={notes.filter(note => note.page === index + 1)} citationHighlight={citationHighlight} /></div>)}
     </div>
   </div>
 })

@@ -25,8 +25,11 @@ def _connect():
     connection.execute("""CREATE TABLE IF NOT EXISTS notes (
         id TEXT PRIMARY KEY, job_id TEXT NOT NULL REFERENCES jobs(id) ON DELETE CASCADE,
         owner_id INTEGER NOT NULL, text TEXT NOT NULL, note TEXT NOT NULL,
-        kind TEXT NOT NULL, page INTEGER, created_at TEXT NOT NULL
+        kind TEXT NOT NULL, page INTEGER, created_at TEXT NOT NULL,
+        rects TEXT NOT NULL DEFAULT '[]'
     )""")
+    if not any(column[1] == "rects" for column in connection.execute("PRAGMA table_info(notes)")):
+        connection.execute("ALTER TABLE notes ADD COLUMN rects TEXT NOT NULL DEFAULT '[]'")
     connection.execute("""CREATE TABLE IF NOT EXISTS note_answers (
         id TEXT PRIMARY KEY, job_id TEXT NOT NULL REFERENCES jobs(id) ON DELETE CASCADE,
         owner_id INTEGER NOT NULL, question TEXT NOT NULL, answer TEXT NOT NULL,
@@ -59,14 +62,16 @@ def load_all():
 
 def list_notes(job_id):
     with _connect() as connection:
-        rows = connection.execute("SELECT id, text, note, kind, page, created_at FROM notes WHERE job_id = ? ORDER BY created_at DESC", (job_id,)).fetchall()
-    return [dict(zip(("id", "text", "note", "kind", "page", "created"), row)) for row in rows]
+        rows = connection.execute("SELECT id, text, note, kind, page, created_at, rects FROM notes WHERE job_id = ? ORDER BY created_at DESC", (job_id,)).fetchall()
+    return [dict(zip(("id", "text", "note", "kind", "page", "created"), row[:6]), rects=json.loads(row[6])) for row in rows]
 
 
 def save_note(job_id, owner_id, item):
     with _connect() as connection:
-        connection.execute("INSERT INTO notes VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                           (item["id"], job_id, owner_id, item["text"], item["note"], item["kind"], item["page"], item["created"]))
+        connection.execute("""INSERT INTO notes
+            (id, job_id, owner_id, text, note, kind, page, created_at, rects)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                           (item["id"], job_id, owner_id, item["text"], item["note"], item["kind"], item["page"], item["created"], json.dumps(item.get("rects", []))))
 
 
 def delete_note(job_id, note_id):

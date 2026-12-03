@@ -38,7 +38,7 @@ const nav = [
   ['bookmark', 'Saved Resources', '/resources/saved'], ['settings', 'Settings', '/settings'],
 ]
 
-function Shell({ title, eyebrow, children, admin = false }) {
+function Shell({ title, eyebrow, children, admin = false, hideTitle = false }) {
   const [collapsed, setCollapsed] = useStored('ss-sidebar-collapsed', false)
   const [theme, setTheme] = useStored('ss-theme', 'light')
   const [language, setLanguage] = useLanguage()
@@ -48,9 +48,9 @@ function Shell({ title, eyebrow, children, admin = false }) {
       <div className="product-brand"><a href="/dashboard"><Icon name="auto_stories" /><strong>StudySpace</strong></a><button onClick={() => setCollapsed(!collapsed)} aria-label={collapsed ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên'} title={collapsed ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên'}><Icon name={collapsed ? 'dock_to_left' : 'dock_to_right'} /></button></div>
       <div className="product-nav-label">{admin ? 'ADMINISTRATION' : 'WORKSPACE'}</div>
       <nav>{(admin ? [['dashboard', 'Admin Overview', '/admin'], ['group', 'Users', '/admin/users'], ['verified_user', 'Moderation', '/admin/moderation'], ['arrow_back', 'Student Workspace', '/dashboard']] : nav).map(([icon, label, href]) => <a key={label} href={href} className={location.pathname === href || (href === '/admin/users' && location.pathname === '/admin/manage') ? 'current' : ''} title={translate(label, language)}><Icon name={icon} /><span>{translate(label, language)}</span></a>)}</nav>
-      <div className="product-sidebar-bottom"><div className="product-avatar">SS</div><span>{sessionStorage.getItem('studyspace-name') || 'StudySpace'}</span>{sessionStorage.getItem('studyspace-user-id') && <button className="product-signout" onClick={signOut}>{translate('Sign out', language)}</button>}</div>
+      <div className="product-sidebar-bottom"><span>{sessionStorage.getItem('studyspace-name') || 'StudySpace'}</span>{sessionStorage.getItem('studyspace-user-id') && <button className="product-signout" onClick={signOut}>{translate('Sign out', language)}</button>}</div>
     </aside>
-    <div className="product-main"><header className="product-top"><div className="product-crumb"><a href="/dashboard">{translate('Workspace', language)}</a><Icon name="chevron_right" /><span>{translate(title, language)}</span></div><div className="product-top-actions"><button onClick={() => setLanguage(language === 'EN' ? 'VI' : 'EN')} title={language === 'EN' ? 'Switch interface language' : 'Đổi ngôn ngữ giao diện'}>{language} <Icon name="expand_more" /></button><button onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} aria-label="Đổi giao diện sáng/tối"><Icon name={theme === 'light' ? 'dark_mode' : 'light_mode'} /></button><a href="/settings" className="product-avatar">SS</a></div></header><main className="product-page"><div className="product-page-head"><div><span className="product-eyebrow">{translate(eyebrow, language)}</span><h1>{translate(title, language)}</h1></div></div>{localizeTree(children, language)}</main></div>
+    <div className="product-main"><header className="product-top"><div className="product-crumb"><a href="/dashboard">{translate('Workspace', language)}</a><Icon name="chevron_right" /><span>{translate(title, language)}</span></div><div className="product-top-actions"><button onClick={() => setLanguage(language === 'EN' ? 'VI' : 'EN')} title={language === 'EN' ? 'Switch interface language' : 'Đổi ngôn ngữ giao diện'}>{language} <Icon name="expand_more" /></button><button onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} aria-label="Đổi giao diện sáng/tối"><Icon name={theme === 'light' ? 'dark_mode' : 'light_mode'} /></button></div></header><main className={`product-page ${hideTitle ? 'without-title' : ''}`}>{!hideTitle && <div className="product-page-head"><div>{eyebrow && <span className="product-eyebrow">{translate(eyebrow, language)}</span>}<h1>{translate(title, language)}</h1></div></div>}{localizeTree(children, language)}</main></div>
   </div>
 }
 

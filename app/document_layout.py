@@ -141,24 +141,34 @@ def render_regions(page, regions, translations):
                                        max(item[1].y, item[2].y)))
     for region, text in changed:
         rect = pymupdf.Rect(region.rect)
-        # Keep each source line in its own row; only use free horizontal space.
-        right = min(page.rect.width-12, max(rect.x1+16, rect.x0+40))
+        # Preserve the source box when the translated text fits, including wraps.
+        rect.y1 += 2
+        size = max(8, min(36, region.size * 1.1))
+        css = (f'* {{font-family: sans-serif; font-size:{size}pt; '
+               f'color:{css_color(region.foreground)}; line-height:1;}} '
+               'body {margin:0;padding:0;}')
+        safe = html.escape(' '.join(text.split()))
+        spare, _ = page.insert_htmlbox(rect, safe, css=css, scale_low=1)
+        if spare >= 0:
+            continue
+
+        right = page.rect.width - 12
+        if region.bounds is not None:
+            right = min(right, region.bounds.x1)
         for x, top, bottom in vertical_rules:
-            if x > rect.x0 and top < rect.y1 and bottom > rect.y0:
+            if x >= region.rect.x1 and top < rect.y1 and bottom > rect.y0:
                 right = min(right, x-4)
         for other in regions:
             if other is region:
                 continue
             o = other.rect
-            if o.y0 < rect.y1 and o.y1 > rect.y0 and o.x0 >= rect.x1:
+            if o.y0 < rect.y1 and o.y1 > rect.y0 and o.x0 >= region.rect.x1:
                 right = min(right,o.x0-4)
-        rect.x1 = max(rect.x1,right)
-        rect.y1 += 2
-        size = max(8, min(36,region.size*1.1))
-        css = (f'* {{font-family: sans-serif; font-size:{size}pt; '
-               f'color:{css_color(region.foreground)}; line-height:1; white-space:nowrap;}} '
-               'body {margin:0;padding:0;}')
-        safe = html.escape(' '.join(text.split()))
+        if right > rect.x1:
+            rect.x1 = right
+            spare, _ = page.insert_htmlbox(rect, safe, css=css, scale_low=1)
+            if spare >= 0:
+                continue
         spare, scale = page.insert_htmlbox(rect, safe, css=css, scale_low=0)
         if spare < 0:
             raise ValueError('Không thể đặt bản dịch vào một vùng chữ quá nhỏ.')

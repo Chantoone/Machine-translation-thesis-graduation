@@ -16,7 +16,7 @@ bottom=2cm
 % 2. VIETNAMESE SUPPORT
 % ==========================================
 \usepackage{fontspec}
-\setmainfont{Times New Roman}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
 \usepackage[vietnamese]{babel}
 
 % ==========================================
@@ -66,11 +66,6 @@ bottom=2cm
 % 6. OTHER PACKAGES
 % ==========================================
 \usepackage{graphicx}
-\let\chapterfigure\includegraphics
-
-% Tạm thời vô hiệu hóa toàn bộ ảnh
-% Bỏ dòng dưới đây khi muốn hiển thị hình ảnh
-\RenewDocumentCommand{\includegraphics}{s O{} m}{}
 
 \usepackage{amsmath}
 \usepackage{amssymb}

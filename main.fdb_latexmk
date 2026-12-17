@@ -1,0 +1,23 @@
+# Fdb version 4
+["pdflatex"] 1797495526.91117 "/root/Machine-translation-thesis-graduation/main.tex" "main.pdf" "main" 1797495527.01813 2
+  "/root/Machine-translation-thesis-graduation/main.tex" 1796387401.24251 5604 edf04c7efba1eb1f06cda28403873dcc ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmr12.tfm" 1136768653 1288 655e228510b4c2a1abe905c368440826 ""
+  "/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty" 1795035944 8039 31911a815bb833009664f72e7ec9d950 ""
+  "/usr/local/texlive/2026/texmf-dist/tex/generic/iftex/ifvtex.sty" 1795035944 1039 15fa83dabca2fa96c96d534ca49b43f5 ""
+  "/usr/local/texlive/2026/texmf-dist/tex/latex/base/article.cls" 1793389839 20144 c320f103d647f141332f1a6594e2527e ""
+  "/usr/local/texlive/2026/texmf-dist/tex/latex/base/size12.clo" 1793389839 8449 9a167f54d8e3849eb2497477d7d3768b ""
+  "/usr/local/texlive/2026/texmf-dist/tex/latex/fontspec/fontspec.sty" 1786478558 3780 7d1bbe8ee1fc87beadab5999d0471011 ""
+  "/usr/local/texlive/2026/texmf-dist/tex/latex/geometry/geometry.sty" 1795726102 45432 a40f3ba386e8bbfa85a64306089b40a8 ""
+  "/usr/local/texlive/2026/texmf-dist/tex/latex/graphics/keyval.sty" 1793389839 2671 50d0b16dcfca8c1d0a4654ba4cffe1db ""
+  "/usr/local/texlive/2026/texmf-dist/web2c/texmf.cnf" 1782667392 43815 bcd8835056a2dfac260166a1c9541261 ""
+  "/usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1796826733 3675073 a5a613a4ba3a85a4344e30cf0a7fb123 ""
+  "/usr/local/texlive/2026/texmf.cnf" 1796826717.85387 455 5b996dcaa0eb4ef14a83b026bc0a008c ""
+  "main.aux" 1797495518.90398 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
+  "main.tex" 1796387401.24251 5604 edf04c7efba1eb1f06cda28403873dcc ""
+  (generated)
+  "main.aux"
+  "main.fls"
+  "main.log"
+  "main.pdf"
+  (rewritten before read)

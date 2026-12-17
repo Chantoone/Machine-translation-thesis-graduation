@@ -1,0 +1,16 @@
+[0] Config.pm:344> INFO - This is Biber 2.24
+[0] Config.pm:347> INFO - Logfile is 'main.blg'
+[32] biber:357> INFO - === Thu Dec 17, 2026, 12:35:52
+[40] Biber.pm:434> INFO - Reading 'main.bcf'
+[74] Biber.pm:1017> INFO - Found 33 citekeys in bib section 0
+[81] Biber.pm:4507> INFO - Processing section 0
+[86] Biber.pm:4700> INFO - Looking for bibtex file 'references.bib' for section 0
+[87] bibtex.pm:1752> INFO - LaTeX decoding ...
+[110] bibtex.pm:1558> INFO - Found BibTeX data source 'references.bib'
+[371] UCollate.pm:95> INFO - Overriding locale 'vi-VN' defaults 'variable = shifted' with 'variable = non-ignorable'
+[371] UCollate.pm:95> INFO - Overriding locale 'vi-VN' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[371] Biber.pm:4336> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'vi-VN'
+[387] bbl.pm:707> INFO - Writing 'main.bbl' with encoding 'UTF-8'
+[406] bbl.pm:810> INFO - Output to main.bbl
+[406] Biber.pm:133> WARN - Duplicate entry key: 'wu2024reftrepresentationfinetuninglanguage' in file 'references.bib', skipping ...
+[406] Biber.pm:135> INFO - WARNINGS: 1

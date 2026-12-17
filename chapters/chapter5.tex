@@ -392,7 +392,7 @@ GET, PATCH & \texttt{/api/admin/resources}, \texttt{/api/admin/resources/\{id\}}
 Tài khoản được bảo vệ bằng mật khẩu băm PBKDF2-HMAC-SHA256 có muối. Sau khi đăng nhập, máy chủ tạo mã phiên ngẫu nhiên và gửi qua cookie \texttt{HttpOnly}, \texttt{SameSite=Lax}; cookie có thuộc tính \texttt{Secure} khi yêu cầu dùng HTTPS. Các API tài liệu kiểm tra chủ sở hữu trước khi trả dữ liệu, còn API quản trị yêu cầu vai trò quản trị viên. Tệp nhập được kiểm tra loại, dấu hiệu định dạng, dung lượng tối đa 10~MB và giới hạn 10 trang đối với PDF. Khóa truy cập dịch vụ AI được đọc từ cấu hình máy chủ và không trả về cho trình duyệt. Trạng thái học tập được lưu theo tài khoản; giao diện giữ bản sao cục bộ để tiếp tục sử dụng và đồng bộ với máy chủ.
 
 \subsection{Kết quả xây dựng chương trình}
-Các hình dưới đây được chụp trực tiếp từ giao diện StudySpace chạy trên máy cục bộ. Để thể hiện đầy đủ hành trình học tập, tài khoản thử nghiệm được chuẩn bị sẵn một môn học, tài liệu một trang, ghi chú, kết quả luyện tập và lịch học. Tài liệu cùng kết quả dịch trong ảnh là dữ liệu minh họa giao diện; các ảnh này không dùng để đánh giá chất lượng dịch.
+Các hình dưới đây được chụp trực tiếp từ giao diện StudySpace chạy trên máy cục bộ. Để thể hiện đầy đủ hành trình học tập, tài khoản thử nghiệm được chuẩn bị sẵn một môn học, tài liệu một trang, ghi chú, kết quả luyện tập và lịch học.
 
 Người học bắt đầu tại trang đăng nhập, sau đó vào bảng điều khiển để xem môn học, tài liệu gần đây và hoạt động cần tiếp tục. Thư viện môn học cho phép tìm kiếm, tạo và lưu trữ môn; trong mỗi môn, tài liệu và công cụ học tập được tập hợp tại một không gian riêng.
 

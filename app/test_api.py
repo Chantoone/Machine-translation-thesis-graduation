@@ -46,6 +46,68 @@ class DocumentApiTests(unittest.TestCase):
                 data={"source": "English", "target": "Tiếng Việt"},
             )
 
+    def test_account_state_is_persistent_and_isolated(self):
+        payload = {'value': '[{"score": 8}]'}
+        self.assertEqual(self.client.put('/api/state/ss-practice-results', json=payload).status_code, 200)
+        self.assertEqual(self.client.get('/api/state').json()['ss-practice-results'], payload['value'])
+        with auth._connect() as db:
+            self.assertEqual(db.execute("SELECT value FROM user_state WHERE key='ss-practice-results'").fetchone()[0], payload['value'])
+        with TestClient(app) as other:
+            other.post('/api/auth/register', json={'name': 'Other', 'email': 'other@example.com', 'password': 'password123'})
+            self.assertEqual(other.get('/api/state').json(), {})
+        self.assertEqual(self.client.delete('/api/state/ss-practice-results').status_code, 204)
+        self.assertNotIn('ss-practice-results', self.client.get('/api/state').json())
+
+    def test_sharing_moderation_and_withdrawal(self):
+        job_id = self.submit('shared.txt', b'Public source').json()['id']
+        payload = {'job_id': job_id, 'title': 'Shared notes', 'category': 'Computer Science & AI'}
+        self.assertEqual(self.client.post('/api/resources', json=payload).status_code, 400)
+        _jobs[job_id].update(status='complete', translated=_jobs[job_id]['original'])
+        resource = self.client.post('/api/resources', json=payload)
+        self.assertEqual(resource.status_code, 201)
+        resource_id = resource.json()['id']
+        self.assertEqual(resource.json()['status'], 'pending')
+        guest = TestClient(app)
+        self.addCleanup(guest.close)
+        self.assertEqual(guest.get('/api/resources').json(), [])
+        self.assertEqual(guest.get(f'/api/resources/{resource_id}/files/translated').status_code, 404)
+        guest.post('/api/auth/register', json={'name': 'Reader', 'email': 'reader@example.com', 'password': 'password123'})
+        self.assertEqual(guest.post('/api/resources', json=payload).status_code, 404)
+        self.assertEqual(guest.delete(f'/api/resources/{resource_id}').status_code, 404)
+        self.assertEqual(self.client.patch(f'/api/admin/resources/{resource_id}', json={'status': 'approved'}).status_code, 403)
+        admin = TestClient(app)
+        self.addCleanup(admin.close)
+        admin.post('/api/auth/register', json={'name': 'Admin', 'email': 'admin@example.com', 'password': 'password123'})
+        with auth._connect() as db:
+            db.execute("UPDATE users SET role='admin' WHERE email='admin@example.com'")
+        self.assertEqual(admin.patch(f'/api/admin/resources/{resource_id}', json={'status': 'approved'}).status_code, 200)
+        self.assertEqual(len(guest.get('/api/resources').json()), 1)
+        self.assertEqual(guest.get(f'/api/resources/{resource_id}/files/translated').content, _jobs[job_id]['translated'])
+        self.assertEqual(guest.get(f'/api/jobs/{job_id}/notes').status_code, 404)
+        self.assertEqual(guest.post(f'/api/resources/{resource_id}/reports', json={'reason': 'Review source attribution'}).status_code, 201)
+        self.assertEqual(admin.patch(f'/api/admin/resources/{resource_id}', json={'status': 'hidden', 'note': 'Citation required'}).status_code, 200)
+        self.assertEqual(guest.get(f'/api/resources/{resource_id}/files/translated').status_code, 404)
+        self.assertEqual(self.client.get(f'/api/resources/{resource_id}').json()['moderation_note'], 'Citation required')
+        self.assertEqual(admin.get('/api/admin/resources').json()['reports'][0]['status'], 'resolved')
+        self.assertEqual(self.client.delete(f'/api/resources/{resource_id}').status_code, 204)
+        self.assertEqual(admin.patch(f'/api/admin/resources/{resource_id}', json={'status': 'approved'}).status_code, 409)
+        self.assertEqual(self.client.post('/api/resources', json=payload).json()['id'], resource_id)
+
+    def test_document_size_and_page_limits(self):
+        self.assertEqual(self.submit('large.txt', b'x' * (10 * 1024 * 1024 + 1)).status_code, 413)
+        with pymupdf.open() as document:
+            for _ in range(11):
+                document.new_page()
+            self.assertEqual(self.submit('long.pdf', document.tobytes()).status_code, 400)
+
+    def test_layout_failure_marks_job_failed(self):
+        from api import _translate
+        job_id = self.submit('notes.txt', b'Source text').json()['id']
+        with patch.dict(os.environ, {'CLAUDE_API_KEY': 'test-key'}), patch('api.cached_summary', return_value='Summary'), patch('api.cached_ocr', return_value=[]), patch('api.cached_document', side_effect=ValueError('Translation does not fit')):
+            _translate(job_id, b'Source text', '.txt', 'English', 'Tiếng Việt')
+        self.assertEqual(_jobs[job_id]['status'], 'failed')
+        self.assertFalse(_jobs[job_id].get('translated'))
+
     def test_txt_gets_pdf_preview_and_original_download(self):
         response = self.submit("notes.txt", "Hello StudySpace".encode())
         self.assertEqual(response.status_code, 202)

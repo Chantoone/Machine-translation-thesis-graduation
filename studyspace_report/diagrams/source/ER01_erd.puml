@@ -1,214 +1,75 @@
 @startuml ER01
-skinparam monochrome true
-skinparam shadowing false
-skinparam defaultFontName Arial
+skinparam defaultFontName DejaVu Sans
 hide circle
-skinparam linetype ortho
-title ER01 – ERD PostgreSQL (thiết kế đề xuất; chưa có migration để đối chiếu)
 entity users {
-  * id : uuid <<PK>>
-  --
-  * email : varchar <<UQ>>
-  * password_hash : varchar
-  display_name : varchar
-  * role : varchar
-  * quota_bytes : bigint
-  * used_bytes : bigint
-  ui_language : varchar
-  * created_at : timestamptz
+  * id : INTEGER <<PK>>
+  email : TEXT <<UNIQUE>>
+  name : TEXT
+  password_hash : TEXT
+  role : TEXT
+  active : INTEGER
 }
-entity subjects {
-  * id : uuid <<PK>>
-  --
-  * user_id : uuid <<FK>>
-  * name : varchar
-  description : text
-  * created_at : timestamptz
-}
-entity documents {
-  * id : uuid <<PK>>
-  --
-  * subject_id : uuid <<FK>>
-  * owner_id : uuid <<FK>>
-  * title : varchar
-  * file_type : varchar
-  * storage_key : varchar
-  * size_bytes : bigint
-  page_count : int
-  source_language : varchar
-  * visibility : varchar
-}
-entity translation_jobs {
-  * id : uuid <<PK>>
-  --
-  * document_id : uuid <<FK>>
-  * target_language : varchar
-  * status : varchar
-  progress : real
-  error_message : text
-  output_storage_key : varchar
-  started_at : timestamptz
-  finished_at : timestamptz
-}
-entity text_regions {
-  * id : uuid <<PK>>
-  --
-  * document_id : uuid <<FK>>
-  job_id : uuid <<FK>>
-  * page_no : int
-  * bbox : jsonb
-  * source_text : text
-  translated_text : text
-  ocr_confidence : real
-}
-entity notes {
-  * id : uuid <<PK>>
-  --
-  * user_id : uuid <<FK>>
-  * document_id : uuid <<FK>>
-  * page_no : int
-  anchor : jsonb
-  * content : text
-}
-entity highlights {
-  * id : uuid <<PK>>
-  --
-  * user_id : uuid <<FK>>
-  * document_id : uuid <<FK>>
-  * page_no : int
-  * anchor : jsonb
-  selected_text : text
-}
-entity conversations {
-  * id : uuid <<PK>>
-  --
-  * subject_id : uuid <<FK>>
-  * user_id : uuid <<FK>>
-  title : varchar
-}
-entity messages {
-  * id : uuid <<PK>>
-  --
-  * conversation_id : uuid <<FK>>
-  * role : varchar
-  * content : text
-  * created_at : timestamptz
-}
-entity citations {
-  * id : uuid <<PK>>
-  --
-  * message_id : uuid <<FK>>
-  document_id : uuid <<FK>>
-  page_no : int
-  passage : text
-  * is_external : boolean
-}
-entity practice_sets {
-  * id : uuid <<PK>>
-  --
-  * subject_id : uuid <<FK>>
-  * user_id : uuid <<FK>>
-  * difficulty : varchar
-  * question_count : int
-}
-entity questions {
-  * id : uuid <<PK>>
-  --
-  * set_id : uuid <<FK>>
-  document_id : uuid <<FK>>
-  page_no : int
-  * type : varchar
-  * stem : text
-  options : jsonb
-  correct_answer : text
-  explanation : text
-}
-entity practice_attempts {
-  * id : uuid <<PK>>
-  --
-  * set_id : uuid <<FK>>
-  * user_id : uuid <<FK>>
-  * started_at : timestamptz
-  finished_at : timestamptz
-}
-entity attempt_answers {
-  * attempt_id : uuid <<PK,FK>>
-  * question_id : uuid <<PK,FK>>
-  --
-  answer : text
-  is_correct : boolean
-  feedback : text
-}
-entity study_plans {
-  * id : uuid <<PK>>
-  --
-  * user_id : uuid <<FK>>
-  * exam_date : date
-  goal : text
-  availability : jsonb
-}
-entity study_sessions {
-  * id : uuid <<PK>>
-  --
-  * plan_id : uuid <<FK>>
-  document_id : uuid <<FK>>
-  * scheduled_date : date
-  * duration_min : int
-  * status : varchar
+entity user_state {
+  * user_id : INTEGER <<PK>>
+  * key : TEXT <<PK>>
+  value : TEXT
 }
 entity shared_resources {
-  * id : uuid <<PK>>
-  --
-  * document_id : uuid <<FK>> <<UQ>>
-  * owner_id : uuid <<FK>>
-  * category : varchar
-  * moderation_status : varchar
-  shared_at : timestamptz
-}
-entity resource_bookmarks {
-  * user_id : uuid <<PK,FK>>
-  * resource_id : uuid <<PK,FK>>
-  --
-  created_at : timestamptz
+  * id : TEXT <<PK>>
+  owner_id : INTEGER <<FK>>
+  job_id : TEXT <<logical reference>>
+  title : TEXT
+  category : TEXT
+  language : TEXT
+  pages : INTEGER
+  status : pending / approved / hidden / private
+  moderation_note : TEXT
+  created_at : REAL
+  original : BLOB
+  translated : BLOB
 }
 entity resource_reports {
-  * id : uuid <<PK>>
-  --
-  * resource_id : uuid <<FK>>
-  * reporter_id : uuid <<FK>>
-  * reason : text
-  * status : varchar
+  * id : TEXT <<PK>>
+  resource_id : TEXT <<FK>>
+  reporter_id : INTEGER <<FK>>
+  reason : TEXT
+  status : TEXT
+  created_at : REAL
 }
-users ||--o{ subjects
-subjects ||--o{ documents
-users ||--o{ documents
-documents ||--o{ translation_jobs
-documents ||--o{ text_regions
-translation_jobs |o--o{ text_regions
-users ||--o{ notes
-documents ||--o{ notes
-users ||--o{ highlights
-documents ||--o{ highlights
-subjects ||--o{ conversations
-users ||--o{ conversations
-conversations ||--o{ messages
-messages ||--o{ citations
-documents |o--o{ citations
-subjects ||--o{ practice_sets
-users ||--o{ practice_sets
-practice_sets ||--o{ questions
-documents |o--o{ questions
-practice_sets ||--o{ practice_attempts
-users ||--o{ practice_attempts
-practice_attempts ||--o{ attempt_answers
-questions ||--o{ attempt_answers
-users ||--o{ study_plans
-study_plans ||--o{ study_sessions
-documents |o--o{ study_sessions
-documents ||--o| shared_resources
+entity jobs {
+  * id : TEXT <<PK>>
+  owner_id : INTEGER <<logical reference>>
+  created_at : REAL
+  details : TEXT
+  original : BLOB
+  original_file : BLOB
+  translated : BLOB
+}
+entity notes {
+  * id : TEXT <<PK>>
+  job_id : TEXT <<FK>>
+  owner_id : INTEGER
+  text : TEXT
+  note : TEXT
+  kind : TEXT
+  page : INTEGER
+  rects : TEXT
+  created_at : TEXT
+}
+entity note_answers {
+  * id : TEXT <<PK>>
+  job_id : TEXT <<FK>>
+  owner_id : INTEGER
+  question : TEXT
+  answer : TEXT
+  created_at : TEXT
+}
+users ||--o{ user_state : application ownership
 users ||--o{ shared_resources
-users ||--o{ resource_bookmarks
-shared_resources ||--o{ resource_bookmarks
-shared_resources ||--o{ resource_reports
 users ||--o{ resource_reports
+shared_resources ||--o{ resource_reports
+shared_resources }o..|| jobs : logical source; independent PDF snapshot
+users ||..o{ jobs : application ownership across databases
+jobs ||--o{ notes
+jobs ||--o{ note_answers
 @enduml

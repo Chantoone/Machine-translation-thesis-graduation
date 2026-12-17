@@ -9,7 +9,7 @@ StudySpace là hệ thống web hỗ trợ sinh viên học với tài liệu ng
 
 \textbf{Lý do chọn nền tảng Web.} Người học thường đọc tài liệu trên máy tính, cần màn hình đủ rộng để đặt bản gốc cạnh bản dịch và bảng trợ lý AI; ứng dụng Web không yêu cầu cài đặt, dễ cập nhật tập trung và dùng được trên nhiều hệ điều hành. Giao diện ưu tiên màn hình máy tính và có bố cục thích ứng cho màn hình nhỏ hơn.
 
-\textbf{Liên hệ với nghiên cứu dịch máy của đồ án.} StudySpace mở rộng bài toán dịch tài liệu có bố cục thành một không gian học tập. Hệ thống ứng dụng hai phương pháp MPP và MPRS để dịch nội dung đa ngôn ngữ, sau đó đưa bản dịch trở lại bố cục tài liệu để người học đối chiếu với bản gốc.
+\textbf{Liên hệ với nghiên cứu dịch máy của đồ án.} StudySpace mở rộng bài toán dịch tài liệu có bố cục thành một không gian học tập. Hệ thống sử dụng hai phương pháp MPP và MPRS để dịch nội dung đa ngôn ngữ, sau đó đưa bản dịch trở lại bố cục tài liệu để người học đối chiếu với bản gốc.
 
 \textbf{Kiến trúc lấy môn học và tài liệu làm trung tâm.} Người học tổ chức tài liệu theo môn học, đọc bản gốc và bản dịch, lưu ghi chú, đặt câu hỏi và luyện tập. Tài liệu cá nhân chỉ được truy cập bởi chủ sở hữu; khu vực tài nguyên công khai hỗ trợ khám phá và chia sẻ nội dung học tập.
 
@@ -20,7 +20,7 @@ StudySpace là hệ thống web hỗ trợ sinh viên học với tài liệu ng
 Hệ thống theo mô hình Client–Server: trình duyệt chạy ứng dụng ReactJS và giao tiếp với máy chủ FastAPI qua HTTP. Máy chủ xử lý và dịch tài liệu, đồng thời lưu tài khoản, trạng thái học tập cùng tác vụ tài liệu trong SQLite.
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{|>{\raggedright\arraybackslash}p{0.20\linewidth}|>{\raggedright\arraybackslash}p{0.28\linewidth}|>{\raggedright\arraybackslash}p{0.46\linewidth}|}
-	
+
 	\hline
 	\textbf{Thành phần} & \textbf{Công nghệ} & \textbf{Vai trò} \\ \hline\endfirsthead
 	\textbf{Thành phần} & \textbf{Công nghệ} & \textbf{Vai trò} \\ \hline\endhead
@@ -37,11 +37,11 @@ Hệ thống theo mô hình Client–Server: trình duyệt chạy ứng dụng 
 
 \subsubsection{Tài nguyên hệ thống}
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{|>{\raggedright\arraybackslash}p{0.383\linewidth}|>{\raggedright\arraybackslash}p{0.577\linewidth}|}
-	
+
 	\hline
 	\textbf{Hạng mục} & \textbf{Giá trị} \\ \hline\endfirsthead
 	\textbf{Hạng mục} & \textbf{Giá trị} \\ \hline\endhead
-	Máy chủ thử nghiệm & Dell PowerEdge T160; Intel Xeon 6315P, 4 CPU logic; RAM 15\,GiB \\ \hline
+	Máy chủ thử nghiệm & Dell PowerEdge T160; Intel Xeon 6315P, 4 CPU logic; RAM 15\,GiB; GPU NVIDIA RTX A1000 \\ \hline
 	Hệ điều hành & Ubuntu 22.04.5 LTS, nhân Linux 5.15.0-204-generic \\ \hline
 	Môi trường chạy & Python 3.10.12; Node.js 22.23.3; Tesseract 4.1.1 \\ \hline
 	Thư viện chính & FastAPI 0.162.5; React 19.3.1; PDF.js 4.10.38; SQLite 3.37.2 \\ \hline
@@ -56,7 +56,7 @@ Hệ thống theo mô hình Client–Server: trình duyệt chạy ứng dụng 
 
 \textbf{Đối tượng.} Khách chưa đăng nhập (đăng ký, đăng nhập, có thể xem tài nguyên công khai); người học; quản trị viên.
 
-\textbf{Dữ liệu đầu vào.} Hệ thống nhận PDF, PNG, JPG/JPEG, TXT UTF-8, DOCX và PPTX, tối đa 10 MB mỗi tệp và 10 trang PDF sau chuyển đổi. Người học chọn ngôn ngữ nguồn và đích trong bảy ngôn ngữ, cấu hình bài luyện tập và nhập ngày thi, thời gian khả dụng cho kế hoạch học.
+\textbf{Dữ liệu đầu vào.} Hệ thống nhận PDF, PNG, JPG/JPEG, TXT UTF-8, DOCX và PPTX, tối đa 10 MB mỗi tệp và 10 trang PDF sau chuyển đổi. Người học chọn ngôn ngữ nguồn và đích trong bảy ngôn ngữ (tiếng Việt, tiếng Anh, tiếng Trung giản thể, tiếng Hàn, tiếng Nhật, tiếng Pháp và tiếng Đức), cấu hình bài luyện tập và nhập ngày thi, thời gian khả dụng cho kế hoạch học.
 
 \textbf{Dữ liệu đầu ra.} Hệ thống cung cấp bản tóm tắt, PDF dịch giữ bố cục gần đúng, trình đọc đối chiếu, câu trả lời AI, câu hỏi luyện tập, kết quả chấm và lịch học. Nếu bản dịch không thể đặt vào vùng chữ, tác vụ báo lỗi thay vì xuất PDF thiếu nội dung.
 
@@ -96,7 +96,7 @@ Hệ thống theo mô hình Client–Server: trình duyệt chạy ứng dụng 
 
 \endgroup
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{|>{\raggedright\arraybackslash}p{0.10\linewidth}|>{\raggedright\arraybackslash}p{0.83\linewidth}|}
-	
+
 	\hline
 	\textbf{Mã} & \textbf{Mô tả} \\ \hline\endfirsthead
 	\textbf{Mã} & \textbf{Mô tả} \\ \hline\endhead
@@ -237,10 +237,10 @@ Các bảng dưới đây mô tả use case chính.
 	\textbf{Mục} & \textbf{Nội dung} \\ \hline\endfirsthead
 	\textbf{Mục} & \textbf{Nội dung} \\ \hline\endhead
 	Actor & Người học (chủ sở hữu) \\ \hline
-	Tiền điều kiện & Tài liệu thuộc người học; mặc định \texttt{visibility = private} \\ \hline
-	Hậu điều kiện & Có \texttt{shared\_resources} ở trạng thái kiểm duyệt do quy tắc hệ thống quy định; tài liệu khác của người học vẫn riêng tư \\ \hline
-	Luồng chính & 1. Người học mở "Cài đặt chia sẻ" của tài liệu. 2. Hệ thống nêu rõ nội dung sẽ công khai. 3. Người học xác nhận và chọn danh mục. 4. Hệ thống tạo tài nguyên chia sẻ. \\ \hline
-	Ngoại lệ & 2a. Người dùng không phải chủ sở hữu → từ chối. 4a. Tài nguyên bị quản trị viên gỡ → trạng thái riêng tư, thông báo cho chủ sở hữu. \\ \hline
+	Tiền điều kiện & Tài liệu thuộc người học; tài liệu mặc định riêng tư, tác vụ dịch đã hoàn tất \\ \hline
+	Hậu điều kiện & Có bản ghi \texttt{shared\_resources} ở trạng thái \texttt{pending}, chỉ công khai sau khi quản trị viên duyệt; tài liệu khác của người học vẫn riêng tư \\ \hline
+	Luồng chính & 1. Người học mở "Cài đặt chia sẻ" của tài liệu. 2. Hệ thống nêu rõ nội dung sẽ công khai. 3. Người học xác nhận và chọn danh mục. 4. Hệ thống kiểm tra quyền sở hữu và tác vụ đã hoàn tất, lưu bản chụp PDF gốc và dịch rồi tạo tài nguyên chờ duyệt. 5. Quản trị viên duyệt để công khai; chủ sở hữu có thể thu hồi chia sẻ. \\ \hline
+	Ngoại lệ & 2a. Người dùng không phải chủ sở hữu → từ chối. 4a. Tác vụ chưa hoàn tất → từ chối. 5a. Tài nguyên bị quản trị viên gỡ → trạng thái \texttt{hidden}, lưu thông báo cho chủ sở hữu. Tài liệu gốc của người học vẫn riêng tư. \\ \hline
 \end{longtable}\endgroup
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{|>{\raggedright\arraybackslash}p{0.228\linewidth}|>{\raggedright\arraybackslash}p{0.732\linewidth}|}
 	\caption{CS-26/CS-27 Quản trị tài khoản}\label{tab:5.14}\\
@@ -270,7 +270,7 @@ StudySpace lưu dữ liệu trong hai cơ sở dữ liệu SQLite. Cơ sở dữ
 
 Đơn vị tổ chức của giao diện là môn học và tài liệu. Môn học, kết quả luyện tập và kế hoạch học được ghi trong trạng thái theo tài khoản dưới dạng cặp khóa--giá trị; chúng chưa có bảng quan hệ riêng. Mỗi tác vụ tài liệu lưu \texttt{owner\_id} để xác định chủ sở hữu. Các thao tác đọc và xóa tài liệu kiểm tra quyền của người dùng trước khi truy cập dữ liệu. Do hai cơ sở dữ liệu tách biệt, quan hệ giữa tài khoản và tác vụ được kiểm soát ở tầng ứng dụng.
 
-Bộ xử lý trích xuất các vùng chữ theo trang để dịch và dàn trang. Dữ liệu vùng chữ với tọa độ và bản dịch chưa được lưu thành bảng \texttt{text\_regions}; hệ thống lưu PDF gốc, PDF kết quả trực tiếp trong bản ghi tác vụ. Nội dung dùng cho hỏi đáp và lịch sử hội thoại được lưu cùng thông tin tác vụ. Ghi chú và phần tô sáng được lưu riêng theo tác vụ, trang và vị trí trên trang. Tài nguyên công khai hiện chưa có bảng \texttt{shared\_resources} hoặc quan hệ kiểm duyệt độc lập trong cơ sở dữ liệu.
+Bộ xử lý dịch tài liệu trích xuất các vùng chữ theo trang để dịch và dàn trang. Dữ liệu vùng chữ với tọa độ và bản dịch chưa được lưu thành bảng \texttt{text\_regions}; hệ thống lưu PDF gốc, PDF kết quả trực tiếp trong bản ghi tác vụ. Nội dung dùng cho hỏi đáp và lịch sử hội thoại được lưu cùng thông tin tác vụ. Ghi chú và phần tô sáng được lưu riêng theo tác vụ, trang và vị trí trên trang. Tài nguyên chia sẻ được lưu trong bảng \texttt{shared\_resources} của cơ sở dữ liệu tài khoản, gồm chủ sở hữu, mã tác vụ nguồn, tiêu đề, danh mục, cặp ngôn ngữ, số trang, bản chụp PDF gốc và PDF dịch, trạng thái cùng thông báo kiểm duyệt. Bảng \texttt{resource\_reports} lưu báo cáo vi phạm, người báo cáo và trạng thái xử lý. Tài nguyên mới ở trạng thái \texttt{pending}; chỉ tài nguyên \texttt{approved} được công khai. Chủ sở hữu có thể thu hồi về \texttt{private}; quản trị viên có thể gỡ về \texttt{hidden}. Ghi chú, hội thoại và tài liệu khác không được chia sẻ. Liên kết tải PDF kiểm tra trạng thái chia sẻ ở mỗi yêu cầu.
 
 \begin{figure}[H]\centering
 	\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/CL01.png}
@@ -290,6 +290,8 @@ Bộ xử lý trích xuất các vùng chữ theo trang để dịch và dàn tr
 	\texttt{jobs} & PK \texttt{id}; \texttt{owner\_id} & \texttt{created\_at}, \texttt{details}, \texttt{original}, \texttt{original\_file}, \texttt{translated} & Chủ sở hữu bắt buộc; tệp gốc bắt buộc. \\ \hline
 	\texttt{notes} & PK \texttt{id}; FK \texttt{job\_id} & \texttt{owner\_id}, \texttt{text}, \texttt{note}, \texttt{kind}, \texttt{page}, \texttt{rects}, \texttt{created\_at} & Xóa tác vụ thì xóa ghi chú liên quan. \\ \hline
 	\texttt{note\_answers} & PK \texttt{id}; FK \texttt{job\_id} & \texttt{owner\_id}, \texttt{question}, \texttt{answer}, \texttt{created\_at} & Xóa tác vụ thì xóa câu trả lời liên quan. \\ \hline
+\texttt{shared\_resources} & PK \texttt{id}; FK \texttt{owner\_id} & \texttt{job\_id}, \texttt{title}, \texttt{category}, \texttt{status}, PDF gốc/dịch & Duy nhất theo chủ sở hữu và tác vụ; chỉ công khai khi được duyệt. \\ \hline
+\texttt{resource\_reports} & PK \texttt{id}; FK tài nguyên, người báo cáo & \texttt{reason}, \texttt{status}, \texttt{created\_at} & Báo cáo chỉ áp dụng cho tài nguyên công khai. \\ \hline
 \end{longtable}\endgroup
 
 \subsubsection{Biểu đồ lớp chi tiết}
@@ -300,7 +302,7 @@ Biểu đồ lớp chi tiết ở Hình~\ref{fig:5.8} thể hiện các thành p
 	\caption{Biểu đồ lớp chi tiết phân hệ dịch tài liệu}\label{fig:5.8}\end{figure}
 
 \subsubsection{Biểu đồ hoạt động}
-Bốn biểu đồ hoạt động lần lượt mô tả quá trình nhập và dịch tài liệu, hỏi đáp theo tài liệu, luyện tập và lập kế hoạch học. Luồng nhập tài liệu kiểm tra đầu vào trước khi tạo tác vụ; khi xử lý, hệ thống trích xuất hoặc nhận dạng chữ, dịch nội dung và dàn trang bản PDF. Luồng hỏi đáp sử dụng các đoạn văn bản đã trích xuất làm ngữ cảnh và lưu hội thoại. Kết quả luyện tập và kế hoạch học được lưu trong dữ liệu người dùng trên trình duyệt.
+Bốn biểu đồ hoạt động lần lượt mô tả quá trình nhập và dịch tài liệu, hỏi đáp theo tài liệu, luyện tập và lập kế hoạch học. Luồng nhập tài liệu kiểm tra đầu vào trước khi tạo tác vụ; khi xử lý, hệ thống trích xuất hoặc nhận dạng chữ, dịch nội dung và dàn trang bản PDF. Luồng hỏi đáp sử dụng các đoạn văn bản đã trích xuất làm ngữ cảnh và lưu hội thoại. Kết quả luyện tập và kế hoạch học được lưu theo tài khoản trong bảng \texttt{user\_state} trên máy chủ qua API \texttt{/api/state}. Trình duyệt giữ bản sao cục bộ theo tài khoản, ghi nhận thay đổi chờ đồng bộ khi mất kết nối và gửi lại khi tải trạng thái; dữ liệu không chỉ tồn tại trên trình duyệt.
 
 \begin{figure}[H]\centering
 	\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/AC01.png}
@@ -380,6 +382,11 @@ Giao diện Web trao đổi với máy chủ qua các API mang tiền tố \text
 	PUT, DELETE & \texttt{/api/state/\{key\}} & Lưu hoặc xóa một mục trạng thái học tập. & Người dùng \\ \hline
 	GET & \texttt{/api/admin/users} & Xem danh sách tài khoản. & Quản trị viên \\ \hline
 	PATCH & \texttt{/api/admin/users/\{user\_id\}} & Cập nhật trạng thái hoạt động của tài khoản. & Quản trị viên \\ \hline
+POST, GET & \texttt{/api/resources} & Gửi tài liệu hoàn tất để duyệt; xem tài nguyên công khai và tài nguyên của mình. & Chủ sở hữu / Khách \\ \hline
+GET, DELETE & \texttt{/api/resources/\{id\}} & Xem chi tiết hoặc thu hồi chia sẻ. & Theo trạng thái / Chủ sở hữu \\ \hline
+GET & \texttt{/api/resources/\{id\}/files/\{kind\}} & Tải PDF gốc hoặc dịch của tài nguyên được phép xem. & Theo trạng thái \\ \hline
+POST & \texttt{/api/resources/\{id\}/reports} & Báo cáo tài nguyên công khai. & Người dùng \\ \hline
+GET, PATCH & \texttt{/api/admin/resources}, \texttt{/api/admin/resources/\{id\}} & Xem hàng đợi và báo cáo; duyệt hoặc gỡ tài nguyên. & Quản trị viên \\ \hline
 \end{longtable}\endgroup
 
 Tài khoản được bảo vệ bằng mật khẩu băm PBKDF2-HMAC-SHA256 có muối. Sau khi đăng nhập, máy chủ tạo mã phiên ngẫu nhiên và gửi qua cookie \texttt{HttpOnly}, \texttt{SameSite=Lax}; cookie có thuộc tính \texttt{Secure} khi yêu cầu dùng HTTPS. Các API tài liệu kiểm tra chủ sở hữu trước khi trả dữ liệu, còn API quản trị yêu cầu vai trò quản trị viên. Tệp nhập được kiểm tra loại, dấu hiệu định dạng, dung lượng tối đa 10~MB và giới hạn 10 trang đối với PDF. Khóa truy cập dịch vụ AI được đọc từ cấu hình máy chủ và không trả về cho trình duyệt. Trạng thái học tập được lưu theo tài khoản; giao diện giữ bản sao cục bộ để tiếp tục sử dụng và đồng bộ với máy chủ.
@@ -406,7 +413,7 @@ Người học bắt đầu tại trang đăng nhập, sau đó vào bảng đi�
 	\caption{Không gian học tập của một môn học}\label{fig:5-subject}
 \end{figure}
 
-Hộp thoại nhập tài liệu cho phép chọn tệp, môn học và cặp ngôn ngữ trước khi tạo tác vụ. Màn hình xử lý hiển thị trạng thái tài liệu; khi tác vụ hoàn tất, trình đọc mở bản gốc và bản dịch cạnh nhau để người học đối chiếu theo trang. Trạng thái hoàn tất và hai trang PDF trong các ảnh sau được nạp từ dữ liệu minh họa, không phải kết quả của một lần dịch được thực hiện trong phiên chụp.
+Hộp thoại nhập tài liệu cho phép chọn tệp, môn học và cặp ngôn ngữ trước khi tạo tác vụ. Màn hình xử lý hiển thị trạng thái tài liệu; khi tác vụ hoàn tất, trình đọc mở bản gốc và bản dịch cạnh nhau để người học đối chiếu theo trang.
 
 \begin{figure}[H]\centering
 	\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/05-nhap-dich.png}
@@ -454,16 +461,19 @@ Sau khi đọc, người học có thể ghi chú và đánh dấu nội dung, h
 
 Các kiểm thử tự động đã được xây dựng cho API và bộ dàn trang tài liệu, bao gồm kiểm tra đầu vào, quyền truy cập và một số tình huống lỗi khi tạo PDF.
 
-\begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{|p{0.11\linewidth}|p{0.27\linewidth}|p{0.48\linewidth}|}
-	\caption{Các trường hợp kiểm tra chức năng cần báo cáo}\label{tab:5.17}\\
-	\hline
-	\textbf{Mã} & \textbf{Đầu vào} & \textbf{Kết quả cần kiểm tra} \\ \hline\endfirsthead
-	\textbf{Mã} & \textbf{Đầu vào} & \textbf{Kết quả cần kiểm tra} \\ \hline\endhead
-	TC-01 & Tệp trên 10 MB hoặc PDF trên 10 trang & Hệ thống từ chối và hiển thị thông báo phù hợp. \\ \hline
-	TC-02 & Tệp DOCX, PPTX hoặc TXT hợp lệ & Tài liệu được chuyển sang PDF và tạo tác vụ dịch. \\ \hline
-	TC-03 & Ngôn ngữ nguồn trùng ngôn ngữ đích & Hệ thống từ chối trước khi xử lý. \\ \hline
-	TC-04 & Tài liệu của người dùng khác & API từ chối truy cập tài liệu và ghi chú. \\ \hline
-	TC-05 & Vùng chữ không đủ chỗ cho bản dịch & Tác vụ báo lỗi, không xuất PDF thiếu nội dung. \\ \hline
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\begin{longtable}{|p{0.07\linewidth}|p{0.17\linewidth}|p{0.25\linewidth}|p{0.30\linewidth}|p{0.09\linewidth}|}
+\caption{Kết quả kiểm tra chức năng}\label{tab:5.17}\\
+\hline
+\textbf{Mã} & \textbf{Đầu vào} & \textbf{Kết quả mong đợi} & \textbf{Kết quả thực tế} & \textbf{Đánh giá} \\ \hline\endfirsthead
+\textbf{Mã} & \textbf{Đầu vào} & \textbf{Kết quả mong đợi} & \textbf{Kết quả thực tế} & \textbf{Đánh giá} \\ \hline\endhead
+TC-01 & Tệp trên 10 MB; PDF 11 trang & Từ chối trước khi tạo tác vụ. & API trả HTTP 413 cho tệp quá dung lượng; HTTP 400 cho PDF quá số trang. & Đạt \\ \hline
+TC-02 & DOCX, PPTX, TXT hợp lệ & Chuyển sang PDF và tạo tác vụ. & API trả HTTP 202; nội dung văn bản có trong PDF xem trước ở cả ba định dạng. Chưa gọi dịch thật. & Đạt \\ \hline
+TC-03 & Nguồn trùng đích & Từ chối cặp ngôn ngữ. & API trả HTTP 400. & Đạt \\ \hline
+TC-04 & Tài liệu của tài khoản khác & Từ chối đọc tài liệu và ghi chú. & API trả HTTP 404 cho tài khoản khác; HTTP 401 khi chưa đăng nhập. & Đạt \\ \hline
+TC-05 & Không thể chèn bản dịch & Báo lỗi, không xuất PDF thiếu nội dung. & Bộ dàn trang phát sinh lỗi khi mọi lần chèn thất bại; API chuyển tác vụ sang \texttt{failed}, không có PDF dịch. Lỗi được giả lập. & Đạt \\ \hline
+TC-06 & Chia sẻ, duyệt, báo cáo, gỡ và thu hồi & Chỉ chủ sở hữu được chia sẻ; chỉ tài nguyên đã duyệt được công khai. & Chưa hoàn tất bị từ chối; chờ duyệt chưa công khai; duyệt cho phép tải PDF; gỡ/thu hồi chặn tải. Ghi chú vẫn riêng tư; báo cáo được lưu và xử lý. & Đạt \\ \hline
+TC-07 & Văn bản tiếng Việt có dấu & Giữ dấu khi dàn trang PDF. & Trích xuất lại PDF thu được đúng ``Mạng nơ-ron: Khái niệm cơ bản''. Ảnh trình đọc được chụp lại với dữ liệu Unicode. & Đạt \\ \hline
+TC-08 & Trạng thái học tập của hai tài khoản & Lưu bền vững, không lẫn dữ liệu giữa tài khoản. & API đọc lại đúng trạng thái đã ghi; tài khoản khác không thấy dữ liệu này; xóa thành công. & Đạt \\ \hline
 \end{longtable}\endgroup
 
 \subsection{Kết luận phần triển khai}

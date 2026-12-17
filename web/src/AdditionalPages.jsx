@@ -104,12 +104,13 @@ function LoginPage() {
   return localizeTree(<div className="product-auth"><div className="product-auth-panel"><a className="product-auth-brand" href="/"><Icon name="auto_stories" /> StudySpace</a><div className="auth-language"><button type="button" onClick={() => setLanguage('EN')} aria-pressed={language === 'EN'}>EN</button><button type="button" onClick={() => setLanguage('VI')} aria-pressed={language === 'VI'}>VI</button></div><h1>Welcome back</h1><p>Sign in to continue your learning workspace.</p><form onSubmit={submit}><label>Email<input type="email" value={email} onChange={e => setEmail(e.target.value)} required placeholder="you@university.edu" /></label><label>Password<input type="password" value={password} onChange={e => setPassword(e.target.value)} required placeholder="Your password" /></label>{error && <p role="alert" className="product-error">{error}</p>}<Button>Sign in to workspace</Button></form><small>New to StudySpace? <a href="/register">Create an account</a></small></div><div className="product-auth-aside"><span>ACADEMIC WORKSPACE</span><h2>Translate. Understand. Practice. Progress.</h2><p>A focused space for private learning materials and document-grounded study.</p></div></div>, language)
 }
 
-const publicResources = [
-  { id: 'attention-guide', title: 'Attention Is All You Need — Bilingual Annotated Guide', category: 'Computer Science & AI', language: 'EN ↔ VI', pages: 15, description: 'A guided reading of attention, multi-head attention and Transformer architecture.' },
-  { id: 'general-theory', title: 'The General Theory of Employment, Interest and Money', category: 'Economics & Finance', language: 'EN', pages: 42, description: 'Selected chapters on aggregate demand and employment.' },
-  { id: 'cnn-guide', title: 'Convolutional Neural Networks for Visual Recognition', category: 'Computer Science & AI', language: 'EN', pages: 31, description: 'An overview of convolution, pooling and visual feature extraction.' },
-  { id: 'judicial-review', title: 'Constitutional Law: Judicial Review', category: 'Constitutional Law', language: 'EN', pages: 24, description: 'Case-based study notes about separation of powers.' },
-]
+async function resourceRequest(url, options = {}) {
+  const response = await fetch(url, options)
+  if (response.status === 204) return null
+  const data = await response.json()
+  if (!response.ok) throw new Error(data.detail || 'Resource request failed.')
+  return data
+}
 
 function ResourcesPage({ savedOnly = false }) {
   const [search, setSearch] = useState('')
@@ -117,12 +118,29 @@ function ResourcesPage({ savedOnly = false }) {
   const [bookmarks, setBookmarks] = useStored('ss-bookmarks', [])
   const [sharing, setSharing] = useState(false)
   const [shareTitle, setShareTitle] = useState('')
+  const [shareCategory, setShareCategory] = useState('Computer Science & AI')
+  const [jobId, setJobId] = useState('')
   const [notice, setNotice] = useState('')
-  const [shared, setShared] = useStored('ss-public-shares', [])
-  const all = [...publicResources, ...shared.filter(r => r.public || savedOnly)]
-  const shown = all.filter(r => (!savedOnly || bookmarks.includes(r.id) || r.id.startsWith('share-')) && (category === 'All fields' || r.category === category) && `${r.title} ${r.description}`.toLowerCase().includes(search.toLowerCase()))
-  function publish() { if (!shareTitle.trim()) return; const item = { id: `share-${Date.now()}`, title: shareTitle.trim(), category: 'Computer Science & AI', language: 'EN ↔ VI', pages: 1, description: 'Shared explicitly by this demo user.', public: true }; setShared([item, ...shared]); setShareTitle(''); setSharing(false); setNotice('Resource published to the public demo library.') }
-  return <Shell title={savedOnly ? 'Saved Resources' : 'Public Learning Resources'} eyebrow="DISCOVER / PUBLIC LIBRARY"><div className="subject-toolbar"><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search resources…" aria-label="Search resources" /><div><select value={category} onChange={e => setCategory(e.target.value)}><option>All fields</option><option>Computer Science & AI</option><option>Economics & Finance</option><option>Constitutional Law</option></select><Button onClick={() => setSharing(true)}>Share a resource</Button></div></div><p className="product-muted">Personal documents are private by default. Only resources explicitly shared by their owners appear here.</p>{notice && <p role="status" className="product-success">{notice}</p>}<div className="resource-grid">{shown.map(r => <article className="resource-tile" key={r.id}><span className="product-tag">{r.category}</span><h2>{r.title}</h2><p>{r.description}</p><div>{r.language} · {r.pages} pages</div><div className="product-actions"><Button href={`/resources/detail?id=${r.id}`} secondary>Preview</Button><Button secondary onClick={() => setBookmarks(bookmarks.includes(r.id) ? bookmarks.filter(x => x !== r.id) : [...bookmarks, r.id])}>{bookmarks.includes(r.id) ? 'Saved' : 'Bookmark'}</Button></div></article>)}</div>{!shown.length && <Card title="No matching resources"><p>Try another search or category.</p></Card>}{sharing && <div className="product-modal-backdrop"><div className="product-modal subject-modal"><h2>Share a resource</h2><p>Sharing is opt-in. Your private documents are not published automatically.</p><label>Public title<input value={shareTitle} onChange={e => setShareTitle(e.target.value)} placeholder="Resource title" /></label><div className="product-actions"><Button secondary onClick={() => setSharing(false)}>Cancel</Button><Button onClick={publish}>Publish publicly</Button></div></div></div>}</Shell>
+  const [error, setError] = useState('')
+  const [shared, setShared] = useState([])
+  const documents = readStore('ss-documents', []).filter(item => item.status === 'complete')
+  useEffect(() => { resourceRequest('/api/resources').then(setShared).catch(cause => setError(cause.message)) }, [])
+  const shown = shared.filter(r => (!savedOnly || bookmarks.includes(r.id)) && (category === 'All fields' || r.category === category) && r.title.toLowerCase().includes(search.toLowerCase()))
+  async function publish() {
+    try {
+      const item = await resourceRequest('/api/resources', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ job_id: jobId, title: shareTitle, category: shareCategory }) })
+      setShared(previous => [item, ...previous.filter(r => r.id !== item.id)])
+      setSharing(false); setShareTitle(''); setNotice('Resource submitted for administrator review.'); setError('')
+    } catch (cause) { setError(cause.message) }
+  }
+  return <Shell title={savedOnly ? 'Saved Resources' : 'Public Learning Resources'} eyebrow="DISCOVER / PUBLIC LIBRARY">
+    <div className="subject-toolbar"><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search resources…" /><div><select value={category} onChange={e => setCategory(e.target.value)}><option>All fields</option>{[...new Set(shared.map(r => r.category))].map(c => <option key={c}>{c}</option>)}</select><Button onClick={() => setSharing(true)}>Share a resource</Button></div></div>
+    <p className="product-muted">Personal documents are private by default. Shared documents become public only after administrator approval.</p>
+    {notice && <p role="status" className="product-success">{notice}</p>}{error && <p role="alert" className="product-error">{error}</p>}
+    <div className="resource-grid">{shown.map(r => <article className="resource-tile" key={r.id}><span className="product-tag">{r.category} · {r.status}</span><h2>{r.title}</h2><p>{r.moderation_note}</p><div>{r.language} · {r.pages} pages</div><div className="product-actions"><Button href={`/resources/detail?id=${r.id}`} secondary>Preview</Button><Button secondary onClick={() => setBookmarks(bookmarks.includes(r.id) ? bookmarks.filter(x => x !== r.id) : [...bookmarks, r.id])}>{bookmarks.includes(r.id) ? 'Saved' : 'Bookmark'}</Button></div></article>)}</div>
+    {!shown.length && <Card title="No matching resources"><p>Try another search or share a completed document.</p></Card>}
+    {sharing && <div className="product-modal-backdrop"><div className="product-modal subject-modal"><h2>Share a resource</h2><p>The original and translated PDF will be public after approval. Notes, conversations and other documents remain private.</p><label>Document<select aria-label="Document" value={jobId} onChange={e => setJobId(e.target.value)}><option value="">Select a completed document</option>{documents.map(d => <option key={d.id} value={d.id}>{d.filename || d.name}</option>)}</select></label><label>Public title<input value={shareTitle} onChange={e => setShareTitle(e.target.value)} /></label><label>Category<input value={shareCategory} onChange={e => setShareCategory(e.target.value)} /></label><div className="product-actions"><Button secondary onClick={() => setSharing(false)}>Cancel</Button><Button onClick={publish} disabled={!jobId || !shareTitle.trim() || !shareCategory.trim()}>Submit for review</Button></div></div></div>}
+  </Shell>
 }
 
 function PracticeLibraryPage() {
@@ -261,17 +279,22 @@ function PlannerConfigPage() {
 }
 
 function ResourceDetailPage() {
-  const [bookmarks, setBookmarks] = useStored('ss-bookmarks', [])
-  const [reported, setReported] = useState(false)
-  const [sharedResources, setSharedResources] = useStored('ss-public-shares', [])
-  const id = new URLSearchParams(location.search).get('id') || 'attention-guide'
-  const resource = [...publicResources, ...sharedResources].find(r => r.id === id) || publicResources[0]
-  const owned = id.startsWith('share-')
-  const shared = owned ? resource.public : true
-  const marked = bookmarks.includes(id)
-  function report() { const existing = readStore('ss-admin-reports', []); userStorage.setItem('ss-admin-reports', JSON.stringify([{ title: resource.title, reason: 'User report', status: 'Pending' }, ...existing])); setReported(true) }
-  function toggleSharing() { if (owned) setSharedResources(sharedResources.map(r => r.id === id ? { ...r, public: !r.public } : r)) }
-  return <Shell title="Resource Detail" eyebrow="PUBLIC LEARNING RESOURCES"><div className="product-two"><Card title={resource.title}><div className="product-meta"><span className="product-tag">{resource.category}</span><span>{resource.language}</span><span>{resource.pages} pages</span><span>{owned ? 'Shared by you' : 'Shared by StudySpace Community'}</span></div><p>{resource.description} Preview source material before adding it to a private workspace.</p><div className="product-preview"><Icon name="article" /><strong>Resource preview</strong><p>{resource.title}</p><p>{resource.description}</p></div><div className="product-actions"><Button href="/reader">Open preview</Button><Button secondary onClick={() => setBookmarks(marked ? bookmarks.filter(x => x !== id) : [...bookmarks, id])}>{marked ? 'Remove bookmark' : 'Bookmark'}</Button><Button secondary onClick={report}>Report</Button></div>{reported && <p role="status" className="product-success">Report recorded for moderation review.</p>}</Card><Card title="Sharing and permissions"><p>Your own documents remain private unless you explicitly share a resource.</p><div className="product-permission"><Icon name={shared ? 'public' : 'lock'} /><div><strong>{shared ? 'Public sharing enabled' : 'Private'}</strong><span>{shared ? 'Others can discover this resource.' : 'Only you can access this resource.'}</span></div></div>{owned ? <Button secondary onClick={toggleSharing}>{shared ? 'Make private' : 'Share publicly'}</Button> : <p className="product-muted">Sharing permissions can only be changed by the resource owner.</p>}</Card></div></Shell>
+  const id = new URLSearchParams(location.search).get('id')
+  const [resource, setResource] = useState(null)
+  const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
+  const [reason, setReason] = useState('')
+  const userId = Number(sessionStorage.getItem('studyspace-user-id'))
+  useEffect(() => { resourceRequest(`/api/resources/${id}`).then(setResource).catch(cause => setError(cause.message)) }, [id])
+  async function withdraw() {
+    try { await resourceRequest(`/api/resources/${id}`, { method: 'DELETE' }); setResource({ ...resource, status: 'private' }); setNotice('Resource withdrawn from the public library.') }
+    catch (cause) { setError(cause.message) }
+  }
+  async function report() {
+    try { await resourceRequest(`/api/resources/${id}/reports`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ reason }) }); setNotice('Report recorded for moderation review.'); setReason('') }
+    catch (cause) { setError(cause.message) }
+  }
+  return <Shell title="Resource Detail" eyebrow="PUBLIC LEARNING RESOURCES">{error && <p role="alert" className="product-error">{error}</p>}{notice && <p role="status">{notice}</p>}{resource && <div className="product-two"><Card title={resource.title}><p>{resource.category} · {resource.language} · {resource.pages} pages</p><div className="product-actions"><Button href={`/api/resources/${id}/files/original`} secondary>Original PDF</Button><Button href={`/api/resources/${id}/files/translated`}>Translated PDF</Button></div></Card><Card title="Sharing and permissions"><p>Status: {resource.status}</p><p>{resource.moderation_note}</p>{resource.owner_id === userId && resource.status !== 'private' && <Button secondary onClick={withdraw}>Make private</Button>}{resource.status === 'approved' && <><label>Report reason<textarea value={reason} onChange={e => setReason(e.target.value)} maxLength={1000} /></label><Button secondary disabled={!reason.trim()} onClick={report}>Report</Button></>}</Card></div>}</Shell>
 }
 
 function SettingsPage() {
@@ -334,7 +357,12 @@ function NotesPage() {
 function AdminPage({ section = "overview" }) {
   const [users, setUsers] = useState([])
   const [error, setError] = useState('')
-  const [reports, setReports] = useStored('ss-admin-reports', [{ title: 'Attention Is All You Need — Bilingual Guide', reason: 'Citation quality review', status: 'Pending' }])
+  const [reports, setReports] = useState([])
+  const [moderation, setModeration] = useState([])
+  useEffect(() => { resourceRequest('/api/admin/resources').then(data => { setModeration(data.resources); setReports(data.reports) }).catch(cause => setError(cause.message)) }, [])
+  async function moderate(id, status) {
+    try { const updated = await resourceRequest(`/api/admin/resources/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status, note: status === 'hidden' ? 'Removed by administrator after moderation.' : 'Approved by administrator.' }) }); setModeration(items => items.map(item => item.id === id ? updated : item)); const data = await resourceRequest('/api/admin/resources'); setReports(data.reports) } catch (cause) { setError(cause.message) }
+  }
   const [confirm, setConfirm] = useState(null)
   useEffect(() => { fetch('/api/admin/users').then(response => response.ok ? response.json() : Promise.reject(new Error('Cannot load users.'))).then(setUsers).catch(cause => setError(cause.message)) }, [])
   async function suspend(i) {
@@ -346,7 +374,7 @@ function AdminPage({ section = "overview" }) {
       setConfirm(null)
     } catch (cause) { setError(cause.message) }
   }
-  const pending = reports.filter(report => report.status === 'Pending').length
+  const pending = moderation.filter(resource => resource.status === 'pending').length
   const title = section === 'users' ? 'Users' : section === 'moderation' ? 'Moderation' : 'Administrator Dashboard'
   return <Shell admin title={title} eyebrow="ADMIN WORKSPACE">
     {section === 'overview' && <>
@@ -357,7 +385,7 @@ function AdminPage({ section = "overview" }) {
       </div>
     </>}
     {section === 'users' && <Card title="User management"><div className="product-table-wrap"><table><thead><tr><th>User</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody>{users.map((user, index) => <tr key={user.email}><td><strong>{user.name}</strong><small>{user.email}</small></td><td>{user.role}</td><td>{user.active ? 'Active' : 'Suspended'}</td><td>{user.role !== 'admin' && <button onClick={() => setConfirm(index)}>{user.active ? 'Suspend' : 'Restore'}</button>}</td></tr>)}</tbody></table></div></Card>}
-    {section === 'moderation' && <Card title="Public resource moderation">{reports.length ? reports.map((report, index) => <div className="product-report" key={`${report.title}-${index}`}><strong>{report.title}</strong><span>{report.reason} · {report.status}</span>{report.status === 'Pending' && <div className="product-actions"><Button secondary onClick={() => setReports(reports.map((item, position) => position === index ? { ...item, status: 'Approved' } : item))}>Approve</Button><Button secondary onClick={() => setReports(reports.map((item, position) => position === index ? { ...item, status: 'Hidden' } : item))}>Hide resource</Button></div>}</div>) : <p>No reports to review.</p>}</Card>}
+    {section === 'moderation' && <Card title="Public resource moderation">{moderation.map(resource => <div className="product-report" key={resource.id}><a href={`/resources/detail?id=${resource.id}`}>{resource.title}</a><span>{resource.status}</span>{reports.filter(report => report.resource_id === resource.id).map(report => <p key={report.id}>{report.reason} · {report.status}</p>)}{resource.status !== 'private' && <div className="product-actions"><Button secondary onClick={() => moderate(resource.id, 'approved')}>Approve</Button><Button secondary onClick={() => moderate(resource.id, 'hidden')}>Hide resource</Button></div>}</div>)}{!moderation.length && <p>No resources to review.</p>}</Card>}
     {error && <p className="product-error" role="alert">{error}</p>}
     {section === 'users' && confirm !== null && <div className="product-modal-backdrop"><div className="product-modal"><h2>Confirm account change</h2><p>{users[confirm].active ? 'Suspend' : 'Restore'} {users[confirm].name}?</p><div className="product-actions"><Button secondary onClick={() => setConfirm(null)}>Cancel</Button><Button onClick={() => suspend(confirm)}>Confirm</Button></div></div></div>}
   </Shell>

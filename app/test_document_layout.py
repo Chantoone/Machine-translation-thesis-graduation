@@ -1,6 +1,7 @@
 """Regression checks for selectable-text PDFs with embedded images and tables."""
 
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import pymupdf
@@ -29,6 +30,24 @@ class TextBoxFitTests(unittest.TestCase):
                  for line in block["lines"] for span in line["spans"]]
         document.close()
         return spans
+
+    def test_unplaceable_translation_raises_error(self):
+        with pymupdf.open() as document:
+            page = document.new_page(width=220, height=120)
+            region = Region(pymupdf.Rect(20, 20, 70, 38), 'source',
+                            [pymupdf.Rect(20, 20, 70, 38)], 12, (0, 0, 0), (1, 1, 1), 100)
+            with patch.object(pymupdf.Page, 'insert_htmlbox', return_value=(-1, 0)):
+                with self.assertRaisesRegex(ValueError, 'vùng chữ quá nhỏ'):
+                    render_regions(page, [region], ['Bản dịch tiếng Việt'])
+
+    def test_vietnamese_diacritics_survive_rendering(self):
+        with pymupdf.open() as document:
+            page = document.new_page(width=400, height=160)
+            box = pymupdf.Rect(20, 20, 380, 120)
+            region = Region(box, 'Neural networks', [box], 12, (0, 0, 0), (1, 1, 1), 100)
+            text = 'Mạng nơ-ron: Khái niệm cơ bản'
+            render_regions(page, [region], [text])
+            self.assertIn(text, page.get_text())
 
     def test_wraps_inside_original_box_when_it_fits(self):
         spans = self.render((20, 20, 110, 65))

@@ -27,6 +27,7 @@ from engine import (
     cached_summary, cached_ocr, get_client, populate_pages,
 )
 import job_store
+import resources
 from import_formats import convert_to_pdf
 from auth import (SESSION_SECONDS, admin_user, authenticate, create_session, create_user,
                   current_user, end_session, initialize, list_users, set_user_active,
@@ -134,6 +135,76 @@ def _owned_job(job_id: str, user: dict) -> dict:
 
 def _public(job: dict) -> dict:
     return {key: job.get(key) for key in ("id", "filename", "status", "stage", "summary", "error", "page_count", "source", "target")}
+
+
+class ShareRequest(BaseModel):
+    job_id: str
+    title: str = Field(min_length=1, max_length=200)
+    category: str = Field(min_length=1, max_length=100)
+
+
+class ModerationRequest(BaseModel):
+    status: str
+    note: str = Field(default='', max_length=1000)
+
+
+class ReportRequest(BaseModel):
+    reason: str = Field(min_length=1, max_length=1000)
+
+
+def optional_user(request: Request):
+    if not request.cookies.get('studyspace_session'):
+        return None
+    return current_user(request)
+
+
+@app.get('/api/resources')
+def public_resources(user=Depends(optional_user)):
+    return resources.listing(user)
+
+
+@app.post('/api/resources', status_code=201)
+def share_resource(payload: ShareRequest, user=Depends(current_user)):
+    if not payload.title.strip() or not payload.category.strip():
+        raise HTTPException(400, 'Title and category are required.')
+    with _lock:
+        return resources.share(_owned_job(payload.job_id, user), user, payload.title, payload.category)
+
+
+@app.get('/api/resources/{resource_id}')
+def resource_detail(resource_id: str, user=Depends(optional_user)):
+    return resources.metadata(resources.get(resource_id, user))
+
+
+@app.get('/api/resources/{resource_id}/files/{kind}')
+def resource_file(resource_id: str, kind: str, user=Depends(optional_user)):
+    if kind not in ('original', 'translated'):
+        raise HTTPException(404, 'File not found.')
+    row = resources.get(resource_id, user)
+    return Response(row[kind], media_type='application/pdf')
+
+
+@app.delete('/api/resources/{resource_id}', status_code=204)
+def withdraw_resource(resource_id: str, user=Depends(current_user)):
+    resources.change_status(resource_id, user, 'private')
+    return Response(status_code=204)
+
+
+@app.post('/api/resources/{resource_id}/reports', status_code=201)
+def report_resource(resource_id: str, payload: ReportRequest, user=Depends(current_user)):
+    if not payload.reason.strip():
+        raise HTTPException(400, 'Report reason is required.')
+    return resources.report(resource_id, user, payload.reason)
+
+
+@app.get('/api/admin/resources')
+def moderation_resources(user=Depends(admin_user)):
+    return {'resources': resources.listing(user, moderation=True), 'reports': resources.reports()}
+
+
+@app.patch('/api/admin/resources/{resource_id}')
+def moderate_resource(resource_id: str, payload: ModerationRequest, user=Depends(admin_user)):
+    return resources.change_status(resource_id, user, payload.status, payload.note)
 
 
 def _set(job_id: str, **values) -> None:

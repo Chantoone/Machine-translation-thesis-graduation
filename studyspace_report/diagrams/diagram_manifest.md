@@ -1,5 +1,9 @@
 # Diagram manifest
 
+Cập nhật 17/12/2026: các ảnh `export/CL01.png`, `export/ER01.png` và `export/DP01.png` trong `chapters/chapter5.tex` đã được xuất lại từ nguồn SVG tương ứng trong `source/` và kiểm tra trực quan. Nguồn PlantUML của ba sơ đồ cũng đã được cập nhật; các tệp Visual Paradigm `.vpp` chưa được đồng bộ trong lần sửa này. CL01/ER01 phản ánh SQLite cùng bảng chia sẻ và báo cáo; DP01 phân biệt MPP/MPRS theo thiết kế với đường gọi dịch vụ của demo.
+
+Phần dưới là biên bản tạo nguồn ban đầu, không phản ánh trạng thái xuất ảnh hiện tại.
+
 **Kết luận về Visual Paradigm:** không tạo được `StudySpace_UML.vpp`. Máy thực hiện không cài Visual Paradigm (không có trong `/Applications`), không có Java Runtime, PlantUML hay Graphviz. Không tạo tệp `.vpp` giả. Số sơ đồ chỉnh sửa được trong Visual Paradigm: **0**. Mọi sơ đồ dưới đây là **nguồn PlantUML (văn bản, chỉnh sửa được)**, **chưa render** và **chưa kiểm tra cú pháp bằng PlantUML** (không có công cụ). Thư mục `export/` rỗng.
 
 | ID | Loại | Caption trong báo cáo | Nguồn | Ảnh | Trạng thái | Bước thủ công còn lại |

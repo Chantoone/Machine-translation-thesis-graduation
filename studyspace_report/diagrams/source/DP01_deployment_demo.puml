@@ -1,20 +1,19 @@
 @startuml DP01
-skinparam monochrome true
-skinparam shadowing false
-skinparam defaultFontName Arial
-title DP01 – Triển khai bản demo hiện có (đã xác minh từ app/README.md và app/main.py)
-node "Máy người dùng" {
-  node "Trình duyệt" as B
+skinparam defaultFontName DejaVu Sans
+node "Thiết bị người học" { artifact "Trình duyệt Web" as B }
+node "Máy chủ StudySpace\n4 CPU logic; RAM 15 GiB; GPU RTX A1000" {
+  artifact "FastAPI + React build" as A
+  artifact "Bộ xử lý dịch tài liệu\n(MPP, MPRS — thiết kế)" as M
+  artifact "Tesseract OCR" as T
+  database "SQLite: tài khoản, trạng thái,\ntài nguyên chia sẻ, kiểm duyệt" as D
+  database "SQLite: tác vụ, ghi chú" as J
 }
-node "Máy chạy thử cục bộ\n(cấu hình: [CẦN BỔ SUNG])" as H {
-  node "Tiến trình Python\n(python main.py)" as P {
-    artifact "app/main.py\n(Gradio)" as M
-    artifact "app/document_layout.py" as L
-  }
-  node "Tesseract OCR" as T
-}
-cloud "Dịch vụ dịch (API tương thích Anthropic)\nCLAUDE_BASE_URL / CLAUDE_MODEL" as API
-B --> P : HTTP localhost
-P --> T : gọi cục bộ (pytesseract)
-P --> API : HTTPS
+cloud "Dịch vụ AI bên ngoài\nDịch qua API trong bản demo;\nhỏi đáp và sinh câu hỏi" as AI
+B --> A
+A --> M
+M --> T
+M --> AI
+A --> AI
+A --> D
+A --> J
 @enduml

@@ -20,31 +20,33 @@ StudySpace là hệ thống web hỗ trợ sinh viên học với tài liệu ng
 Hệ thống theo mô hình Client–Server: trình duyệt chạy ứng dụng ReactJS và giao tiếp với máy chủ FastAPI qua HTTP. Máy chủ xử lý và dịch tài liệu, đồng thời lưu tài khoản, trạng thái học tập cùng tác vụ tài liệu trong SQLite.
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{|>{\raggedright\arraybackslash}p{0.20\linewidth}|>{\raggedright\arraybackslash}p{0.28\linewidth}|>{\raggedright\arraybackslash}p{0.46\linewidth}|}
-\caption{Công nghệ sử dụng}\label{tab:5.1}\\
-\hline
-\textbf{Thành phần} & \textbf{Công nghệ} & \textbf{Vai trò} \\ \hline\endfirsthead
-\textbf{Thành phần} & \textbf{Công nghệ} & \textbf{Vai trò} \\ \hline\endhead
-Giao diện Web & ReactJS, PDF.js & Hiển thị bảng điều khiển, trình đọc đối chiếu, trợ lý AI, luyện tập và lịch học \\ \hline
-Máy chủ API & FastAPI (Python) & Cung cấp API, kiểm tra quyền và quản lý tác vụ tài liệu \\ \hline
-Cơ sở dữ liệu & SQLite & Lưu tài khoản, trạng thái học tập, tác vụ tài liệu, ghi chú và hội thoại theo tài liệu \\ \hline
-Trích xuất chữ & PyMuPDF, Pillow & Đọc khối chữ và tọa độ, dựng ảnh trang, xử lý ảnh \\ \hline
-OCR & Tesseract qua pytesseract & Nhận dạng chữ từ ảnh và trang scan \\ \hline
-Dịch máy & MPP và MPRS & Dịch các vùng văn bản đa ngôn ngữ trước khi đưa vào bố cục tài liệu \\ \hline
+	
+	\hline
+	\textbf{Thành phần} & \textbf{Công nghệ} & \textbf{Vai trò} \\ \hline\endfirsthead
+	\textbf{Thành phần} & \textbf{Công nghệ} & \textbf{Vai trò} \\ \hline\endhead
+	Giao diện Web & ReactJS, PDF.js & Hiển thị bảng điều khiển, trình đọc đối chiếu, trợ lý AI, luyện tập và lịch học \\ \hline
+	Máy chủ API & FastAPI (Python) & Cung cấp API, kiểm tra quyền và quản lý tác vụ tài liệu \\ \hline
+	Cơ sở dữ liệu & SQLite & Lưu tài khoản, trạng thái học tập, tác vụ tài liệu, ghi chú và hội thoại theo tài liệu \\ \hline
+	Trích xuất chữ & PyMuPDF, Pillow & Đọc khối chữ và tọa độ, dựng ảnh trang, xử lý ảnh \\ \hline
+	OCR & Tesseract qua pytesseract & Nhận dạng chữ từ ảnh và trang scan \\ \hline
+	Dịch máy & MPP và MPRS & Dịch các vùng văn bản đa ngôn ngữ trước khi đưa vào bố cục tài liệu \\ \hline
+	\caption{Công nghệ sử dụng}\label{tab:5.1}\\
 \end{longtable}\endgroup
 \textbf{Lý do lựa chọn.} React đáp ứng giao diện nhiều khung của trình đọc đối chiếu; FastAPI kết nối trực tiếp với các thành phần xử lý tài liệu viết bằng Python. SQLite phù hợp với bản triển khai quy mô nhỏ, trong đó tài khoản và tác vụ tài liệu được lưu bền vững trên cùng máy chủ.
 
 
 \subsubsection{Tài nguyên hệ thống}
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{|>{\raggedright\arraybackslash}p{0.383\linewidth}|>{\raggedright\arraybackslash}p{0.577\linewidth}|}
-\caption{Tài nguyên hệ thống}\label{tab:5.2}\\
-\hline
-\textbf{Hạng mục} & \textbf{Giá trị} \\ \hline\endfirsthead
-\textbf{Hạng mục} & \textbf{Giá trị} \\ \hline\endhead
-Máy chủ thử nghiệm & Dell PowerEdge T160; Intel Xeon 6315P, 4 CPU logic; RAM 15\,GiB \\ \hline
-Hệ điều hành & Ubuntu 22.04.5 LTS, nhân Linux 5.15.0-204-generic \\ \hline
-Môi trường chạy & Python 3.10.12; Node.js 22.23.3; Tesseract 4.1.1 \\ \hline
-Thư viện chính & FastAPI 0.162.5; React 19.3.1; PDF.js 4.10.38; SQLite 3.37.2 \\ \hline
-Ổ lưu trữ & Phân vùng dự án có dung lượng 1,8\,TB \\ \hline
+	
+	\hline
+	\textbf{Hạng mục} & \textbf{Giá trị} \\ \hline\endfirsthead
+	\textbf{Hạng mục} & \textbf{Giá trị} \\ \hline\endhead
+	Máy chủ thử nghiệm & Dell PowerEdge T160; Intel Xeon 6315P, 4 CPU logic; RAM 15\,GiB \\ \hline
+	Hệ điều hành & Ubuntu 22.04.5 LTS, nhân Linux 5.15.0-204-generic \\ \hline
+	Môi trường chạy & Python 3.10.12; Node.js 22.23.3; Tesseract 4.1.1 \\ \hline
+	Thư viện chính & FastAPI 0.162.5; React 19.3.1; PDF.js 4.10.38; SQLite 3.37.2 \\ \hline
+	Ổ lưu trữ & Phân vùng dự án có dung lượng 1,8\,TB \\ \hline
+	\caption{Tài nguyên hệ thống}\label{tab:5.2}\\
 \end{longtable}\endgroup
 
 \subsection{Phân tích yêu cầu hệ thống}
@@ -63,47 +65,51 @@ Thư viện chính & FastAPI 0.162.5; React 19.3.1; PDF.js 4.10.38; SQLite 3.37.
 
 \subsubsection{Yêu cầu chức năng và phi chức năng}
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{|>{\raggedright\arraybackslash}p{0.10\linewidth}|>{\raggedright\arraybackslash}p{0.72\linewidth}|>{\raggedright\arraybackslash}p{0.12\linewidth}|}
+
+	\hline
+	\textbf{Mã} & \textbf{Mô tả} & \textbf{Actor} \\ \hline\endfirsthead
+	\textbf{Mã} & \textbf{Mô tả} & \textbf{Actor} \\ \hline\endhead
+	FR-01 & Đăng ký, đăng nhập và cài đặt tài khoản & K, NH \\ \hline
+	FR-02 & Tạo, tìm kiếm, lưu trữ và khôi phục môn học; tổ chức tài liệu theo môn & NH \\ \hline
+	FR-03 & Tải lên tài liệu PDF và ảnh/scan & NH \\ \hline
+	FR-04 & Tải lên DOCX, PPTX và TXT UTF-8 & NH \\ \hline
+	FR-05 & Chọn ngôn ngữ nguồn/đích; chặn nguồn trùng đích & NH \\ \hline
+	FR-06 & Kiểm tra tệp: định dạng, dung lượng, số trang & NH \\ \hline
+	FR-07 & Trích xuất chữ trực tiếp từ PDF; OCR cho trang thiếu lớp chữ và ảnh & NH \\ \hline
+	FR-08 & Dịch theo vùng, kiểm tra đủ mã vùng trước khi ghép & NH \\ \hline
+	FR-09 & Dàn trang bản dịch gần vị trí gốc; báo lỗi nếu không thể chèn & NH \\ \hline
+	FR-10 & Hiển thị trạng thái tác vụ dịch nền & NH \\ \hline
+	FR-11 & Xem bản gốc và bản dịch; chọn trang, zoom, cuộn đồng bộ & NH \\ \hline
+	FR-12 & Tải PDF bản dịch & NH \\ \hline
+	FR-13 & Lưu tác vụ dịch và kết quả để đọc lại sau khi khởi động máy chủ & NH \\ \hline
+	FR-14 & Chọn đoạn, ghi chú, tô sáng và hỏi AI & NH \\ \hline
+	FR-15 & Hỏi đáp AI theo tài liệu hoặc môn học & NH \\ \hline
+	FR-16 & Tóm tắt tài liệu, lưu lịch sử hội thoại & NH \\ \hline
+	FR-17 & Sinh câu hỏi từ tài liệu theo số lượng, độ khó và loại câu & NH \\ \hline
+	FR-18 & Làm bài và chấm theo đáp án hoặc từ khóa & NH \\ \hline
+	FR-19 & Xem điểm, lịch sử luyện tập và nội dung cần ôn & NH \\ \hline
+	FR-20 & Tạo lịch học từ ngày thi và thời gian khả dụng, theo dõi phiên học & NH \\ \hline
+	FR-21 & Khám phá và tương tác với tài nguyên công khai & NH, K \\ \hline
+	FR-22 & Quản lý tài khoản người dùng & QT \\ \hline
 \caption{Yêu cầu chức năng (NH = Người học, QT = Quản trị viên, K = Khách)}\label{tab:5.3}\\
-\hline
-\textbf{Mã} & \textbf{Mô tả} & \textbf{Actor} \\ \hline\endfirsthead
-\textbf{Mã} & \textbf{Mô tả} & \textbf{Actor} \\ \hline\endhead
-FR-01 & Đăng ký, đăng nhập và cài đặt tài khoản & K, NH \\ \hline
-FR-02 & Tạo, tìm kiếm, lưu trữ và khôi phục môn học; tổ chức tài liệu theo môn & NH \\ \hline
-FR-03 & Tải lên tài liệu PDF và ảnh/scan & NH \\ \hline
-FR-04 & Tải lên DOCX, PPTX và TXT UTF-8 & NH \\ \hline
-FR-05 & Chọn ngôn ngữ nguồn/đích; chặn nguồn trùng đích & NH \\ \hline
-FR-06 & Kiểm tra tệp: định dạng, dung lượng, số trang & NH \\ \hline
-FR-07 & Trích xuất chữ trực tiếp từ PDF; OCR cho trang thiếu lớp chữ và ảnh & NH \\ \hline
-FR-08 & Dịch theo vùng, kiểm tra đủ mã vùng trước khi ghép & NH \\ \hline
-FR-09 & Dàn trang bản dịch gần vị trí gốc; báo lỗi nếu không thể chèn & NH \\ \hline
-FR-10 & Hiển thị trạng thái tác vụ dịch nền & NH \\ \hline
-FR-11 & Xem bản gốc và bản dịch; chọn trang, zoom, cuộn đồng bộ & NH \\ \hline
-FR-12 & Tải PDF bản dịch & NH \\ \hline
-FR-13 & Lưu tác vụ dịch và kết quả để đọc lại sau khi khởi động máy chủ & NH \\ \hline
-FR-14 & Chọn đoạn, ghi chú, tô sáng và hỏi AI & NH \\ \hline
-FR-15 & Hỏi đáp AI theo tài liệu hoặc môn học & NH \\ \hline
-FR-16 & Tóm tắt tài liệu, lưu lịch sử hội thoại & NH \\ \hline
-FR-17 & Sinh câu hỏi từ tài liệu theo số lượng, độ khó và loại câu & NH \\ \hline
-FR-18 & Làm bài và chấm theo đáp án hoặc từ khóa & NH \\ \hline
-FR-19 & Xem điểm, lịch sử luyện tập và nội dung cần ôn & NH \\ \hline
-FR-20 & Tạo lịch học từ ngày thi và thời gian khả dụng, theo dõi phiên học & NH \\ \hline
-FR-21 & Khám phá và tương tác với tài nguyên công khai & NH, K \\ \hline
-FR-22 & Quản lý tài khoản người dùng & QT \\ \hline
-\end{longtable}\endgroup
+\end{longtable}
+
+\endgroup
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{|>{\raggedright\arraybackslash}p{0.10\linewidth}|>{\raggedright\arraybackslash}p{0.83\linewidth}|}
-\caption{Yêu cầu phi chức năng}\label{tab:5.4}\\
-\hline
-\textbf{Mã} & \textbf{Mô tả} \\ \hline\endfirsthead
-\textbf{Mã} & \textbf{Mô tả} \\ \hline\endhead
-NFR-01 & Dễ sử dụng: giao diện ít thao tác, nhãn tiếng Anh/tiếng Việt không bị tràn \\ \hline
-NFR-02 & Bảo mật: băm mật khẩu, phiên đăng nhập và cookie HttpOnly \\ \hline
-NFR-03 & Phân quyền: chỉ chủ sở hữu truy cập tài liệu riêng; quản trị tách biệt \\ \hline
-NFR-04 & Quyền riêng tư: tài liệu cá nhân chỉ chủ sở hữu được truy cập \\ \hline
-NFR-05 & Hỗ trợ Unicode cho nội dung và tên tệp tiếng Việt, đa ngôn ngữ \\ \hline
-NFR-06 & Xử lý lỗi: thông báo khi tệp không hỗ trợ, vượt dung lượng hoặc dịch thất bại \\ \hline
-NFR-07 & Bảo trì: tách giao diện, API và bộ xử lý; có kiểm thử API và dàn trang \\ \hline
-NFR-08 & Khả năng đáp ứng: dịch ở chế độ nền, giao diện theo dõi trạng thái. Chưa đặt ngưỡng định lượng \\ \hline
-NFR-09 & Cân nhắc quyền sử dụng tài liệu trước khi gửi nội dung tới dịch vụ AI bên ngoài \\ \hline
+	
+	\hline
+	\textbf{Mã} & \textbf{Mô tả} \\ \hline\endfirsthead
+	\textbf{Mã} & \textbf{Mô tả} \\ \hline\endhead
+	NFR-01 & Dễ sử dụng: giao diện ít thao tác, nhãn tiếng Anh/tiếng Việt không bị tràn \\ \hline
+	NFR-02 & Bảo mật: băm mật khẩu, phiên đăng nhập và cookie HttpOnly \\ \hline
+	NFR-03 & Phân quyền: chỉ chủ sở hữu truy cập tài liệu riêng; quản trị tách biệt \\ \hline
+	NFR-04 & Quyền riêng tư: tài liệu cá nhân chỉ chủ sở hữu được truy cập \\ \hline
+	NFR-05 & Hỗ trợ Unicode cho nội dung và tên tệp tiếng Việt, đa ngôn ngữ \\ \hline
+	NFR-06 & Xử lý lỗi: thông báo khi tệp không hỗ trợ, vượt dung lượng hoặc dịch thất bại \\ \hline
+	NFR-07 & Bảo trì: tách giao diện, API và bộ xử lý; có kiểm thử API và dàn trang \\ \hline
+	NFR-08 & Khả năng đáp ứng: dịch ở chế độ nền, giao diện theo dõi trạng thái. Chưa đặt ngưỡng định lượng \\ \hline
+	NFR-09 & Cân nhắc quyền sử dụng tài liệu trước khi gửi nội dung tới dịch vụ AI bên ngoài \\ \hline
+	\caption{Yêu cầu phi chức năng}\label{tab:5.4}\\
 \end{longtable}\endgroup
 
 \subsubsection{Mô hình hóa hệ thống bằng UML}
@@ -112,140 +118,140 @@ Hệ thống có ba actor người dùng: \textbf{Khách} (chưa đăng nhập),
 Sơ đồ tổng quan (Hình~\ref{fig:5.1}) nêu các nhóm chức năng của từng actor; ba sơ đồ chi tiết tách theo nhóm. Quan hệ \texttt{include} thể hiện các bước bắt buộc của việc dịch tài liệu như trích xuất, dịch vùng và dàn trang. Các thao tác chọn đoạn, đánh dấu, ghi chú và hỏi đáp là hành vi tùy chọn khi đọc tài liệu.
 
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/UC01.png}
-\caption{Sơ đồ Use Case tổng quan}\label{fig:5.1}\end{figure}
+	\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/UC01.png}
+	\caption{Sơ đồ Use Case tổng quan}\label{fig:5.1}\end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/UC02.png}
-\caption{Use Case quản lý tài liệu, dịch máy và trình đọc}\label{fig:5.2}\end{figure}
+	\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/UC02.png}
+	\caption{Use Case quản lý tài liệu, dịch máy và trình đọc}\label{fig:5.2}\end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/UC03.png}
-\caption{Use Case trợ lý AI, luyện tập và phân tích học tập}\label{fig:5.3}\end{figure}
+	\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/UC03.png}
+	\caption{Use Case trợ lý AI, luyện tập và phân tích học tập}\label{fig:5.3}\end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/UC04.png}
-\caption{Use Case lập kế hoạch, tài nguyên công khai và quản trị}\label{fig:5.4}\end{figure}
+	\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/UC04.png}
+	\caption{Use Case lập kế hoạch, tài nguyên công khai và quản trị}\label{fig:5.4}\end{figure}
 
 \subsubsection{Đặc tả các Use Case}
 Các bảng dưới đây mô tả use case chính.
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{|>{\raggedright\arraybackslash}p{0.228\linewidth}|>{\raggedright\arraybackslash}p{0.732\linewidth}|}
-\caption{CS-02 Đăng nhập}\label{tab:5.5}\\
-\hline
-\textbf{Mục} & \textbf{Nội dung} \\ \hline\endfirsthead
-\textbf{Mục} & \textbf{Nội dung} \\ \hline\endhead
-Actor & Khách \\ \hline
-Mục tiêu & Truy cập không gian học tập riêng \\ \hline
-Kích hoạt & Khách chọn "Đăng nhập" \\ \hline
-Tiền điều kiện & Tài khoản đã được đăng ký và không bị khóa \\ \hline
-Hậu điều kiện & Có phiên đăng nhập hợp lệ gắn với tài khoản; hệ thống mở dashboard của người dùng \\ \hline
-Luồng chính & 1. Khách nhập email và mật khẩu. 2. Hệ thống kiểm tra định dạng. 3. Hệ thống đối chiếu thông tin với cơ sở dữ liệu. 4. Hệ thống tạo phiên đăng nhập. 5. Hệ thống chuyển tới dashboard (quản trị viên tới không gian quản trị). \\ \hline
-Luồng thay thế & 1a. Khách chọn "Đăng ký" → chuyển sang CS-01. \\ \hline
-Ngoại lệ & 2a. Thiếu trường → báo lỗi tại trường, không gửi. 3a. Sai thông tin → báo lỗi chung, không tạo phiên. 3b. Tài khoản bị khóa → từ chối. \\ \hline
+	\caption{CS-02 Đăng nhập}\label{tab:5.5}\\
+	\hline
+	\textbf{Mục} & \textbf{Nội dung} \\ \hline\endfirsthead
+	\textbf{Mục} & \textbf{Nội dung} \\ \hline\endhead
+	Actor & Khách \\ \hline
+	Mục tiêu & Truy cập không gian học tập riêng \\ \hline
+	Kích hoạt & Khách chọn "Đăng nhập" \\ \hline
+	Tiền điều kiện & Tài khoản đã được đăng ký và không bị khóa \\ \hline
+	Hậu điều kiện & Có phiên đăng nhập hợp lệ gắn với tài khoản; hệ thống mở dashboard của người dùng \\ \hline
+	Luồng chính & 1. Khách nhập email và mật khẩu. 2. Hệ thống kiểm tra định dạng. 3. Hệ thống đối chiếu thông tin với cơ sở dữ liệu. 4. Hệ thống tạo phiên đăng nhập. 5. Hệ thống chuyển tới dashboard (quản trị viên tới không gian quản trị). \\ \hline
+	Luồng thay thế & 1a. Khách chọn "Đăng ký" → chuyển sang CS-01. \\ \hline
+	Ngoại lệ & 2a. Thiếu trường → báo lỗi tại trường, không gửi. 3a. Sai thông tin → báo lỗi chung, không tạo phiên. 3b. Tài khoản bị khóa → từ chối. \\ \hline
 \end{longtable}\endgroup
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{|>{\raggedright\arraybackslash}p{0.228\linewidth}|>{\raggedright\arraybackslash}p{0.732\linewidth}|}
-\caption{CS-04 Quản lý môn học}\label{tab:5.6}\\
-\hline
-\textbf{Mục} & \textbf{Nội dung} \\ \hline\endfirsthead
-\textbf{Mục} & \textbf{Nội dung} \\ \hline\endhead
-Actor & Người học \\ \hline
-Mục tiêu & Tổ chức tài liệu theo môn học \\ \hline
-Tiền điều kiện & Đã đăng nhập \\ \hline
-Hậu điều kiện & Môn học mới được lưu trong trạng thái học tập theo tài khoản; danh sách môn học phản ánh thay đổi \\ \hline
-Luồng chính & 1. Người học mở "Môn học của tôi". 2. Hệ thống hiển thị danh sách. 3. Người học chọn "Tạo môn học" và nhập tên, mô tả. 4. Hệ thống kiểm tra và lưu. 5. Hệ thống hiển thị môn học mới. \\ \hline
-Luồng thay thế & 3a. Chọn lưu trữ môn học → môn được ẩn khỏi danh sách đang học. 3b. Chọn khôi phục → môn xuất hiện trở lại. \\ \hline
-Ngoại lệ & 4a. Tên rỗng → báo lỗi, không tạo môn học. \\ \hline
+	\caption{CS-04 Quản lý môn học}\label{tab:5.6}\\
+	\hline
+	\textbf{Mục} & \textbf{Nội dung} \\ \hline\endfirsthead
+	\textbf{Mục} & \textbf{Nội dung} \\ \hline\endhead
+	Actor & Người học \\ \hline
+	Mục tiêu & Tổ chức tài liệu theo môn học \\ \hline
+	Tiền điều kiện & Đã đăng nhập \\ \hline
+	Hậu điều kiện & Môn học mới được lưu trong trạng thái học tập theo tài khoản; danh sách môn học phản ánh thay đổi \\ \hline
+	Luồng chính & 1. Người học mở "Môn học của tôi". 2. Hệ thống hiển thị danh sách. 3. Người học chọn "Tạo môn học" và nhập tên, mô tả. 4. Hệ thống kiểm tra và lưu. 5. Hệ thống hiển thị môn học mới. \\ \hline
+	Luồng thay thế & 3a. Chọn lưu trữ môn học → môn được ẩn khỏi danh sách đang học. 3b. Chọn khôi phục → môn xuất hiện trở lại. \\ \hline
+	Ngoại lệ & 4a. Tên rỗng → báo lỗi, không tạo môn học. \\ \hline
 \end{longtable}\endgroup
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{|>{\raggedright\arraybackslash}p{0.228\linewidth}|>{\raggedright\arraybackslash}p{0.732\linewidth}|}
-\caption{CS-06 Tải lên và dịch tài liệu}\label{tab:5.7}\\
-\hline
-\textbf{Mục} & \textbf{Nội dung} \\ \hline\endfirsthead
-\textbf{Mục} & \textbf{Nội dung} \\ \hline\endhead
-Actor & Người học \\ \hline
-Mục tiêu & Có bản dịch của tài liệu để đọc và tải về \\ \hline
-Kích hoạt & Người học chọn "Tải lên và dịch" trong một môn học \\ \hline
-Tiền điều kiện & Đã đăng nhập; môn học tồn tại và thuộc người học; dịch vụ dịch được cấu hình \\ \hline
-Hậu điều kiện & Tài liệu và tác vụ dịch có trạng thái \texttt{complete}, có tệp kết quả tải được; hoặc tác vụ có trạng thái \texttt{failed} kèm thông báo lỗi và không có tệp kết quả sai ghép \\ \hline
-Luồng chính & 1. Người học chọn tệp, ngôn ngữ nguồn và đích. 2. Hệ thống kiểm tra tệp (tồn tại, định dạng, dung lượng, số trang) và ngôn ngữ nguồn khác đích. 3. Hệ thống hiển thị bản gốc và tạo tác vụ dịch. 4. Với mỗi trang, hệ thống trích xuất vùng chữ từ PDF hoặc OCR. 5. Hệ thống chia các vùng thành lô và gửi tới dịch vụ dịch. 6. Hệ thống kiểm tra bản dịch đủ mã vùng, đúng định dạng. 7. Hệ thống che chữ nguồn, chèn bản dịch, cập nhật tiến độ. 8. Sau trang cuối, hệ thống lưu PDF và đặt trạng thái hoàn tất; nếu một vùng không thể chèn bản dịch, tác vụ báo lỗi. 9. Người học xem đối chiếu và tải PDF. \\ \hline
-Luồng thay thế & 4a. Trang PDF có lớp chữ → đọc văn bản trực tiếp; trang thiếu lớp chữ → nhận dạng bằng OCR. 5a. Kết quả dịch đã có trong bộ nhớ đệm → bỏ qua lời gọi dịch. \\ \hline
-Ngoại lệ & 2a. Không chọn tệp → báo "Hãy chọn một tệp". 2b. Định dạng không hỗ trợ → từ chối. 2c. Vượt 10 MB hoặc 10 trang → từ chối. 2d. Nguồn trùng đích → từ chối. 4b. Không tìm thấy chữ → báo "Không tìm thấy chữ trong tài liệu". 6a. Sai định dạng hoặc thiếu mã vùng → thử lại một lần; vẫn sai → dừng, không tạo PDF. 5b. Dịch vụ dịch lỗi HTTP hoặc mạng → thông báo lỗi và không tạo PDF. 5c. Đầu ra bị cắt do giới hạn → báo lỗi. \\ \hline
+	\caption{CS-06 Tải lên và dịch tài liệu}\label{tab:5.7}\\
+	\hline
+	\textbf{Mục} & \textbf{Nội dung} \\ \hline\endfirsthead
+	\textbf{Mục} & \textbf{Nội dung} \\ \hline\endhead
+	Actor & Người học \\ \hline
+	Mục tiêu & Có bản dịch của tài liệu để đọc và tải về \\ \hline
+	Kích hoạt & Người học chọn "Tải lên và dịch" trong một môn học \\ \hline
+	Tiền điều kiện & Đã đăng nhập; môn học tồn tại và thuộc người học; dịch vụ dịch được cấu hình \\ \hline
+	Hậu điều kiện & Tài liệu và tác vụ dịch có trạng thái \texttt{complete}, có tệp kết quả tải được; hoặc tác vụ có trạng thái \texttt{failed} kèm thông báo lỗi và không có tệp kết quả sai ghép \\ \hline
+	Luồng chính & 1. Người học chọn tệp, ngôn ngữ nguồn và đích. 2. Hệ thống kiểm tra tệp (tồn tại, định dạng, dung lượng, số trang) và ngôn ngữ nguồn khác đích. 3. Hệ thống hiển thị bản gốc và tạo tác vụ dịch. 4. Với mỗi trang, hệ thống trích xuất vùng chữ từ PDF hoặc OCR. 5. Hệ thống chia các vùng thành lô và gửi tới dịch vụ dịch. 6. Hệ thống kiểm tra bản dịch đủ mã vùng, đúng định dạng. 7. Hệ thống che chữ nguồn, chèn bản dịch, cập nhật tiến độ. 8. Sau trang cuối, hệ thống lưu PDF và đặt trạng thái hoàn tất; nếu một vùng không thể chèn bản dịch, tác vụ báo lỗi. 9. Người học xem đối chiếu và tải PDF. \\ \hline
+	Luồng thay thế & 4a. Trang PDF có lớp chữ → đọc văn bản trực tiếp; trang thiếu lớp chữ → nhận dạng bằng OCR. 5a. Kết quả dịch đã có trong bộ nhớ đệm → bỏ qua lời gọi dịch. \\ \hline
+	Ngoại lệ & 2a. Không chọn tệp → báo "Hãy chọn một tệp". 2b. Định dạng không hỗ trợ → từ chối. 2c. Vượt 10 MB hoặc 10 trang → từ chối. 2d. Nguồn trùng đích → từ chối. 4b. Không tìm thấy chữ → báo "Không tìm thấy chữ trong tài liệu". 6a. Sai định dạng hoặc thiếu mã vùng → thử lại một lần; vẫn sai → dừng, không tạo PDF. 5b. Dịch vụ dịch lỗi HTTP hoặc mạng → thông báo lỗi và không tạo PDF. 5c. Đầu ra bị cắt do giới hạn → báo lỗi. \\ \hline
 \end{longtable}\endgroup
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{|>{\raggedright\arraybackslash}p{0.228\linewidth}|>{\raggedright\arraybackslash}p{0.732\linewidth}|}
-\caption{CS-09 Đọc tài liệu và tương tác với đoạn chọn}\label{tab:5.8}\\
-\hline
-\textbf{Mục} & \textbf{Nội dung} \\ \hline\endfirsthead
-\textbf{Mục} & \textbf{Nội dung} \\ \hline\endhead
-Actor & Người học \\ \hline
-Tiền điều kiện & Tài liệu thuộc người học, có tác vụ dịch \texttt{complete} \\ \hline
-Hậu điều kiện & Ghi chú hoặc câu hỏi được lưu theo tài liệu khi người học thực hiện thao tác \\ \hline
-Luồng chính & 1. Người học mở tài liệu ở chế độ đối chiếu. 2. Hệ thống hiển thị hai khung. 3. Người học chọn một đoạn. 4. Hệ thống hiện thanh công cụ nổi. 5. Người học chọn ghi chú, tô sáng hoặc hỏi AI. 6. Hệ thống lưu ghi chú hoặc gửi câu hỏi. 7. Giao diện cập nhật nội dung tương ứng. \\ \hline
-Luồng thay thế & 5a. Chọn "Đánh dấu" hoặc "Ghi chú" → lưu bản ghi gắn trang và đoạn (CS-11, CS-12). 5b. Chọn "Giải thích" hoặc "Thảo luận" → CS-13, CS-14. 5c. Chọn "Sao chép" → đưa văn bản vào clipboard. \\ \hline
-Ngoại lệ & 1a. Không có quyền hoặc tài liệu không tồn tại → báo lỗi, không hiển thị nội dung. 6a. Dịch vụ hỏi đáp lỗi → hiển thị thông báo lỗi. \\ \hline
+	\caption{CS-09 Đọc tài liệu và tương tác với đoạn chọn}\label{tab:5.8}\\
+	\hline
+	\textbf{Mục} & \textbf{Nội dung} \\ \hline\endfirsthead
+	\textbf{Mục} & \textbf{Nội dung} \\ \hline\endhead
+	Actor & Người học \\ \hline
+	Tiền điều kiện & Tài liệu thuộc người học, có tác vụ dịch \texttt{complete} \\ \hline
+	Hậu điều kiện & Ghi chú hoặc câu hỏi được lưu theo tài liệu khi người học thực hiện thao tác \\ \hline
+	Luồng chính & 1. Người học mở tài liệu ở chế độ đối chiếu. 2. Hệ thống hiển thị hai khung. 3. Người học chọn một đoạn. 4. Hệ thống hiện thanh công cụ nổi. 5. Người học chọn ghi chú, tô sáng hoặc hỏi AI. 6. Hệ thống lưu ghi chú hoặc gửi câu hỏi. 7. Giao diện cập nhật nội dung tương ứng. \\ \hline
+	Luồng thay thế & 5a. Chọn "Đánh dấu" hoặc "Ghi chú" → lưu bản ghi gắn trang và đoạn (CS-11, CS-12). 5b. Chọn "Giải thích" hoặc "Thảo luận" → CS-13, CS-14. 5c. Chọn "Sao chép" → đưa văn bản vào clipboard. \\ \hline
+	Ngoại lệ & 1a. Không có quyền hoặc tài liệu không tồn tại → báo lỗi, không hiển thị nội dung. 6a. Dịch vụ hỏi đáp lỗi → hiển thị thông báo lỗi. \\ \hline
 \end{longtable}\endgroup
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{|>{\raggedright\arraybackslash}p{0.228\linewidth}|>{\raggedright\arraybackslash}p{0.732\linewidth}|}
-\caption{CS-15 Hỏi đáp AI theo tài liệu}\label{tab:5.9}\\
-\hline
-\textbf{Mục} & \textbf{Nội dung} \\ \hline\endfirsthead
-\textbf{Mục} & \textbf{Nội dung} \\ \hline\endhead
-Actor & Người học; Dịch vụ LLM \\ \hline
-Tiền điều kiện & Đã đăng nhập; phạm vi gồm ít nhất một tài liệu thuộc người học \\ \hline
-Hậu điều kiện & Hội thoại được lưu theo tài liệu; liên kết trang xuất hiện khi xác định được nội dung liên quan \\ \hline
-Luồng chính & 1. Người học mở bảng trợ lý và nhập câu hỏi. 2. Hệ thống xác định phạm vi (tài liệu đang mở ưu tiên). 3. Hệ thống tìm đoạn liên quan. 4. Hệ thống sinh câu trả lời kèm trích dẫn. 5. Hệ thống lưu vào lịch sử và hiển thị. 6. Người học có thể mở trang được liên kết khi có. \\ \hline
-Luồng thay thế & 2a. Người học chọn nhiều tài liệu hoặc cả môn học. \\ \hline
-Ngoại lệ & 3a. Không có đoạn liên quan → trả lời được gắn nhãn kiến thức bổ sung, không có trích dẫn tài liệu. 4a. Dịch vụ lỗi → báo lỗi, không lưu câu trả lời. 2b. Tài liệu trong phạm vi không thuộc người học → loại khỏi phạm vi. \\ \hline
+	\caption{CS-15 Hỏi đáp AI theo tài liệu}\label{tab:5.9}\\
+	\hline
+	\textbf{Mục} & \textbf{Nội dung} \\ \hline\endfirsthead
+	\textbf{Mục} & \textbf{Nội dung} \\ \hline\endhead
+	Actor & Người học; Dịch vụ LLM \\ \hline
+	Tiền điều kiện & Đã đăng nhập; phạm vi gồm ít nhất một tài liệu thuộc người học \\ \hline
+	Hậu điều kiện & Hội thoại được lưu theo tài liệu; liên kết trang xuất hiện khi xác định được nội dung liên quan \\ \hline
+	Luồng chính & 1. Người học mở bảng trợ lý và nhập câu hỏi. 2. Hệ thống xác định phạm vi (tài liệu đang mở ưu tiên). 3. Hệ thống tìm đoạn liên quan. 4. Hệ thống sinh câu trả lời kèm trích dẫn. 5. Hệ thống lưu vào lịch sử và hiển thị. 6. Người học có thể mở trang được liên kết khi có. \\ \hline
+	Luồng thay thế & 2a. Người học chọn nhiều tài liệu hoặc cả môn học. \\ \hline
+	Ngoại lệ & 3a. Không có đoạn liên quan → trả lời được gắn nhãn kiến thức bổ sung, không có trích dẫn tài liệu. 4a. Dịch vụ lỗi → báo lỗi, không lưu câu trả lời. 2b. Tài liệu trong phạm vi không thuộc người học → loại khỏi phạm vi. \\ \hline
 \end{longtable}\endgroup
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{|>{\raggedright\arraybackslash}p{0.228\linewidth}|>{\raggedright\arraybackslash}p{0.732\linewidth}|}
-\caption{CS-17/CS-18 Tạo và làm bài luyện tập}\label{tab:5.10}\\
-\hline
-\textbf{Mục} & \textbf{Nội dung} \\ \hline\endfirsthead
-\textbf{Mục} & \textbf{Nội dung} \\ \hline\endhead
-Actor & Người học; Dịch vụ LLM \\ \hline
-Tiền điều kiện & Môn học có ít nhất một tài liệu đã xử lý \\ \hline
-Hậu điều kiện & Bộ câu hỏi được sinh từ tài liệu; bài làm và kết quả được lưu trong trạng thái học tập theo tài khoản \\ \hline
-Luồng chính & 1. Người học chọn phạm vi tài liệu, số câu, độ khó và loại câu. 2. Hệ thống sinh câu hỏi từ nội dung tài liệu. 3. Hệ thống hiển thị bộ câu hỏi. 4. Người học trả lời và nộp. 5. Hệ thống chấm trắc nghiệm, đúng/sai; đánh giá câu trả lời mở bằng từ khóa. 6. Hệ thống lưu kết quả và hiển thị câu đúng, câu sai. \\ \hline
-Ngoại lệ & 2a. Không có tài liệu → thông báo chưa có tài liệu, không tạo bộ câu hỏi. 2b. Sinh thất bại → báo lỗi. 4a. Nộp khi còn câu bỏ trống → xác nhận hoặc tính câu trống là chưa trả lời. \\ \hline
+	\caption{CS-17/CS-18 Tạo và làm bài luyện tập}\label{tab:5.10}\\
+	\hline
+	\textbf{Mục} & \textbf{Nội dung} \\ \hline\endfirsthead
+	\textbf{Mục} & \textbf{Nội dung} \\ \hline\endhead
+	Actor & Người học; Dịch vụ LLM \\ \hline
+	Tiền điều kiện & Môn học có ít nhất một tài liệu đã xử lý \\ \hline
+	Hậu điều kiện & Bộ câu hỏi được sinh từ tài liệu; bài làm và kết quả được lưu trong trạng thái học tập theo tài khoản \\ \hline
+	Luồng chính & 1. Người học chọn phạm vi tài liệu, số câu, độ khó và loại câu. 2. Hệ thống sinh câu hỏi từ nội dung tài liệu. 3. Hệ thống hiển thị bộ câu hỏi. 4. Người học trả lời và nộp. 5. Hệ thống chấm trắc nghiệm, đúng/sai; đánh giá câu trả lời mở bằng từ khóa. 6. Hệ thống lưu kết quả và hiển thị câu đúng, câu sai. \\ \hline
+	Ngoại lệ & 2a. Không có tài liệu → thông báo chưa có tài liệu, không tạo bộ câu hỏi. 2b. Sinh thất bại → báo lỗi. 4a. Nộp khi còn câu bỏ trống → xác nhận hoặc tính câu trống là chưa trả lời. \\ \hline
 \end{longtable}\endgroup
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{|>{\raggedright\arraybackslash}p{0.228\linewidth}|>{\raggedright\arraybackslash}p{0.732\linewidth}|}
-\caption{CS-19 Xem phân tích học tập}\label{tab:5.11}\\
-\hline
-\textbf{Mục} & \textbf{Nội dung} \\ \hline\endfirsthead
-\textbf{Mục} & \textbf{Nội dung} \\ \hline\endhead
-Actor & Người học \\ \hline
-Tiền điều kiện & Có ít nhất một lượt luyện tập hoàn thành \\ \hline
-Hậu điều kiện & Hệ thống hiển thị chỉ số tính từ dữ liệu kết quả luyện tập của người học \\ \hline
-Luồng chính & 1. Người học mở "Phân tích học tập" của môn. 2. Hệ thống tổng hợp điểm và lịch sử làm bài. 3. Giao diện hiển thị các câu cần ôn lại. 4. Người học có thể tạo bài luyện tập mới. \\ \hline
-Ngoại lệ & 2a. Chưa có lượt luyện tập → hiển thị trạng thái rỗng và liên kết tới trang luyện tập. \\ \hline
+	\caption{CS-19 Xem phân tích học tập}\label{tab:5.11}\\
+	\hline
+	\textbf{Mục} & \textbf{Nội dung} \\ \hline\endfirsthead
+	\textbf{Mục} & \textbf{Nội dung} \\ \hline\endhead
+	Actor & Người học \\ \hline
+	Tiền điều kiện & Có ít nhất một lượt luyện tập hoàn thành \\ \hline
+	Hậu điều kiện & Hệ thống hiển thị chỉ số tính từ dữ liệu kết quả luyện tập của người học \\ \hline
+	Luồng chính & 1. Người học mở "Phân tích học tập" của môn. 2. Hệ thống tổng hợp điểm và lịch sử làm bài. 3. Giao diện hiển thị các câu cần ôn lại. 4. Người học có thể tạo bài luyện tập mới. \\ \hline
+	Ngoại lệ & 2a. Chưa có lượt luyện tập → hiển thị trạng thái rỗng và liên kết tới trang luyện tập. \\ \hline
 \end{longtable}\endgroup
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{|>{\raggedright\arraybackslash}p{0.228\linewidth}|>{\raggedright\arraybackslash}p{0.732\linewidth}|}
-\caption{CS-20/CS-21 Lập kế hoạch học tập}\label{tab:5.12}\\
-\hline
-\textbf{Mục} & \textbf{Nội dung} \\ \hline\endfirsthead
-\textbf{Mục} & \textbf{Nội dung} \\ \hline\endhead
-Actor & Người học \\ \hline
-Tiền điều kiện & Có ít nhất một môn học có tài liệu; ngày thi ở tương lai \\ \hline
-Hậu điều kiện & Tồn tại kế hoạch học và các phiên học trong trạng thái theo tài khoản có ngày, thời lượng, trạng thái chưa hoàn thành, nằm trong khoảng từ hôm nay đến ngày thi \\ \hline
-Luồng chính & 1. Người học nhập ngày thi, các ngày có thể học, thời lượng và mục tiêu. 2. Giao diện tạo các phiên học theo thời gian khả dụng. 3. Hệ thống hiển thị lịch. 4. Người học đánh dấu phiên đã hoàn thành. \\ \hline
-Ngoại lệ & 1a. Ngày thi không hợp lệ → báo lỗi. 2a. Thiếu ngày học hoặc thời lượng không hợp lệ → yêu cầu điều chỉnh thông tin. \\ \hline
+	\caption{CS-20/CS-21 Lập kế hoạch học tập}\label{tab:5.12}\\
+	\hline
+	\textbf{Mục} & \textbf{Nội dung} \\ \hline\endfirsthead
+	\textbf{Mục} & \textbf{Nội dung} \\ \hline\endhead
+	Actor & Người học \\ \hline
+	Tiền điều kiện & Có ít nhất một môn học có tài liệu; ngày thi ở tương lai \\ \hline
+	Hậu điều kiện & Tồn tại kế hoạch học và các phiên học trong trạng thái theo tài khoản có ngày, thời lượng, trạng thái chưa hoàn thành, nằm trong khoảng từ hôm nay đến ngày thi \\ \hline
+	Luồng chính & 1. Người học nhập ngày thi, các ngày có thể học, thời lượng và mục tiêu. 2. Giao diện tạo các phiên học theo thời gian khả dụng. 3. Hệ thống hiển thị lịch. 4. Người học đánh dấu phiên đã hoàn thành. \\ \hline
+	Ngoại lệ & 1a. Ngày thi không hợp lệ → báo lỗi. 2a. Thiếu ngày học hoặc thời lượng không hợp lệ → yêu cầu điều chỉnh thông tin. \\ \hline
 \end{longtable}\endgroup
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{|>{\raggedright\arraybackslash}p{0.228\linewidth}|>{\raggedright\arraybackslash}p{0.732\linewidth}|}
-\caption{CS-22 Chia sẻ tài nguyên công khai}\label{tab:5.13}\\
-\hline
-\textbf{Mục} & \textbf{Nội dung} \\ \hline\endfirsthead
-\textbf{Mục} & \textbf{Nội dung} \\ \hline\endhead
-Actor & Người học (chủ sở hữu) \\ \hline
-Tiền điều kiện & Tài liệu thuộc người học; mặc định \texttt{visibility = private} \\ \hline
-Hậu điều kiện & Có \texttt{shared\_resources} ở trạng thái kiểm duyệt do quy tắc hệ thống quy định; tài liệu khác của người học vẫn riêng tư \\ \hline
-Luồng chính & 1. Người học mở "Cài đặt chia sẻ" của tài liệu. 2. Hệ thống nêu rõ nội dung sẽ công khai. 3. Người học xác nhận và chọn danh mục. 4. Hệ thống tạo tài nguyên chia sẻ. \\ \hline
-Ngoại lệ & 2a. Người dùng không phải chủ sở hữu → từ chối. 4a. Tài nguyên bị quản trị viên gỡ → trạng thái riêng tư, thông báo cho chủ sở hữu. \\ \hline
+	\caption{CS-22 Chia sẻ tài nguyên công khai}\label{tab:5.13}\\
+	\hline
+	\textbf{Mục} & \textbf{Nội dung} \\ \hline\endfirsthead
+	\textbf{Mục} & \textbf{Nội dung} \\ \hline\endhead
+	Actor & Người học (chủ sở hữu) \\ \hline
+	Tiền điều kiện & Tài liệu thuộc người học; mặc định \texttt{visibility = private} \\ \hline
+	Hậu điều kiện & Có \texttt{shared\_resources} ở trạng thái kiểm duyệt do quy tắc hệ thống quy định; tài liệu khác của người học vẫn riêng tư \\ \hline
+	Luồng chính & 1. Người học mở "Cài đặt chia sẻ" của tài liệu. 2. Hệ thống nêu rõ nội dung sẽ công khai. 3. Người học xác nhận và chọn danh mục. 4. Hệ thống tạo tài nguyên chia sẻ. \\ \hline
+	Ngoại lệ & 2a. Người dùng không phải chủ sở hữu → từ chối. 4a. Tài nguyên bị quản trị viên gỡ → trạng thái riêng tư, thông báo cho chủ sở hữu. \\ \hline
 \end{longtable}\endgroup
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{|>{\raggedright\arraybackslash}p{0.228\linewidth}|>{\raggedright\arraybackslash}p{0.732\linewidth}|}
-\caption{CS-26/CS-27 Quản trị tài khoản}\label{tab:5.14}\\
-\hline
-\textbf{Mục} & \textbf{Nội dung} \\ \hline\endfirsthead
-\textbf{Mục} & \textbf{Nội dung} \\ \hline\endhead
-Actor & Quản trị viên \\ \hline
-Tiền điều kiện & Đăng nhập với vai trò quản trị \\ \hline
-Hậu điều kiện & Thay đổi trạng thái tài khoản được lưu và áp dụng khi người dùng truy cập \\ \hline
-Luồng chính & 1. Quản trị viên mở không gian quản trị. 2. Hệ thống hiển thị danh sách người dùng. 3. Quản trị viên bật hoặc tắt tài khoản. 4. Hệ thống xác nhận và lưu. \\ \hline
-Ngoại lệ & 1a. Người dùng không có vai trò quản trị → từ chối 403. 3a. Tài khoản không tồn tại → báo lỗi. \\ \hline
+	\caption{CS-26/CS-27 Quản trị tài khoản}\label{tab:5.14}\\
+	\hline
+	\textbf{Mục} & \textbf{Nội dung} \\ \hline\endfirsthead
+	\textbf{Mục} & \textbf{Nội dung} \\ \hline\endhead
+	Actor & Quản trị viên \\ \hline
+	Tiền điều kiện & Đăng nhập với vai trò quản trị \\ \hline
+	Hậu điều kiện & Thay đổi trạng thái tài khoản được lưu và áp dụng khi người dùng truy cập \\ \hline
+	Luồng chính & 1. Quản trị viên mở không gian quản trị. 2. Hệ thống hiển thị danh sách người dùng. 3. Quản trị viên bật hoặc tắt tài khoản. 4. Hệ thống xác nhận và lưu. \\ \hline
+	Ngoại lệ & 1a. Người dùng không có vai trò quản trị → từ chối 403. 3a. Tài khoản không tồn tại → báo lỗi. \\ \hline
 \end{longtable}\endgroup
 
 \subsection{Thiết kế hệ thống}
@@ -256,8 +262,8 @@ Kiến trúc gồm giao diện React, API FastAPI, bộ xử lý tài liệu và
 Khi người học tải tài liệu, API kiểm tra tệp, lưu tác vụ và bắt đầu xử lý nền. Bộ xử lý trích xuất vùng chữ, tạo bản tóm tắt, dịch theo lô và dàn trang PDF. Giao diện truy vấn trạng thái tác vụ để cập nhật tiến trình, sau đó cung cấp bản gốc và bản dịch cho trình đọc đối chiếu.
 
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/CP01.png}
-\caption{Sơ đồ kiến trúc thành phần StudySpace}\label{fig:5.5}\end{figure}
+	\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/CP01.png}
+	\caption{Sơ đồ kiến trúc thành phần StudySpace}\label{fig:5.5}\end{figure}
 
 \subsubsection{Thiết kế lớp thực thể và cơ sở dữ liệu}
 StudySpace lưu dữ liệu trong hai cơ sở dữ liệu SQLite. Cơ sở dữ liệu tài khoản lưu người dùng và trạng thái học tập theo tài khoản. Cơ sở dữ liệu tài liệu lưu tác vụ dịch, tệp gốc, PDF kết quả, ghi chú và câu trả lời theo ghi chú. Mô hình thực thể trong Hình~\ref{fig:5.6} và quan hệ lưu trữ trong Hình~\ref{fig:5.7} thể hiện các thành phần này.
@@ -267,113 +273,113 @@ StudySpace lưu dữ liệu trong hai cơ sở dữ liệu SQLite. Cơ sở dữ
 Bộ xử lý trích xuất các vùng chữ theo trang để dịch và dàn trang. Dữ liệu vùng chữ với tọa độ và bản dịch chưa được lưu thành bảng \texttt{text\_regions}; hệ thống lưu PDF gốc, PDF kết quả trực tiếp trong bản ghi tác vụ. Nội dung dùng cho hỏi đáp và lịch sử hội thoại được lưu cùng thông tin tác vụ. Ghi chú và phần tô sáng được lưu riêng theo tác vụ, trang và vị trí trên trang. Tài nguyên công khai hiện chưa có bảng \texttt{shared\_resources} hoặc quan hệ kiểm duyệt độc lập trong cơ sở dữ liệu.
 
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/CL01.png}
-\caption{Biểu đồ lớp thực thể của StudySpace}\label{fig:5.6}\end{figure}
+	\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/CL01.png}
+	\caption{Biểu đồ lớp thực thể của StudySpace}\label{fig:5.6}\end{figure}
 
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/ER01.png}
-\caption{Sơ đồ quan hệ dữ liệu SQLite của StudySpace}\label{fig:5.7}\end{figure}
+	\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/ER01.png}
+	\caption{Sơ đồ quan hệ dữ liệu SQLite của StudySpace}\label{fig:5.7}\end{figure}
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{|p{0.16\linewidth}|p{0.21\linewidth}|p{0.34\linewidth}|p{0.20\linewidth}|}
-\caption{Từ điển dữ liệu các bảng chính}\label{tab:5.15}\\
-\hline
-\textbf{Bảng} & \textbf{Khóa} & \textbf{Trường chính} & \textbf{Ràng buộc} \\ \hline\endfirsthead
-\textbf{Bảng} & \textbf{Khóa} & \textbf{Trường chính} & \textbf{Ràng buộc} \\ \hline\endhead
-\texttt{users} & PK \texttt{id} & \texttt{name}, \texttt{email}, \texttt{password\_hash}, \texttt{role}, \texttt{active} & Email duy nhất; vai trò là \texttt{user} hoặc \texttt{admin}. \\ \hline
-\texttt{user\_state} & PK kép \texttt{(user\_id, key)} & \texttt{value} lưu trạng thái theo khóa & Mỗi tài khoản có một giá trị cho mỗi khóa. \\ \hline
-\texttt{jobs} & PK \texttt{id}; \texttt{owner\_id} & \texttt{created\_at}, \texttt{details}, \texttt{original}, \texttt{original\_file}, \texttt{translated} & Chủ sở hữu bắt buộc; tệp gốc bắt buộc. \\ \hline
-\texttt{notes} & PK \texttt{id}; FK \texttt{job\_id} & \texttt{owner\_id}, \texttt{text}, \texttt{note}, \texttt{kind}, \texttt{page}, \texttt{rects}, \texttt{created\_at} & Xóa tác vụ thì xóa ghi chú liên quan. \\ \hline
-\texttt{note\_answers} & PK \texttt{id}; FK \texttt{job\_id} & \texttt{owner\_id}, \texttt{question}, \texttt{answer}, \texttt{created\_at} & Xóa tác vụ thì xóa câu trả lời liên quan. \\ \hline
+	\caption{Từ điển dữ liệu các bảng chính}\label{tab:5.15}\\
+	\hline
+	\textbf{Bảng} & \textbf{Khóa} & \textbf{Trường chính} & \textbf{Ràng buộc} \\ \hline\endfirsthead
+	\textbf{Bảng} & \textbf{Khóa} & \textbf{Trường chính} & \textbf{Ràng buộc} \\ \hline\endhead
+	\texttt{users} & PK \texttt{id} & \texttt{name}, \texttt{email}, \texttt{password\_hash}, \texttt{role}, \texttt{active} & Email duy nhất; vai trò là \texttt{user} hoặc \texttt{admin}. \\ \hline
+	\texttt{user\_state} & PK kép \texttt{(user\_id, key)} & \texttt{value} lưu trạng thái theo khóa & Mỗi tài khoản có một giá trị cho mỗi khóa. \\ \hline
+	\texttt{jobs} & PK \texttt{id}; \texttt{owner\_id} & \texttt{created\_at}, \texttt{details}, \texttt{original}, \texttt{original\_file}, \texttt{translated} & Chủ sở hữu bắt buộc; tệp gốc bắt buộc. \\ \hline
+	\texttt{notes} & PK \texttt{id}; FK \texttt{job\_id} & \texttt{owner\_id}, \texttt{text}, \texttt{note}, \texttt{kind}, \texttt{page}, \texttt{rects}, \texttt{created\_at} & Xóa tác vụ thì xóa ghi chú liên quan. \\ \hline
+	\texttt{note\_answers} & PK \texttt{id}; FK \texttt{job\_id} & \texttt{owner\_id}, \texttt{question}, \texttt{answer}, \texttt{created\_at} & Xóa tác vụ thì xóa câu trả lời liên quan. \\ \hline
 \end{longtable}\endgroup
 
 \subsubsection{Biểu đồ lớp chi tiết}
 Biểu đồ lớp chi tiết ở Hình~\ref{fig:5.8} thể hiện các thành phần tham gia xử lý tài liệu. Lớp \texttt{Region} lưu nội dung, vị trí và thông tin trình bày của từng vùng chữ. Bản ghi tác vụ lưu trạng thái, tài liệu đầu vào, kết quả dịch và dữ liệu tương tác. Các mô đun API, xử lý tài liệu, dàn trang và lưu trữ phối hợp để tạo tác vụ, trích xuất vùng chữ, dịch nội dung, dựng tài liệu kết quả và lưu tiến trình.
 
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/CL02.png}
-\caption{Biểu đồ lớp chi tiết phân hệ dịch tài liệu}\label{fig:5.8}\end{figure}
+	\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/CL02.png}
+	\caption{Biểu đồ lớp chi tiết phân hệ dịch tài liệu}\label{fig:5.8}\end{figure}
 
 \subsubsection{Biểu đồ hoạt động}
 Bốn biểu đồ hoạt động lần lượt mô tả quá trình nhập và dịch tài liệu, hỏi đáp theo tài liệu, luyện tập và lập kế hoạch học. Luồng nhập tài liệu kiểm tra đầu vào trước khi tạo tác vụ; khi xử lý, hệ thống trích xuất hoặc nhận dạng chữ, dịch nội dung và dàn trang bản PDF. Luồng hỏi đáp sử dụng các đoạn văn bản đã trích xuất làm ngữ cảnh và lưu hội thoại. Kết quả luyện tập và kế hoạch học được lưu trong dữ liệu người dùng trên trình duyệt.
 
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/AC01.png}
-\caption{Hoạt động nhập và dịch tài liệu}\label{fig:5.9}\end{figure}
+	\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/AC01.png}
+	\caption{Hoạt động nhập và dịch tài liệu}\label{fig:5.9}\end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/AC02.png}
-\caption{Hoạt động tương tác và hỏi đáp theo tài liệu}\label{fig:5.10}\end{figure}
+	\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/AC02.png}
+	\caption{Hoạt động tương tác và hỏi đáp theo tài liệu}\label{fig:5.10}\end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/AC03.png}
-\caption{Hoạt động luyện tập và phân tích}\label{fig:5.11}\end{figure}
+	\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/AC03.png}
+	\caption{Hoạt động luyện tập và phân tích}\label{fig:5.11}\end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/AC04.png}
-\caption{Hoạt động lập kế hoạch học}\label{fig:5.12}\end{figure}
+	\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/AC04.png}
+	\caption{Hoạt động lập kế hoạch học}\label{fig:5.12}\end{figure}
 
 \subsubsection{Biểu đồ tuần tự}
 \textbf{SQ01 – Tải lên và dịch (Hình~\ref{fig:5.13}).} Trình duyệt gửi tệp và cặp ngôn ngữ tới API. Máy chủ kiểm tra đầu vào, lưu tác vụ rồi trả mã tác vụ. Bộ xử lý nền trích xuất hoặc nhận dạng chữ, tạo bản tóm tắt, dịch theo lô, kiểm tra kết quả và dựng lại PDF. Trình duyệt truy vấn trạng thái cho tới khi tác vụ hoàn tất hoặc thất bại.
 
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/SQ01.png}
-\caption{Tuần tự tải lên và dịch tài liệu}\label{fig:5.13}\end{figure}
+	\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/SQ01.png}
+	\caption{Tuần tự tải lên và dịch tài liệu}\label{fig:5.13}\end{figure}
 \textbf{SQ02 – Xem tài liệu (Hình~\ref{fig:5.14}).} Sau khi kiểm tra quyền sở hữu, máy chủ trả bản gốc và bản dịch cho trình đọc. Người học có thể chọn đoạn để ghi chú, tô sáng hoặc hỏi trợ lý theo nội dung tài liệu.
 
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/SQ02.png}
-\caption{Tuần tự xem bản dịch và ghi chú}\label{fig:5.14}\end{figure}
+	\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/SQ02.png}
+	\caption{Tuần tự xem bản dịch và ghi chú}\label{fig:5.14}\end{figure}
 \textbf{SQ03 – Hỏi đáp AI (Hình~\ref{fig:5.15}).} Trợ lý sử dụng nội dung tài liệu thuộc quyền truy cập của người học làm ngữ cảnh cho câu trả lời. Khi xác định được đoạn hỗ trợ, giao diện cung cấp liên kết tới trang nguồn.
 
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/SQ03.png}
-\caption{Tuần tự hỏi đáp AI theo tài liệu}\label{fig:5.15}\end{figure}
+	\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/SQ03.png}
+	\caption{Tuần tự hỏi đáp AI theo tài liệu}\label{fig:5.15}\end{figure}
 \textbf{SQ04 – Luyện tập (Hình~\ref{fig:5.16}).} Hệ thống sinh câu hỏi từ tài liệu; người học làm bài trên giao diện. Câu trả lời được chấm theo đáp án hoặc từ khóa, sau đó kết quả được lưu vào trạng thái học tập theo tài khoản.
 
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/SQ04.png}
-\caption{Tuần tự tạo, làm và chấm bài luyện tập}\label{fig:5.16}\end{figure}
+	\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/SQ04.png}
+	\caption{Tuần tự tạo, làm và chấm bài luyện tập}\label{fig:5.16}\end{figure}
 \textbf{SQ05 – Lập kế hoạch (Hình~\ref{fig:5.17}).} Người học nhập ngày thi, các ngày có thể học và thời lượng mỗi phiên. Giao diện tạo lịch học từ các thông tin này và lưu kế hoạch theo tài khoản.
 
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/SQ05.png}
-\caption{Tuần tự lập kế hoạch học}\label{fig:5.17}\end{figure}
+	\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/SQ05.png}
+	\caption{Tuần tự lập kế hoạch học}\label{fig:5.17}\end{figure}
 
 \subsubsection{Biểu đồ triển khai}
 Hình~\ref{fig:5.18} thể hiện cách triển khai trên một máy chủ: FastAPI cung cấp API và giao diện React đã biên dịch, đồng thời sử dụng Tesseract để nhận dạng chữ và SQLite để lưu dữ liệu. Trình duyệt của người học truy cập máy chủ qua mạng; các chức năng trợ lý học tập kết nối tới dịch vụ AI bên ngoài. Hình~\ref{fig:5.19} trình bày phương án tách máy chủ giao diện và máy chủ ứng dụng, trong đó các thành phần xử lý tài liệu và dữ liệu vẫn thuộc máy chủ ứng dụng.
 
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/DP01.png}
-\caption{Triển khai bản demo hiện có}\label{fig:5.18}\end{figure}
+	\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/DP01.png}
+	\caption{Triển khai bản demo hiện có}\label{fig:5.18}\end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/DP02.png}
-\caption{Triển khai logic đề xuất của StudySpace}\label{fig:5.19}\end{figure}
+	\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{studyspace_report/diagrams/export/DP02.png}
+	\caption{Triển khai logic đề xuất của StudySpace}\label{fig:5.19}\end{figure}
 
 \subsubsection{Giao tiếp API và bảo mật}
 Giao diện Web trao đổi với máy chủ qua các API mang tiền tố \texttt{/api}. Phần lớn yêu cầu và phản hồi dùng JSON; riêng thao tác nhập tài liệu gửi tệp và cặp ngôn ngữ bằng biểu mẫu nhiều phần, còn thao tác lấy tài liệu trả dữ liệu tệp. Khi nhận tài liệu hợp lệ, máy chủ tạo tác vụ và trả mã để giao diện theo dõi trạng thái trước khi mở bản dịch. Bảng~\ref{tab:5.16} tóm tắt các tuyến chính đã triển khai.
 
 \begingroup\scriptsize\setlength{\tabcolsep}{3pt}
 \begin{longtable}{|p{0.09\linewidth}|p{0.31\linewidth}|p{0.42\linewidth}|p{0.12\linewidth}|}
-\caption{Các API chính của StudySpace}\label{tab:5.16}\\
-\hline
-\textbf{Phương thức} & \textbf{Đường dẫn} & \textbf{Chức năng và dữ liệu trao đổi} & \textbf{Quyền} \\ \hline\endfirsthead
-\hline
-\textbf{Phương thức} & \textbf{Đường dẫn} & \textbf{Chức năng và dữ liệu trao đổi} & \textbf{Quyền} \\ \hline\endhead
-POST & \texttt{/api/auth/register}, \texttt{/api/auth/login} & Nhận thông tin tài khoản; trả thông tin người dùng và thiết lập phiên đăng nhập. & Khách \\ \hline
-POST & \texttt{/api/auth/logout} & Kết thúc phiên đăng nhập. & Người dùng \\ \hline
-GET & \texttt{/api/auth/me} & Lấy thông tin tài khoản đang đăng nhập. & Người dùng \\ \hline
-POST & \texttt{/api/jobs} & Nhận tệp, ngôn ngữ nguồn và đích; trả mã tác vụ cùng trạng thái ban đầu. & Người dùng \\ \hline
-GET, DELETE & \texttt{/api/jobs/\{job\_id\}} & Theo dõi trạng thái hoặc xóa tác vụ dịch. & Chủ sở hữu \\ \hline
-GET & \texttt{/api/jobs/\{job\_id\}/\{kind\}} & Lấy tệp gốc, bản xem trước hoặc PDF đã dịch. & Chủ sở hữu \\ \hline
-GET, POST & \texttt{/api/jobs/\{job\_id\}/notes} & Xem hoặc tạo ghi chú và vùng đánh dấu trong tài liệu. & Chủ sở hữu \\ \hline
-DELETE & \texttt{/api/jobs/\{job\_id\}/notes/}\linebreak\texttt{\{note\_id\}} & Xóa ghi chú hoặc vùng đánh dấu. & Chủ sở hữu \\ \hline
-GET & \texttt{/api/jobs/\{job\_id\}/passages} & Lấy các đoạn văn bản đã trích xuất. & Chủ sở hữu \\ \hline
-POST & \texttt{/api/jobs/\{job\_id\}/}\linebreak\texttt{locate-passage} & Định vị đoạn trích trên trang tài liệu. & Chủ sở hữu \\ \hline
-POST & \texttt{/api/jobs/\{job\_id\}/ask}, \texttt{/api/jobs/\{job\_id\}/ask-notes} & Hỏi đáp theo nội dung tài liệu hoặc ghi chú; trả câu trả lời và thông tin dẫn nguồn khi có. & Chủ sở hữu \\ \hline
-GET & \texttt{/api/jobs/\{job\_id\}/conversation} & Lấy lịch sử hỏi đáp theo tài liệu. & Chủ sở hữu \\ \hline
-POST & \texttt{/api/jobs/\{job\_id\}/practice} & Nhận số câu, độ khó và dạng câu; trả bộ câu hỏi theo tài liệu. & Chủ sở hữu \\ \hline
-POST & \texttt{/api/subjects/ask} & Hỏi đáp trên nhóm tài liệu đã hoàn tất và thuộc quyền truy cập của người học. & Người dùng \\ \hline
-GET & \texttt{/api/state} & Đọc trạng thái học tập theo tài khoản. & Người dùng \\ \hline
-PUT, DELETE & \texttt{/api/state/\{key\}} & Lưu hoặc xóa một mục trạng thái học tập. & Người dùng \\ \hline
-GET & \texttt{/api/admin/users} & Xem danh sách tài khoản. & Quản trị viên \\ \hline
-PATCH & \texttt{/api/admin/users/\{user\_id\}} & Cập nhật trạng thái hoạt động của tài khoản. & Quản trị viên \\ \hline
+	\caption{Các API chính của StudySpace}\label{tab:5.16}\\
+	\hline
+	\textbf{Phương thức} & \textbf{Đường dẫn} & \textbf{Chức năng và dữ liệu trao đổi} & \textbf{Quyền} \\ \hline\endfirsthead
+	\hline
+	\textbf{Phương thức} & \textbf{Đường dẫn} & \textbf{Chức năng và dữ liệu trao đổi} & \textbf{Quyền} \\ \hline\endhead
+	POST & \texttt{/api/auth/register}, \texttt{/api/auth/login} & Nhận thông tin tài khoản; trả thông tin người dùng và thiết lập phiên đăng nhập. & Khách \\ \hline
+	POST & \texttt{/api/auth/logout} & Kết thúc phiên đăng nhập. & Người dùng \\ \hline
+	GET & \texttt{/api/auth/me} & Lấy thông tin tài khoản đang đăng nhập. & Người dùng \\ \hline
+	POST & \texttt{/api/jobs} & Nhận tệp, ngôn ngữ nguồn và đích; trả mã tác vụ cùng trạng thái ban đầu. & Người dùng \\ \hline
+	GET, DELETE & \texttt{/api/jobs/\{job\_id\}} & Theo dõi trạng thái hoặc xóa tác vụ dịch. & Chủ sở hữu \\ \hline
+	GET & \texttt{/api/jobs/\{job\_id\}/\{kind\}} & Lấy tệp gốc, bản xem trước hoặc PDF đã dịch. & Chủ sở hữu \\ \hline
+	GET, POST & \texttt{/api/jobs/\{job\_id\}/notes} & Xem hoặc tạo ghi chú và vùng đánh dấu trong tài liệu. & Chủ sở hữu \\ \hline
+	DELETE & \texttt{/api/jobs/\{job\_id\}/notes/}\linebreak\texttt{\{note\_id\}} & Xóa ghi chú hoặc vùng đánh dấu. & Chủ sở hữu \\ \hline
+	GET & \texttt{/api/jobs/\{job\_id\}/passages} & Lấy các đoạn văn bản đã trích xuất. & Chủ sở hữu \\ \hline
+	POST & \texttt{/api/jobs/\{job\_id\}/}\linebreak\texttt{locate-passage} & Định vị đoạn trích trên trang tài liệu. & Chủ sở hữu \\ \hline
+	POST & \texttt{/api/jobs/\{job\_id\}/ask}, \texttt{/api/jobs/\{job\_id\}/ask-notes} & Hỏi đáp theo nội dung tài liệu hoặc ghi chú; trả câu trả lời và thông tin dẫn nguồn khi có. & Chủ sở hữu \\ \hline
+	GET & \texttt{/api/jobs/\{job\_id\}/conversation} & Lấy lịch sử hỏi đáp theo tài liệu. & Chủ sở hữu \\ \hline
+	POST & \texttt{/api/jobs/\{job\_id\}/practice} & Nhận số câu, độ khó và dạng câu; trả bộ câu hỏi theo tài liệu. & Chủ sở hữu \\ \hline
+	POST & \texttt{/api/subjects/ask} & Hỏi đáp trên nhóm tài liệu đã hoàn tất và thuộc quyền truy cập của người học. & Người dùng \\ \hline
+	GET & \texttt{/api/state} & Đọc trạng thái học tập theo tài khoản. & Người dùng \\ \hline
+	PUT, DELETE & \texttt{/api/state/\{key\}} & Lưu hoặc xóa một mục trạng thái học tập. & Người dùng \\ \hline
+	GET & \texttt{/api/admin/users} & Xem danh sách tài khoản. & Quản trị viên \\ \hline
+	PATCH & \texttt{/api/admin/users/\{user\_id\}} & Cập nhật trạng thái hoạt động của tài khoản. & Quản trị viên \\ \hline
 \end{longtable}\endgroup
 
 Tài khoản được bảo vệ bằng mật khẩu băm PBKDF2-HMAC-SHA256 có muối. Sau khi đăng nhập, máy chủ tạo mã phiên ngẫu nhiên và gửi qua cookie \texttt{HttpOnly}, \texttt{SameSite=Lax}; cookie có thuộc tính \texttt{Secure} khi yêu cầu dùng HTTPS. Các API tài liệu kiểm tra chủ sở hữu trước khi trả dữ liệu, còn API quản trị yêu cầu vai trò quản trị viên. Tệp nhập được kiểm tra loại, dấu hiệu định dạng, dung lượng tối đa 10~MB và giới hạn 10 trang đối với PDF. Khóa truy cập dịch vụ AI được đọc từ cấu hình máy chủ và không trả về cho trình duyệt. Trạng thái học tập được lưu theo tài khoản; giao diện giữ bản sao cục bộ để tiếp tục sử dụng và đồng bộ với máy chủ.
@@ -384,81 +390,180 @@ Các hình dưới đây được chụp trực tiếp từ giao diện StudySpa
 Người học bắt đầu tại trang đăng nhập, sau đó vào bảng điều khiển để xem môn học, tài liệu gần đây và hoạt động cần tiếp tục. Thư viện môn học cho phép tìm kiếm, tạo và lưu trữ môn; trong mỗi môn, tài liệu và công cụ học tập được tập hợp tại một không gian riêng.
 
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/01-dang-nhap.png}
-\caption{Màn hình đăng nhập StudySpace}\label{fig:5-login}
+	\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/01-dang-nhap.png}
+	\caption{Màn hình đăng nhập StudySpace}\label{fig:5-login}
 \end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/02-tong-quan.png}
-\caption{Bảng điều khiển học tập}\label{fig:5-dashboard}
+	\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/02-tong-quan.png}
+	\caption{Bảng điều khiển học tập}\label{fig:5-dashboard}
 \end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/03-thu-vien-mon-hoc.png}
-\caption{Thư viện môn học}\label{fig:5-subjects}
+	\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/03-thu-vien-mon-hoc.png}
+	\caption{Thư viện môn học}\label{fig:5-subjects}
 \end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/04-khong-gian-mon-hoc.png}
-\caption{Không gian học tập của một môn học}\label{fig:5-subject}
+	\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/04-khong-gian-mon-hoc.png}
+	\caption{Không gian học tập của một môn học}\label{fig:5-subject}
 \end{figure}
 
 Hộp thoại nhập tài liệu cho phép chọn tệp, môn học và cặp ngôn ngữ trước khi tạo tác vụ. Màn hình xử lý hiển thị trạng thái tài liệu; khi tác vụ hoàn tất, trình đọc mở bản gốc và bản dịch cạnh nhau để người học đối chiếu theo trang. Trạng thái hoàn tất và hai trang PDF trong các ảnh sau được nạp từ dữ liệu minh họa, không phải kết quả của một lần dịch được thực hiện trong phiên chụp.
 
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/05-nhap-dich.png}
-\caption{Nhập tài liệu và cấu hình dịch}\label{fig:5-import}
+	\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/05-nhap-dich.png}
+	\caption{Nhập tài liệu và cấu hình dịch}\label{fig:5-import}
 \end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/06-tien-trinh.png}
-\caption{Theo dõi trạng thái xử lý tài liệu}\label{fig:5-processing}
+	\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/06-tien-trinh.png}
+	\caption{Theo dõi trạng thái xử lý tài liệu}\label{fig:5-processing}
 \end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/07-trinh-doc.png}
-\caption{Trình đọc đối chiếu bản gốc và bản dịch minh họa}\label{fig:5-reader}
+	\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/07-trinh-doc.png}
+	\caption{Trình đọc đối chiếu bản gốc và bản dịch minh họa}\label{fig:5-reader}
 \end{figure}
 
 Sau khi đọc, người học có thể ghi chú và đánh dấu nội dung, hỏi trợ lý học tập về tài liệu, luyện tập và xem phân tích kết quả. Kế hoạch học thể hiện các phiên ôn tập theo ngày. Giao diện tài nguyên công khai phục vụ việc tìm kiếm nội dung chia sẻ, còn trang quản trị cung cấp thông tin tổng quan để quản lý hệ thống.
 
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/08-ghi-chu.png}
-\caption{Ghi chú và đánh dấu nội dung}\label{fig:5-notes}
+	\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/08-ghi-chu.png}
+	\caption{Ghi chú và đánh dấu nội dung}\label{fig:5-notes}
 \end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/09-tro-ly.png}
-\caption{Trợ lý học tập theo tài liệu}\label{fig:5-assistant}
+	\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/09-tro-ly.png}
+	\caption{Trợ lý học tập theo tài liệu}\label{fig:5-assistant}
 \end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/10-luyen-tap.png}
-\caption{Kết quả bài luyện tập minh họa}\label{fig:5-practice}
+	\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/10-luyen-tap.png}
+	\caption{Kết quả bài luyện tập minh họa}\label{fig:5-practice}
 \end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/11-phan-tich.png}
-\caption{Phân tích kết quả học tập}\label{fig:5-analytics}
+	\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/11-phan-tich.png}
+	\caption{Phân tích kết quả học tập}\label{fig:5-analytics}
 \end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/12-ke-hoach.png}
-\caption{Lịch học và các phiên ôn tập}\label{fig:5-planner}
+	\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/12-ke-hoach.png}
+	\caption{Lịch học và các phiên ôn tập}\label{fig:5-planner}
 \end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/13-tai-nguyen.png}
-\caption{Giao diện tài nguyên học tập công khai}\label{fig:5-resources}
+	\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/13-tai-nguyen.png}
+	\caption{Giao diện tài nguyên học tập công khai}\label{fig:5-resources}
 \end{figure}
 \begin{figure}[H]\centering
-\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/14-quan-tri.png}
-\caption{Bảng điều khiển quản trị}\label{fig:5-admin}
+	\includegraphics[width=\linewidth,height=0.69\textheight,keepaspectratio]{studyspace_report/screenshots/14-quan-tri.png}
+	\caption{Bảng điều khiển quản trị}\label{fig:5-admin}
 \end{figure}
 
 Các kiểm thử tự động đã được xây dựng cho API và bộ dàn trang tài liệu, bao gồm kiểm tra đầu vào, quyền truy cập và một số tình huống lỗi khi tạo PDF.
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{|p{0.11\linewidth}|p{0.27\linewidth}|p{0.48\linewidth}|}
-\caption{Các trường hợp kiểm tra chức năng cần báo cáo}\label{tab:5.17}\\
-\hline
-\textbf{Mã} & \textbf{Đầu vào} & \textbf{Kết quả cần kiểm tra} \\ \hline\endfirsthead
-\textbf{Mã} & \textbf{Đầu vào} & \textbf{Kết quả cần kiểm tra} \\ \hline\endhead
-TC-01 & Tệp trên 10 MB hoặc PDF trên 10 trang & Hệ thống từ chối và hiển thị thông báo phù hợp. \\ \hline
-TC-02 & Tệp DOCX, PPTX hoặc TXT hợp lệ & Tài liệu được chuyển sang PDF và tạo tác vụ dịch. \\ \hline
-TC-03 & Ngôn ngữ nguồn trùng ngôn ngữ đích & Hệ thống từ chối trước khi xử lý. \\ \hline
-TC-04 & Tài liệu của người dùng khác & API từ chối truy cập tài liệu và ghi chú. \\ \hline
-TC-05 & Vùng chữ không đủ chỗ cho bản dịch & Tác vụ báo lỗi, không xuất PDF thiếu nội dung. \\ \hline
+	\caption{Các trường hợp kiểm tra chức năng cần báo cáo}\label{tab:5.17}\\
+	\hline
+	\textbf{Mã} & \textbf{Đầu vào} & \textbf{Kết quả cần kiểm tra} \\ \hline\endfirsthead
+	\textbf{Mã} & \textbf{Đầu vào} & \textbf{Kết quả cần kiểm tra} \\ \hline\endhead
+	TC-01 & Tệp trên 10 MB hoặc PDF trên 10 trang & Hệ thống từ chối và hiển thị thông báo phù hợp. \\ \hline
+	TC-02 & Tệp DOCX, PPTX hoặc TXT hợp lệ & Tài liệu được chuyển sang PDF và tạo tác vụ dịch. \\ \hline
+	TC-03 & Ngôn ngữ nguồn trùng ngôn ngữ đích & Hệ thống từ chối trước khi xử lý. \\ \hline
+	TC-04 & Tài liệu của người dùng khác & API từ chối truy cập tài liệu và ghi chú. \\ \hline
+	TC-05 & Vùng chữ không đủ chỗ cho bản dịch & Tác vụ báo lỗi, không xuất PDF thiếu nội dung. \\ \hline
 \end{longtable}\endgroup
 
 \subsection{Kết luận phần triển khai}
 Chương đã trình bày yêu cầu, kiến trúc, dữ liệu và các luồng chính của StudySpace. Hệ thống sử dụng React, FastAPI và SQLite để kết hợp dịch tài liệu với trình đọc đối chiếu, ghi chú, hỏi đáp, luyện tập và kế hoạch học. Bộ xử lý tài liệu thực hiện trích xuất hoặc OCR, dịch theo vùng và dựng lại PDF gần bố cục gốc.
+\section{Kết luận chung}
+
+\subsection{Tổng kết nội dung nghiên cứu}
+
+Trong khuôn khổ đồ án này, nghiên cứu đã tập trung giải quyết bài toán nâng cao chất lượng dịch máy đa ngôn ngữ theo thiết lập many-to-many bằng cách khai thác khả năng chuyển giao tri thức giữa các ngôn ngữ trong các mô hình ngôn ngữ lớn (Large Language Models -- LLMs). Mặc dù các mô hình ngôn ngữ lớn đã thể hiện năng lực xử lý đa ngôn ngữ đáng kể, hiệu quả dịch thuật vẫn chưa đồng đều giữa các cặp ngôn ngữ. Đặc biệt, đối với những ngôn ngữ có nguồn tài nguyên hạn chế hoặc có khoảng cách ngôn ngữ lớn, chất lượng dịch trực tiếp vẫn còn nhiều hạn chế. Đây là động lực chính để nghiên cứu xây dựng các phương pháp cải thiện chất lượng dịch thuật mà không cần thực hiện quá trình tinh chỉnh toàn bộ mô hình với chi phí tính toán lớn.
+
+Để giải quyết vấn đề trên, đồ án đã đề xuất hai phương pháp chính là \textbf{Multi-Pivot Prompting (MPP)} và \textbf{Multi-Pivot Representation Steering (MPRS)}. Hai phương pháp được thiết kế theo hai hướng bổ trợ cho nhau: MPP khai thác thông tin từ nhiều ngôn ngữ trung gian trong quá trình xây dựng bản dịch, trong khi MPRS học cách chuyển hóa trực tiếp biểu diễn nội tại của mô hình để tái hiện những lợi ích của MPP mà không cần tạo ra các bản dịch trung gian tại thời điểm suy luận.
+
+Cụ thể, phương pháp Multi-Pivot Prompting được xây dựng dựa trên ý tưởng phân rã một hướng dịch trực tiếp thành nhiều đường dịch thông qua các ngôn ngữ trung gian. Thay vì cố định một ngôn ngữ trung gian duy nhất, phương pháp thực hiện lựa chọn động nhiều ngôn ngữ pivot dựa trên chất lượng dịch thuật ước lượng giữa các cặp ngôn ngữ. Điểm số lựa chọn pivot kết hợp chất lượng dịch từ ngôn ngữ nguồn sang ngôn ngữ trung gian và từ ngôn ngữ trung gian sang ngôn ngữ đích, trong đó giai đoạn dịch từ pivot sang ngôn ngữ đích được ưu tiên với trọng số lớn hơn. Sau đó, các bản dịch ứng viên được tạo ra thông qua những đường dịch đã lựa chọn và được đánh giá bằng phương pháp ước lượng chất lượng không cần tham chiếu COMETKiwi-DA. Những ứng viên có chất lượng thấp hơn bản dịch trực tiếp sẽ bị loại bỏ. Các ứng viên còn lại được sử dụng làm tài liệu tham chiếu bổ trợ để định hướng quá trình sinh bản dịch cuối cùng. Cách tiếp cận này giúp mô hình khai thác thông tin ngữ nghĩa, từ vựng và cấu trúc từ nhiều ngôn ngữ trung gian, đồng thời hạn chế ảnh hưởng của những bản dịch pivot không đáng tin cậy.
+
+Bên cạnh việc cải thiện chất lượng dịch thuật thông qua thông tin bổ trợ từ các ngôn ngữ trung gian, đồ án còn nghiên cứu cơ chế xử lý những thông tin này bên trong mô hình ngôn ngữ lớn. Thông qua phân tích cơ chế hoạt động của mô hình với các cặp đầu vào tương phản giữa Direct Prompting và Multi-Pivot Prompting, nghiên cứu xác định những thành phần tính toán có mức độ liên quan cao đến quá trình tiếp nhận và tích hợp các bản dịch ứng viên. Trên cơ sở đó, phương pháp Multi-Pivot Representation Steering được đề xuất nhằm học các phép biến đổi biểu diễn nội tại tại những thành phần quan trọng này. Cụ thể, các mạng MLP có kích thước nhỏ được huấn luyện để điều chỉnh activation theo hướng tái hiện biểu diễn được tạo ra dưới tác động của Multi-Pivot Prompting, trong khi vẫn giữ nguyên tham số của mô hình ngôn ngữ nền. Khi suy luận, MPRS chỉ sử dụng đầu vào dịch trực tiếp và áp dụng các phép biến đổi activation đã học trong quá trình sinh tự hồi quy. Nhờ vậy, mô hình có thể khai thác những tín hiệu dịch thuật tương tự MPP mà không cần thực hiện các bước sinh bản dịch trung gian.
+
+Để đánh giá hiệu quả của hai phương pháp, đồ án tiến hành thực nghiệm trên tập dữ liệu FLORES-200, bao gồm 10 ngôn ngữ và 90 hướng dịch đa ngôn ngữ. Ba mô hình ngôn ngữ lớn được sử dụng trong đánh giá là Llama 3-8B-Instruct, Qwen2.5-7B-Instruct và Qwen3.5-9B. Chất lượng bản dịch được đánh giá thông qua hai chỉ số BLEURT và COMET, là những thước đo dựa trên mô hình học máy nhằm đánh giá mức độ tương đồng về ngữ nghĩa và chất lượng bản dịch \cite{sellam-etal-2020-bleurt,rei-etal-2022-comet}. Tập dữ liệu FLORES-200 được lựa chọn nhằm đảm bảo khả năng đánh giá trên nhiều ngôn ngữ và hướng dịch khác nhau \cite{nllbteam2022languageleftbehindscaling}.
+
+Nhìn chung, nội dung nghiên cứu đã xây dựng được một quy trình hoàn chỉnh từ khai thác tri thức đa ngôn ngữ thông qua nhiều ngôn ngữ trung gian, phân tích các thành phần biểu diễn quan trọng của mô hình, cho đến học các phép biến đổi activation nhằm cải thiện chất lượng dịch thuật. Hai phương pháp MPP và MPRS không chỉ giải quyết vấn đề chất lượng dịch thuật từ hai góc độ khác nhau mà còn thể hiện khả năng kết hợp giữa kỹ thuật prompting và phân tích biểu diễn nội tại trong việc nâng cao năng lực đa ngôn ngữ của các mô hình ngôn ngữ lớn.
+
+\subsection{Các kết quả và đóng góp đạt được}
+
+Thông qua quá trình xây dựng phương pháp và thực nghiệm, đồ án đã đạt được một số kết quả và đóng góp chính như sau:
+
+\textbf{Thứ nhất, đề xuất thành công phương pháp Multi-Pivot Prompting nhằm cải thiện chất lượng dịch máy đa ngôn ngữ.}
+
+Khác với các phương pháp chỉ sử dụng một ngôn ngữ trung gian cố định, MPP thực hiện lựa chọn động nhiều ngôn ngữ pivot dựa trên chất lượng dịch thuật ước lượng của từng đường dịch. Việc kết hợp nhiều bản dịch ứng viên cùng cơ chế đánh giá và lọc chất lượng giúp mô hình tận dụng được những thông tin bổ trợ hữu ích, đồng thời giảm thiểu nguy cơ lan truyền lỗi từ các bước dịch trung gian. Các kết quả thực nghiệm cho thấy MPP đạt hiệu quả tốt hơn phương pháp dịch trực tiếp và các phương pháp prompting được sử dụng làm đối chứng trên cả ba mô hình được đánh giá.
+
+Cụ thể, trên mô hình Llama 3-8B-Instruct, MPP đạt 70.52 BLEURT và 84.91 COMET, cải thiện lần lượt 4.74 và 4.14 điểm so với phương pháp dịch trực tiếp. Trên Qwen2.5-7B-Instruct, phương pháp đạt 71.02 BLEURT và 85.30 COMET, tương ứng mức cải thiện 4.09 BLEURT và 3.18 COMET. Đối với Qwen3.5-9B, MPP đạt 75.10 BLEURT và 87.46 COMET, cao hơn phương pháp dịch trực tiếp lần lượt 0.82 và 0.50 điểm. Những kết quả này cho thấy việc khai thác nhiều đường dịch trung gian có chất lượng phù hợp là một hướng tiếp cận hiệu quả để cải thiện khả năng chuyển giao tri thức giữa các ngôn ngữ, đặc biệt trong những hướng dịch có chất lượng dịch trực tiếp còn hạn chế.
+
+\textbf{Thứ hai, xây dựng phương pháp Multi-Pivot Representation Steering nhằm chuyển hóa lợi ích của prompting thành các phép can thiệp trực tiếp trên biểu diễn nội tại.}
+
+Một đóng góp quan trọng của đồ án là không chỉ dừng lại ở việc sử dụng các bản dịch trung gian như thông tin bổ trợ trong prompt, mà còn nghiên cứu cách mô hình xử lý và tích hợp những thông tin này ở cấp độ biểu diễn nội tại. Thông qua phân tích tương phản giữa Direct Prompting và Multi-Pivot Prompting, nghiên cứu xác định các thành phần attention head và MLP layer có vai trò quan trọng trong quá trình xử lý các bản dịch ứng viên.
+
+Dựa trên kết quả phân tích, MPRS sử dụng các mạng MLP có quy mô nhỏ để học phép biến đổi activation tại những thành phần được lựa chọn. Phương pháp không yêu cầu cập nhật tham số của mô hình ngôn ngữ nền, qua đó hạn chế đáng kể chi phí huấn luyện so với việc tinh chỉnh toàn bộ mô hình. Đồng thời, việc giới hạn can thiệp vào các thành phần liên quan giúp phương pháp tập trung vào những biểu diễn có ảnh hưởng trực tiếp đến quá trình dịch thuật.
+
+Kết quả thực nghiệm cho thấy MPRS đạt được những cải thiện so với phương pháp dịch trực tiếp và các phương pháp activation steering được sử dụng làm đối chứng. Trên Llama 3-8B-Instruct, MPRS đạt 68.46 BLEURT và 82.91 COMET. Trên Qwen2.5-7B-Instruct, phương pháp đạt 70.00 BLEURT và 84.82 COMET. Đối với Qwen3.5-9B, MPRS đạt 74.28 BLEURT và 87.38 COMET, trong đó chỉ số COMET cao hơn phương pháp dịch trực tiếp 0.42 điểm.
+
+Đáng chú ý, MPRS thể hiện khả năng cải thiện rõ rệt trên những hướng dịch khó như các hướng dịch có ngôn ngữ đích là tiếng Hàn. Cụ thể, chỉ số BLEURT tăng 12.62 điểm trên Llama 3-8B-Instruct và 9.53 điểm trên Qwen2.5-7B-Instruct so với phương pháp dịch trực tiếp. Kết quả này cho thấy việc học các phép biến đổi biểu diễn có chọn lọc có thể khai thác hiệu quả hơn những tín hiệu dịch thuật tiềm ẩn bên trong mô hình.
+
+\textbf{Thứ ba, đạt được sự cân bằng giữa chất lượng dịch thuật và hiệu quả tính toán.}
+
+Bên cạnh chất lượng bản dịch, đồ án còn đánh giá chi phí tính toán của hai phương pháp. Mặc dù MPP mang lại những cải thiện về chất lượng dịch thuật, phương pháp phải thực hiện nhiều lượt sinh bản dịch thông qua các ngôn ngữ trung gian trước khi tạo ra kết quả cuối cùng. Điều này làm tăng số lượng token được xử lý và thời gian suy luận.
+
+MPRS được xây dựng nhằm khắc phục hạn chế này bằng cách chuyển hóa thông tin từ MPP thành các phép biến đổi activation có thể áp dụng trực tiếp trong quá trình sinh bản dịch. Kết quả thực nghiệm cho thấy MPRS giảm khoảng 8.8 lần số lượng token được xử lý so với MPP trên toàn bộ tập kiểm thử FLORES-200. Trong phép đo thời gian suy luận trên Qwen2.5-7B-Instruct, MPRS đạt tốc độ nhanh hơn khoảng 8.5 lần so với MPP. Mặc dù vậy, phương pháp chỉ bổ sung khoảng 2.24--2.56\% số lượng tham số có thể huấn luyện so với mô hình nền.
+
+Những kết quả này cho thấy MPRS có khả năng duy trì phần lớn lợi ích về chất lượng dịch thuật của MPP trong khi giảm đáng kể chi phí suy luận. Đây là đóng góp quan trọng về mặt thực tiễn, đặc biệt đối với các ứng dụng dịch máy đa ngôn ngữ cần xử lý số lượng lớn dữ liệu và có yêu cầu về thời gian phản hồi.
+
+\textbf{Thứ tư, thực hiện đánh giá và phân tích có hệ thống trên nhiều mô hình và hướng dịch khác nhau.}
+
+Đồ án đã tiến hành đánh giá trên ba mô hình ngôn ngữ lớn thuộc các dòng kiến trúc khác nhau, với 90 hướng dịch trên 10 ngôn ngữ của FLORES-200. Bên cạnh việc so sánh với các phương pháp prompting như English Pivot, Few-shot, Chain-of-Dictionary, TEaR và MAPS, nghiên cứu còn đánh giá MPRS với các phương pháp can thiệp biểu diễn như Activation Addition và Representation Fine-tuning.
+
+Ngoài ra, các thí nghiệm ablation được thực hiện nhằm phân tích ảnh hưởng của chiến lược lựa chọn pivot, trọng số tính điểm pivot, số lượng ngôn ngữ trung gian và kiến trúc MLP. Các kết quả cho thấy việc lựa chọn pivot dựa trên chất lượng dịch thuật, thực hiện đầy đủ hai bước dịch qua ngôn ngữ trung gian và lựa chọn chính xác các thành phần biểu diễn quan trọng đều đóng vai trò thiết yếu đối với hiệu quả của phương pháp.
+
+Thông qua những đánh giá này, đồ án không chỉ xác nhận hiệu quả của hai phương pháp đề xuất mà còn cung cấp cơ sở thực nghiệm cho việc nghiên cứu và ứng dụng các kỹ thuật khai thác biểu diễn nội tại nhằm cải thiện khả năng dịch thuật của mô hình ngôn ngữ lớn.
+
+\subsection{Hạn chế của nghiên cứu}
+
+Mặc dù đạt được những kết quả tích cực, các phương pháp được đề xuất trong đồ án vẫn tồn tại một số hạn chế cần được xem xét.
+
+\textbf{Thứ nhất, chi phí suy luận của Multi-Pivot Prompting vẫn còn tương đối lớn.}
+
+MPP cần thực hiện nhiều lượt sinh bản dịch qua các ngôn ngữ trung gian, trong đó mỗi ngôn ngữ pivot yêu cầu hai bước dịch trước khi tạo ra bản dịch cuối cùng. Mặc dù các thí nghiệm ablation cho thấy việc sử dụng khoảng 4--5 ngôn ngữ pivot mang lại hiệu quả tốt, số lượng lượt suy luận bổ sung vẫn làm tăng đáng kể thời gian xử lý và lượng token được sử dụng so với phương pháp dịch trực tiếp. Điều này có thể gây khó khăn khi triển khai phương pháp trong những môi trường có tài nguyên tính toán hạn chế hoặc yêu cầu tốc độ xử lý cao. MPRS đã phần nào khắc phục được hạn chế trên bằng cách loại bỏ các lượt sinh bản dịch trung gian tại thời điểm suy luận. Tuy nhiên, phương pháp này vẫn cần một giai đoạn huấn luyện riêng để xây dựng các mạng MLP điều chỉnh biểu diễn.
+
+\textbf{Thứ hai, MPRS vẫn phụ thuộc vào dữ liệu song ngữ trong giai đoạn huấn luyện.}
+
+Mặc dù không yêu cầu cập nhật tham số của mô hình ngôn ngữ nền, MPRS vẫn cần một lượng nhỏ dữ liệu song ngữ cho từng ngôn ngữ đích để tạo các bản dịch giả lập thông qua MPP và huấn luyện các mạng steering MLP. Do đó, khả năng áp dụng phương pháp trong những thiết lập hoàn toàn không có dữ liệu song ngữ (zero-resource) vẫn còn hạn chế. Đây là một vấn đề đáng quan tâm đối với các ngôn ngữ có rất ít tài nguyên số và dữ liệu dịch thuật.
+
+\textbf{Thứ ba, phạm vi đánh giá ngôn ngữ chưa bao quát đầy đủ các ngôn ngữ có nguồn tài nguyên cực thấp.}
+
+Các thực nghiệm hiện tại được tiến hành trên 10 ngôn ngữ thuộc một số nhóm ngôn ngữ lớn, bao gồm các ngôn ngữ thuộc hệ Ấn-Âu và Hán-Tạng. Mặc dù phạm vi này cho phép đánh giá trên nhiều hướng dịch khác nhau, kết quả chưa đủ để khẳng định khả năng tổng quát hóa của phương pháp đối với những ngôn ngữ có nguồn tài nguyên cực thấp, ít dữ liệu văn bản số hoặc có đặc điểm ngôn ngữ học khác biệt đáng kể so với các ngôn ngữ được sử dụng trong thực nghiệm. Do đó, hiệu quả của MPP và MPRS trong các thiết lập ngôn ngữ có mức độ thiếu hụt dữ liệu nghiêm trọng hơn vẫn cần được nghiên cứu và đánh giá bổ sung.
+
+\textbf{Thứ tư, MPRS chưa thể tái hiện hoàn toàn hiệu quả của Multi-Pivot Prompting trên mọi hướng dịch.}
+
+Mặc dù MPRS đạt được kết quả cạnh tranh với MPP trên cả ba mô hình được đánh giá, vẫn tồn tại khoảng cách nhất định về chất lượng dịch thuật giữa hai phương pháp. Khoảng cách này thể hiện rõ hơn trên một số hướng dịch khó, đặc biệt là các hướng dịch có ngôn ngữ đích là tiếng Hàn. Điều này cho thấy các bản dịch ứng viên được tạo ra từ những ngôn ngữ trung gian vẫn chứa những thông tin ngữ nghĩa, từ vựng và cấu trúc mà các phép biến đổi activation hiện tại chưa thể mã hóa và tái hiện đầy đủ. Bên cạnh đó, hiệu quả của MPRS phụ thuộc vào khả năng xác định chính xác các thành phần biểu diễn có liên quan đến quá trình tích hợp thông tin từ các bản dịch pivot. Việc lựa chọn chưa phù hợp hoặc can thiệp vào những thành phần ít liên quan có thể làm giảm hiệu quả của phương pháp. Những hạn chế trên cho thấy vẫn còn nhiều không gian để tiếp tục cải thiện khả năng tổng quát hóa, tính hiệu quả và mức độ thích ứng của các phương pháp được đề xuất.
+
+\subsection{Hướng phát triển trong tương lai}
+
+Từ những kết quả đạt được và các hạn chế đã phân tích, nghiên cứu có thể được tiếp tục phát triển theo một số hướng sau:
+
+\textbf{Thứ nhất, mở rộng MPRS sang thiết lập zero-resource.}
+
+Một hướng nghiên cứu quan trọng là giảm hoặc loại bỏ sự phụ thuộc của MPRS vào dữ liệu song ngữ trong giai đoạn huấn luyện. Thay vì yêu cầu các cặp câu song ngữ cho từng ngôn ngữ đích, có thể nghiên cứu các chiến lược học biểu diễn dựa trên dữ liệu đơn ngữ, tín hiệu tự giám sát hoặc các quan hệ ngữ nghĩa được chia sẻ giữa nhiều ngôn ngữ. Ngoài ra, việc khai thác các biểu diễn đã được học từ những ngôn ngữ có nguồn tài nguyên cao có thể mở ra khả năng chuyển giao các phép steering sang những ngôn ngữ chưa xuất hiện trong quá trình huấn luyện. Hướng phát triển này sẽ giúp mở rộng phạm vi ứng dụng của MPRS đối với các ngôn ngữ có nguồn tài nguyên hạn chế.
+
+\textbf{Thứ hai, cải thiện cơ chế lựa chọn và tích hợp các ngôn ngữ pivot.}
+
+Trong MPP, việc lựa chọn ngôn ngữ trung gian hiện tại chủ yếu dựa trên điểm số chất lượng dịch thuật ước lượng giữa các cặp ngôn ngữ. Trong tương lai, có thể nghiên cứu các cơ chế lựa chọn pivot thích ứng theo từng câu đầu vào, thay vì chỉ dựa trên chất lượng dịch thuật được ước lượng trên tập phát triển. Bên cạnh đó, có thể kết hợp thêm các thông tin về mức độ tương đồng ngôn ngữ, độ tin cậy của bản dịch, sự khác biệt về nội dung giữa các ứng viên và khả năng bổ trợ ngữ nghĩa giữa các đường dịch. Điều này có thể giúp giảm số lượng ngôn ngữ pivot cần sử dụng nhưng vẫn duy trì được chất lượng dịch thuật, qua đó cải thiện hiệu quả tính toán của MPP.
+
+\textbf{Thứ ba, nâng cao khả năng tái hiện biểu diễn của MPP trong MPRS.}
+
+Một hướng phát triển khác là nghiên cứu các kiến trúc steering có khả năng biểu diễn linh hoạt hơn để thu hẹp khoảng cách chất lượng giữa MPRS và MPP. Cụ thể, có thể xem xét các phép biến đổi activation có điều kiện theo ngữ cảnh, cơ chế điều chỉnh cường độ steering theo từng token hoặc từng hướng dịch, cũng như các kiến trúc có khả năng phối hợp thông tin giữa nhiều attention head và MLP layer. Ngoài ra, việc nghiên cứu sâu hơn mối quan hệ giữa các thành phần biểu diễn và thông tin ngôn ngữ được tích hợp từ các bản dịch pivot có thể giúp xác định chính xác hơn những vị trí cần can thiệp, từ đó nâng cao hiệu quả và tính ổn định của MPRS.
+
+\textbf{Thứ tư, mở rộng cơ chế phân tích biểu diễn sang các phương pháp cải thiện dịch thuật khác.}
+
+Khung phân tích cơ chế hoạt động được xây dựng trong nghiên cứu không chỉ giới hạn ở Multi-Pivot Prompting mà còn có tiềm năng áp dụng cho các phương pháp prompting khác. Trong tương lai, có thể sử dụng các cặp đầu vào tương phản giữa những chiến lược prompting khác nhau để xác định các thành phần biểu diễn liên quan đến việc tiếp nhận, xử lý và tích hợp thông tin bổ trợ. Từ đó, các phép biến đổi activation có thể được học nhằm chuyển hóa lợi ích của nhiều phương pháp prompting thành những can thiệp trực tiếp trong không gian biểu diễn của mô hình. Hướng tiếp cận này có thể mở rộng ứng dụng của kỹ thuật representation steering sang nhiều nhiệm vụ xử lý ngôn ngữ tự nhiên khác ngoài dịch máy.
+
+\textbf{Thứ năm, mở rộng phạm vi thực nghiệm và đánh giá khả năng tổng quát hóa.}
+
+Các nghiên cứu tiếp theo cần mở rộng đánh giá sang nhiều ngôn ngữ hơn, đặc biệt là những ngôn ngữ có nguồn tài nguyên cực thấp và các nhóm ngôn ngữ chưa được khảo sát trong thực nghiệm hiện tại. Đồng thời, cần đánh giá phương pháp trên nhiều kiến trúc mô hình, quy mô tham số và thiết lập dịch thuật khác nhau nhằm xác định mức độ phụ thuộc của hiệu quả phương pháp vào kiến trúc mô hình nền. Bên cạnh các chỉ số BLEURT và COMET, có thể bổ sung đánh giá của con người để xem xét sâu hơn tính chính xác về ngữ nghĩa, độ tự nhiên, tính nhất quán và khả năng bảo toàn thông tin của bản dịch.
+
+Nhìn chung, các hướng phát triển trên tập trung vào ba mục tiêu chính: mở rộng khả năng ứng dụng của phương pháp trong điều kiện thiếu tài nguyên, nâng cao chất lượng và tính thích ứng của các phép can thiệp biểu diễn, đồng thời cải thiện hiệu quả tính toán khi triển khai trên quy mô lớn.
+
+Tổng kết lại, đồ án đã đề xuất và xây dựng hai phương pháp Multi-Pivot Prompting và Multi-Pivot Representation Steering nhằm cải thiện chất lượng dịch máy đa ngôn ngữ bằng cách khai thác tri thức từ nhiều ngôn ngữ trung gian và điều chỉnh trực tiếp biểu diễn nội tại của mô hình ngôn ngữ lớn. Các kết quả thực nghiệm trên FLORES-200 cho thấy hai phương pháp có khả năng cải thiện chất lượng dịch thuật trên nhiều mô hình và hướng dịch khác nhau. Đặc biệt, MPRS cho thấy tiềm năng chuyển hóa những lợi ích của quá trình prompting nhiều bước thành các phép can thiệp biểu diễn có chi phí suy luận thấp hơn đáng kể. Những kết quả này không chỉ góp phần giải quyết bài toán nâng cao chất lượng dịch máy many-to-many mà còn mở ra hướng nghiên cứu kết hợp giữa prompting, phân tích cơ chế hoạt động và representation steering trong việc khai thác hiệu quả năng lực đa ngôn ngữ của các mô hình ngôn ngữ lớn.

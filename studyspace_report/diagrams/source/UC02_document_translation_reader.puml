@@ -1,0 +1,45 @@
+@startuml UC02
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam handwritten false
+left to right direction
+title UC02 – Quản lý tài liệu, dịch máy và trình đọc
+actor "Người học" as Student
+actor "Dịch vụ dịch máy / LLM" as LLM <<external>>
+rectangle "StudySpace" {
+  usecase "Tải lên tài liệu\n(CS-05)" as CS05
+  usecase "Dịch tài liệu\n(CS-06)" as CS06
+  usecase "Theo dõi tiến trình dịch\n(CS-07)" as CS07
+  usecase "Tải bản dịch\n(CS-08)" as CS08
+  usecase "Đọc và đối chiếu tài liệu\n(CS-09)" as CS09
+  usecase "Dịch lại đoạn đã chọn\n(CS-10)" as CS10
+  usecase "Đánh dấu đoạn văn\n(CS-11)" as CS11
+  usecase "Ghi chú theo đoạn\n(CS-12)" as CS12
+  usecase "Giải thích đoạn bằng AI\n(CS-13)" as CS13
+  usecase "Thảo luận đoạn với AI\n(CS-14)" as CS14
+  usecase "Kiểm tra tệp và hạn mức" as V
+  usecase "Trích xuất chữ / OCR" as OCR
+  usecase "Dịch theo vùng chữ" as TR
+  usecase "Dàn trang bản dịch" as LY
+}
+Student --> CS05
+Student --> CS06
+Student --> CS07
+Student --> CS08
+Student --> CS09
+CS05 ..> V : <<include>>
+CS06 ..> OCR : <<include>>
+CS06 ..> TR : <<include>>
+CS06 ..> LY : <<include>>
+CS10 ..> CS09 : <<extend>>
+CS11 ..> CS09 : <<extend>>
+CS12 ..> CS09 : <<extend>>
+CS13 ..> CS09 : <<extend>>
+CS14 ..> CS09 : <<extend>>
+CS07 ..> CS06 : <<extend>>
+TR --> LLM
+CS10 --> LLM
+CS13 --> LLM
+CS14 --> LLM
+@enduml

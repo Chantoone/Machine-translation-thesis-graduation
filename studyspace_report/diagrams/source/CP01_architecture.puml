@@ -1,0 +1,42 @@
+@startuml CP01
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+title CP01 – Kiến trúc thành phần StudySpace (xác minh một phần: chỉ khối [V] có trong app/)
+node "Trình duyệt" {
+  [Ứng dụng ReactJS\n(thiết kế đề xuất)] as FE
+}
+node "Máy chủ ứng dụng" {
+  package "FastAPI (thiết kế đề xuất)" {
+    [Routers API\nauth, subjects, documents,\nnotes, assistant, practice,\nanalytics, planner, resources, admin] as API
+    [Dịch vụ tài khoản\nvà phân quyền] as AUTH
+    [Dịch vụ quản lý tài liệu\nvà hạn mức] as DOC
+    [Dịch vụ AI hỗ trợ\n(hỏi đáp, luyện tập,\nphân tích, kế hoạch)] as AI
+  }
+  package "Phân hệ xử lý tài liệu và dịch máy" {
+    [Trích xuất chữ / OCR [V]\nmake_layout_pdf, extract_regions] as OCR
+    [Dịch theo lô [V]\ntranslate_many, translate_batch] as TR
+    [Dàn trang PDF [V]\nrender_regions, append_overflow] as LY
+  }
+}
+database "PostgreSQL\n(thiết kế đề xuất)" as DB
+folder "Lưu trữ tệp\n(thiết kế đề xuất)" as FS
+cloud "Dịch vụ dịch máy / LLM\n(API tương thích Anthropic [V])" as LLM
+[Tesseract OCR [V]] as TESS
+FE --> API : HTTPS / JSON
+API --> AUTH
+API --> DOC
+API --> AI
+DOC --> OCR
+OCR --> TESS
+OCR --> TR
+TR --> LLM : HTTPS
+TR --> LY
+AI --> LLM
+AUTH --> DB
+DOC --> DB
+DOC --> FS
+AI --> DB
+LY --> FS
+note bottom of OCR : [V] = đã xác minh trong app/main.py,\napp/document_layout.py (bản demo Gradio).
+@enduml

@@ -1,0 +1,139 @@
+@startuml CL01
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+title CL01 – Domain class diagram (thiết kế đề xuất)
+class User {
+  +id : UUID
+  +email : string
+  +displayName : string
+  +role : Role
+  +quotaBytes : long
+  +usedBytes : long
+  +uiLanguage : string
+  +status : string
+}
+class Subject {
+  +id
+  +name : string
+  +description : string
+}
+class Document {
+  +id
+  +title : string
+  +fileType : string
+  +sizeBytes : long
+  +pageCount : int
+  +sourceLanguage : string
+  +visibility : Visibility
+}
+class TranslationJob {
+  +id
+  +targetLanguage : string
+  +status : JobStatus
+  +progress : float
+  +errorMessage : string
+}
+class TextRegion {
+  +id
+  +pageNo : int
+  +bbox : Rect
+  +sourceText : string
+  +translatedText : string
+  +ocrConfidence : float
+}
+class Note {
+  +id
+  +pageNo : int
+  +content : string
+}
+class Highlight {
+  +id
+  +pageNo : int
+  +selectedText : string
+}
+class Conversation {
+  +id
+  +title : string
+}
+class Message {
+  +id
+  +role : string
+  +content : string
+}
+class Citation {
+  +id
+  +pageNo : int
+  +passage : string
+  +isExternal : bool
+}
+class PracticeSet {
+  +id
+  +difficulty : string
+  +questionCount : int
+}
+class Question {
+  +id
+  +type : QuestionType
+  +stem : string
+  +correctAnswer : string
+  +explanation : string
+}
+class PracticeAttempt {
+  +id
+  +startedAt
+  +finishedAt
+}
+class AttemptAnswer {
+  +answer : string
+  +isCorrect : bool
+  +feedback : string
+}
+class StudyPlan {
+  +id
+  +examDate : date
+  +goal : string
+  +availability : json
+}
+class StudySession {
+  +id
+  +scheduledDate : date
+  +durationMin : int
+  +status : string
+}
+class SharedResource {
+  +id
+  +category : string
+  +moderationStatus : string
+}
+class ResourceReport {
+  +id
+  +reason : string
+  +status : string
+}
+User "1" -- "0..*" Subject : sở hữu
+Subject "1" *-- "0..*" Document
+Document "1" -- "0..*" TranslationJob
+TranslationJob "1" *-- "0..*" TextRegion
+Document "1" -- "0..*" Note
+Document "1" -- "0..*" Highlight
+User "1" -- "0..*" Note
+User "1" -- "0..*" Highlight
+Subject "1" -- "0..*" Conversation
+Conversation "1" *-- "0..*" Message
+Message "1" *-- "0..*" Citation
+Citation "0..*" -- "0..1" Document
+Subject "1" -- "0..*" PracticeSet
+PracticeSet "1" *-- "1..*" Question
+Question "0..*" -- "0..1" Document : nguồn
+PracticeSet "1" -- "0..*" PracticeAttempt
+PracticeAttempt "1" *-- "0..*" AttemptAnswer
+AttemptAnswer "0..*" -- "1" Question
+User "1" -- "0..*" StudyPlan
+StudyPlan "1" *-- "0..*" StudySession
+StudySession "0..*" -- "0..1" Document
+Document "1" -- "0..1" SharedResource : chia sẻ
+User "0..*" -- "0..*" SharedResource : lưu
+SharedResource "1" -- "0..*" ResourceReport
+User "1" -- "0..*" ResourceReport : gửi
+@enduml

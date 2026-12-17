@@ -3,7 +3,6 @@
 
 \subsection{Phát biểu bài toán}
 
-Trong đồ án này, chúng tôi tập trung nghiên cứu bài toán dịch máy đa ngôn ngữ sử dụng mô hình ngôn ngữ lớn (Large Language Models -- LLMs), với mục tiêu cải thiện chất lượng dịch giữa nhiều cặp ngôn ngữ khác nhau. Mặc dù các LLM hiện đại có khả năng xử lý nhiều ngôn ngữ trong cùng một mô hình, hiệu năng dịch vẫn có sự khác biệt đáng kể giữa các hướng dịch. Đặc biệt, mô hình thường gặp khó khăn khi dịch giữa những ngôn ngữ có mức độ tài nguyên hạn chế hoặc không có sự hỗ trợ trực tiếp tốt trong quá trình huấn luyện \cite{zhu-etal-2024-multilingual}.
 
 Xét một câu nguồn $x$ thuộc ngôn ngữ $s$ và yêu cầu dịch sang ngôn ngữ đích $t$. Mục tiêu của hệ thống là sinh ra câu dịch $y$ sao cho nội dung ngữ nghĩa của câu nguồn được bảo toàn, đồng thời câu đầu ra có tính tự nhiên và phù hợp với ngôn ngữ đích. Với mô hình ngôn ngữ lớn có tham số $\Phi$, phương pháp dịch trực tiếp (Direct Prompting) có thể được biểu diễn dưới dạng:
 

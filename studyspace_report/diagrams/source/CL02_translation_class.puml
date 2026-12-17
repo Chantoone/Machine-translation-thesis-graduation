@@ -1,0 +1,67 @@
+@startuml CL02
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+title CL02 – Class diagram chi tiết phân hệ dịch tài liệu
+note as N
+Mức trừu tượng: lớp/hàm có stereotype verified lấy từ app/main.py và app/document_layout.py (bản demo, mô-đun hàm);
+lớp <<proposed>> là lớp phân tích cho hệ thống FastAPI, chưa có mã nguồn.
+end note
+class Region <<dataclass, verified>> {
+  +rect : Rect
+  +text : string
+  +lines : Rect[]
+  +size : float
+  +color : tuple
+  +background : tuple
+  +confidence : float
+}
+class DocumentLayoutModule <<module, verified>> {
+  +extract_regions(image, page_rect, language) : Region[]
+  +render_regions(page, regions, translations) : tuple[]
+  +append_overflow(document, entries)
+}
+class TranslationModule <<module, verified>> {
+  +translate_many(texts, source, target) : string[]
+  +translate_batch(texts, source, target, model, base_url, key)
+  +request_batch(...)
+  +split_text(text, limit) : string[]
+}
+class InvalidTranslation <<exception, verified>>
+class DocumentPipeline <<module, verified>> {
+  +make_layout_pdf(path, ocr_language, source, target) : string
+  +build_layout_pdf(output, path, ...)
+  +cached_document(data, suffix, ...) : bytes
+}
+class DocumentRouter <<proposed>> {
+  +upload()
+  +startTranslation()
+  +getJobStatus()
+  +downloadResult()
+}
+class TranslationJobService <<proposed>> {
+  +createJob(documentId, targetLanguage)
+  +runJob(jobId)
+  +updateProgress(jobId, value)
+  +markFailed(jobId, reason)
+}
+class DocumentRepository <<proposed>> {
+  +save(document)
+  +findById(id)
+  +listBySubject(subjectId)
+}
+class FileStorage <<proposed>> {
+  +put(key, bytes)
+  +get(key) : bytes
+}
+class TranslationJob <<proposed>>
+DocumentRouter ..> TranslationJobService
+TranslationJobService ..> DocumentPipeline : gọi
+TranslationJobService ..> DocumentRepository
+TranslationJobService ..> FileStorage
+TranslationJobService --> TranslationJob
+DocumentPipeline ..> DocumentLayoutModule
+DocumentPipeline ..> TranslationModule
+DocumentLayoutModule ..> Region : tạo / dùng
+TranslationModule ..> InvalidTranslation : ném
+@enduml

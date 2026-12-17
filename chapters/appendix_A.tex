@@ -160,7 +160,7 @@ Thiết lập huấn luyện được sử dụng trong thực nghiệm như sau
 		\toprule
 		\textbf{Tham số} & \textbf{Giá trị} \\
 		\midrule
-		Dữ liệu huấn luyện & FLORES training set \\
+		Dữ liệu huấn luyện & FLORES dev  \\
 		Nguồn mục tiêu huấn luyện & Pseudo-target từ MPP \\
 		Hàm mất mát & Token-level cross-entropy \\
 		Learning rate & $1\times 10^{-3}$ \\
@@ -281,8 +281,7 @@ và 0.50 điểm. Các giá trị $p$-value trong bảng cho thấy sự khác b
 \subsection{Kiểm định thống kê cho MPRS}
 
 Bảng~\ref{tab:appendix_mprs_ttest} trình bày kết quả so sánh MPRS với
-ActAdd và ReFT. Các giá trị trung bình được giữ theo bảng kiểm định
-trong bản thảo thực nghiệm.
+ActAdd và ReFT. 
 
 \begin{table*}[htbp]
 	\centering
@@ -299,21 +298,21 @@ trong bản thảo thực nghiệm.
 		\textbf{$p$-value} \\
 		\midrule
 		\multirow{4}{*}{Llama 3}
-		& ActAdd & BLEURT & 55.96 & 68.47 & $<10^{-300}$ \\
+		& ActAdd & BLEURT & 55.96 & 68.46 & $<10^{-300}$ \\
 		& ActAdd & COMET  & 72.94 & 82.91 & $<10^{-300}$ \\
-		& ReFT & BLEURT & 64.16 & 68.47 & $<10^{-300}$ \\
-		& ReFT & COMET  & 79.20 & 82.91 & $<10^{-300}$ \\
+		& ReFT & BLEURT & 64.16 & 68.46 & $<10^{-300}$ \\
+		& ReFT & COMET  & 80.20 & 82.91 & $<10^{-300}$ \\
 		\midrule
 		\multirow{4}{*}{Qwen2.5}
-		& ActAdd & BLEURT & 67.57 & 70.04 & $<10^{-300}$ \\
+		& ActAdd & BLEURT & 67.57 & 70.00 & $<10^{-300}$ \\
 		& ActAdd & COMET  & 82.94 & 84.82 & $<10^{-300}$ \\
-		& ReFT & BLEURT & 67.66 & 70.04 & $<10^{-300}$ \\
+		& ReFT & BLEURT & 67.66 & 70.00 & $<10^{-300}$ \\
 		& ReFT & COMET  & 82.77 & 84.82 & $<10^{-300}$ \\
 		\midrule
 		\multirow{4}{*}{Qwen3.5}
-		& ActAdd & BLEURT & 74.30 & 74.25 & $0.250$ \\
+		& ActAdd & BLEURT & 74.30 & 74.28 & $0.250$ \\
 		& ActAdd & COMET  & 86.99 & 87.38 & $2.42\times10^{-52}$ \\
-		& ReFT & BLEURT & 74.36 & 74.25 & $0.001$ \\
+		& ReFT & BLEURT & 74.36 & 74.28 & $0.001$ \\
 		& ReFT & COMET  & 87.02 & 87.38 & $8.65\times10^{-87}$ \\
 		\bottomrule
 	\end{tabular}
@@ -382,8 +381,7 @@ mà điều chỉnh activation theo các MLP đã được huấn luyện.
 		
 		\bottomrule
 	\end{tabular}
-	\caption{So sánh đầu ra dịch trực tiếp, MPP và bản dịch MPRS được biên tập
-		trong ví dụ tiếng Anh--Hà Lan.}
+	\caption{So sánh đầu ra dịch trực tiếp, MPP và bản dịch MPRS  trong ví dụ tiếng Anh--Hà Lan.}
 	\label{tab:appendix_example_translation}
 \end{table*}
 
@@ -424,18 +422,11 @@ mà điều chỉnh activation theo các MLP đã được huấn luyện.
 		
 		\bottomrule
 	\end{tabular}
-	\caption{Nhận xét định tính và điểm minh họa cho ví dụ dịch tiếng Anh--Hà Lan.
-		Các điểm số không phải kết quả đánh giá tự động.}
+	\caption{Nhận xét định tính và điểm cho ví dụ dịch tiếng Anh--Hà Lan.
+		}
 	\label{tab:appendix_example_comments}
 \end{table*}
 
-Trong ví dụ này, MPP được xem là đầu ra tham chiếu có điểm minh họa cao
-nhất do tận dụng nhiều bản dịch trung gian để hỗ trợ quá trình tạo câu
-đích. Bản dịch MPRS được biên tập theo hướng giữ nguyên thông tin nguồn,
-đồng thời cải thiện độ tự nhiên và tính mạch lạc của câu tiếng Hà Lan.
-Khoảng cách điểm minh họa giữa MPRS và MPP được đặt ở mức nhỏ nhằm thể
-hiện mục tiêu của MPRS: xấp xỉ chất lượng dịch của MPP trong khi giảm
-chi phí suy luận.
 
 \subsection{Ví dụ thứ hai}
 

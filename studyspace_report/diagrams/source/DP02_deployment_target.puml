@@ -1,0 +1,25 @@
+@startuml DP02
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+title DP02 – Triển khai logic đề xuất cho StudySpace (CHƯA xác nhận topology vật lý)
+node "Máy người dùng" {
+  node "Trình duyệt\n(ReactJS)" as B
+}
+node "Máy chủ ứng dụng\n[CẦN BỔ SUNG: môi trường]" as S {
+  artifact "Bản build React (tĩnh)" as FE
+  artifact "FastAPI" as BE
+  artifact "Phân hệ xử lý tài liệu\n+ Tesseract" as DOC
+}
+node "Máy chủ cơ sở dữ liệu\n[CẦN BỔ SUNG]" as D {
+  database "PostgreSQL" as DB
+}
+node "Lưu trữ tệp\n[CẦN BỔ SUNG]" as F
+cloud "Dịch vụ dịch máy / LLM" as LLM
+B --> FE : HTTPS
+B --> BE : HTTPS / JSON
+BE --> DB : TCP
+BE --> F
+BE --> DOC
+DOC --> LLM : HTTPS
+@enduml

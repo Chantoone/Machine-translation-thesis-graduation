@@ -1,0 +1,20 @@
+@startuml DP01
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+title DP01 – Triển khai bản demo hiện có (đã xác minh từ app/README.md và app/main.py)
+node "Máy người dùng" {
+  node "Trình duyệt" as B
+}
+node "Máy chạy thử cục bộ\n(cấu hình: [CẦN BỔ SUNG])" as H {
+  node "Tiến trình Python\n(python main.py)" as P {
+    artifact "app/main.py\n(Gradio)" as M
+    artifact "app/document_layout.py" as L
+  }
+  node "Tesseract OCR" as T
+}
+cloud "Dịch vụ dịch (API tương thích Anthropic)\nCLAUDE_BASE_URL / CLAUDE_MODEL" as API
+B --> P : HTTP localhost
+P --> T : gọi cục bộ (pytesseract)
+P --> API : HTTPS
+@enduml

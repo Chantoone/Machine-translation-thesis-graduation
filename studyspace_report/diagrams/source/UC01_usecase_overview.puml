@@ -1,0 +1,43 @@
+@startuml UC01
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam handwritten false
+left to right direction
+title UC01 – Use Case tổng quan StudySpace (thiết kế đề xuất từ brief)
+actor "Khách" as Guest
+actor "Người dùng\nđã đăng nhập" as User
+actor "Người học" as Student
+actor "Quản trị viên" as Admin
+actor "Dịch vụ dịch máy / LLM\n(hệ thống ngoài)" as LLM <<external>>
+User <|-- Student
+User <|-- Admin
+rectangle "StudySpace" {
+  usecase "Đăng ký tài khoản" as CS01
+  usecase "Đăng nhập" as CS02
+  usecase "Quản lý hồ sơ và cài đặt" as CS03
+  usecase "Quản lý môn học" as CS04
+  usecase "Quản lý tài liệu và dịch máy\n(chi tiết: UC02)" as G1
+  usecase "Đọc và tương tác tài liệu\n(chi tiết: UC02)" as G2
+  usecase "Trợ lý AI, luyện tập, phân tích\n(chi tiết: UC03)" as G3
+  usecase "Lập kế hoạch học tập\n(chi tiết: UC04)" as G4
+  usecase "Tài nguyên công khai\n(chi tiết: UC04)" as G5
+  usecase "Quản trị hệ thống\n(chi tiết: UC04)" as G6
+}
+Guest --> CS01
+Guest --> CS02
+User --> CS02
+Student --> CS03
+Student --> CS04
+Student --> G1
+Student --> G2
+Student --> G3
+Student --> G4
+Student --> G5
+Admin --> G6
+G1 --> LLM
+G2 --> LLM
+G3 --> LLM
+G4 --> LLM
+note bottom of G1 : Các nhóm G1–G6 là gói gộp để\ntách sơ đồ chi tiết, không phải use case đơn lẻ.
+@enduml

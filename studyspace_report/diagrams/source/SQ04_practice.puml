@@ -1,0 +1,37 @@
+@startuml SQ04
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+title SQ04 – Tạo, làm và chấm bài luyện tập (thiết kế đề xuất)
+actor "Người học" as U
+participant "Ứng dụng React" as FE
+participant "FastAPI Router" as API
+participant "PracticeService" as PS
+database PostgreSQL as DB
+participant "Dịch vụ LLM" as LLM
+U -> FE : chọn phạm vi, số câu, độ khó, loại
+FE -> API : POST tạo bộ câu hỏi
+API -> PS : generate(tham số)
+PS -> DB : lấy nội dung tài liệu
+alt có nội dung
+  PS -> LLM : yêu cầu sinh câu hỏi
+  LLM --> PS : câu hỏi, đáp án, giải thích
+  PS -> DB : lưu PracticeSet, Question
+  API --> FE : bộ câu hỏi
+  U -> FE : trả lời và nộp bài
+  FE -> API : POST nộp bài
+  API -> PS : grade(attempt)
+  loop từng câu
+    alt trắc nghiệm hoặc đúng/sai
+      PS -> PS : so khớp đáp án
+    else tự luận
+      PS -> LLM : đánh giá câu trả lời
+      LLM --> PS : nhận xét, khái niệm thiếu
+    end
+  end
+  PS -> DB : lưu PracticeAttempt, AttemptAnswer
+  API --> FE : kết quả, giải thích
+else không có tài liệu
+  API --> FE : thông báo chưa có tài liệu
+end
+@enduml

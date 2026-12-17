@@ -1,0 +1,35 @@
+@startuml UC03
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam handwritten false
+left to right direction
+title UC03 – Trợ lý AI, luyện tập và phân tích học tập
+actor "Người học" as Student
+actor "Dịch vụ dịch máy / LLM" as LLM <<external>>
+rectangle "StudySpace" {
+  usecase "Hỏi đáp AI theo tài liệu\n(CS-15)" as CS15
+  usecase "Tóm tắt tài liệu\n(CS-16)" as CS16
+  usecase "Xem lịch sử hội thoại" as HIS
+  usecase "Dẫn nguồn tài liệu và trang" as CIT
+  usecase "Tạo bộ câu hỏi luyện tập\n(CS-17)" as CS17
+  usecase "Làm bài luyện tập\n(CS-18)" as CS18
+  usecase "Chấm bài và giải thích" as GR
+  usecase "Xem phân tích học tập\n(CS-19)" as CS19
+  usecase "Xem đề xuất tài liệu ôn tập" as REC
+}
+Student --> CS15
+Student --> CS16
+Student --> HIS
+Student --> CS17
+Student --> CS18
+Student --> CS19
+CS15 ..> CIT : <<include>>
+CS16 ..> CIT : <<include>>
+CS18 ..> GR : <<include>>
+REC ..> CS19 : <<extend>>
+CS15 --> LLM
+CS16 --> LLM
+CS17 --> LLM
+GR --> LLM
+@enduml

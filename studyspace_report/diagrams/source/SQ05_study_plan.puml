@@ -1,0 +1,30 @@
+@startuml SQ05
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+title SQ05 – Lập kế hoạch học (thiết kế đề xuất)
+actor "Người học" as U
+participant "Ứng dụng React" as FE
+participant "FastAPI Router" as API
+participant "PlannerService" as PL
+database PostgreSQL as DB
+U -> FE : nhập ngày thi, tài liệu, thời gian khả dụng
+FE -> API : POST tạo kế hoạch
+API -> PL : createPlan(tham số)
+PL -> DB : lấy khối lượng tài liệu và kết quả luyện tập
+PL -> PL : ước lượng thời gian cần và thời gian khả dụng
+alt đủ thời gian
+  PL -> PL : chia phiên học, phân bổ theo ngày
+  PL -> DB : lưu StudyPlan, StudySession
+  API --> FE : lịch học
+else không đủ thời gian
+  PL --> API : cảnh báo thiếu thời gian
+  API --> FE : cảnh báo và gợi ý điều chỉnh
+end
+opt hoàn thành hoặc dời phiên
+  U -> FE : đánh dấu hoàn thành / dời
+  FE -> API : PATCH phiên học
+  API -> DB : cập nhật StudySession
+  API --> FE : lịch đã cập nhật
+end
+@enduml

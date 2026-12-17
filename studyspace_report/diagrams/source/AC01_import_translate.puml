@@ -1,0 +1,57 @@
+@startuml AC01
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+title AC01 – Hoạt động nhập và dịch tài liệu (bước lỗi dựa trên app/main.py; bước còn lại đề xuất)
+|Người học|
+start
+:Chọn môn học, tệp và ngôn ngữ nguồn/đích;
+:Gửi yêu cầu dịch;
+|Hệ thống|
+if (Có tệp?) then ([không])
+  :Báo "Hãy chọn một tệp";
+  stop
+endif
+if (Định dạng được hỗ trợ?) then ([không])
+  :Báo tệp không hỗ trợ;
+  stop
+endif
+if (Dung lượng ≤ giới hạn và đủ hạn mức?) then ([không])
+  :Báo vượt giới hạn / hạn mức;
+  stop
+endif
+if (Ngôn ngữ nguồn ≠ đích?) then ([không])
+  :Báo ngôn ngữ trùng nhau;
+  stop
+endif
+:Hiển thị bản gốc, tạo tác vụ dịch;
+repeat
+  if (Trang có chữ và không có ảnh?) then ([có])
+    :Đọc khối chữ trực tiếp từ PDF;
+  else ([không])
+    :Dựng ảnh trang và OCR;
+  endif
+  :Chia vùng chữ thành lô và dịch;
+  |Dịch vụ dịch máy|
+  :Trả bản dịch theo mã vùng;
+  |Hệ thống|
+  if (Đủ mã vùng, đúng định dạng?) then ([không])
+    :Thử lại một lần;
+    if (Vẫn sai?) then ([có])
+      :Đánh dấu dịch thất bại;
+      stop
+    endif
+  endif
+  :Che chữ nguồn, chèn bản dịch vào trang;
+  :Cập nhật tiến độ;
+repeat while (Còn trang?) is ([còn])
+if (Tìm thấy chữ trong tài liệu?) then ([không])
+  :Báo không tìm thấy chữ;
+  stop
+endif
+:Thêm trang "Bản dịch bổ sung" nếu có vùng thiếu chỗ;
+:Lưu PDF kết quả, trạng thái hoàn tất;
+|Người học|
+:Xem đối chiếu và tải bản dịch;
+stop
+@enduml

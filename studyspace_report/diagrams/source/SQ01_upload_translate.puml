@@ -1,0 +1,46 @@
+@startuml SQ01
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+title SQ01 – Tải lên và dịch tài liệu (polling là đề xuất; bước xử lý dựa trên app/main.py)
+actor "Người học" as U
+participant "Ứng dụng React" as FE
+participant "FastAPI Router" as API
+participant "TranslationJobService" as JOB
+participant "DocumentPipeline" as PIPE
+participant "TranslationModule" as TR
+participant "FileStorage" as FS
+database PostgreSQL as DB
+participant "Dịch vụ LLM" as LLM
+U -> FE : chọn tệp, ngôn ngữ
+FE -> API : POST tài liệu
+API -> API : kiểm tra quyền, định dạng, dung lượng, hạn mức
+alt hợp lệ
+  API -> FS : lưu tệp
+  API -> DB : tạo Document, TranslationJob(pending)
+  API --> FE : jobId
+  API ->> JOB : runJob(jobId) (nền)
+  loop từng trang
+    JOB -> PIPE : trích xuất / OCR vùng chữ
+    PIPE -> TR : translate_many(vùng chữ)
+    TR -> LLM : yêu cầu dịch theo lô
+    LLM --> TR : JSON id/text
+    opt kết quả sai định dạng
+      TR -> LLM : thử lại một lần
+    end
+    TR --> PIPE : bản dịch
+    PIPE -> PIPE : dàn trang
+    JOB -> DB : cập nhật progress
+  end
+  JOB -> FS : lưu PDF kết quả
+  JOB -> DB : status = completed
+  loop đến khi completed hoặc failed
+    FE -> API : GET trạng thái tác vụ
+    API --> FE : status, progress
+  end
+  FE --> U : hiển thị bản đối chiếu
+else không hợp lệ
+  API --> FE : lỗi 4xx
+  FE --> U : thông báo lỗi
+end
+@enduml

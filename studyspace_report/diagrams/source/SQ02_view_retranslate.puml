@@ -1,0 +1,34 @@
+@startuml SQ02
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+title SQ02 – Xem bản dịch và dịch lại đoạn văn (thiết kế đề xuất)
+actor "Người học" as U
+participant "Ứng dụng React" as FE
+participant "FastAPI Router" as API
+participant "TranslationModule" as TR
+participant "FileStorage" as FS
+database PostgreSQL as DB
+participant "Dịch vụ LLM" as LLM
+U -> FE : mở tài liệu
+FE -> API : GET tài liệu và bản dịch
+API -> DB : kiểm tra quyền sở hữu
+alt có quyền
+  API -> FS : đọc bản gốc và bản dịch
+  API --> FE : tệp / dữ liệu trang
+  FE --> U : hiển thị đối chiếu
+  U -> FE : chọn đoạn, "Dịch lại"
+  FE -> API : POST dịch lại(đoạn, ngôn ngữ)
+  API -> TR : translate_many([đoạn])
+  TR -> LLM : yêu cầu dịch
+  alt thành công
+    LLM --> TR : bản dịch mới
+    API -> DB : lưu translated_text của vùng
+    API --> FE : bản dịch mới
+  else lỗi dịch vụ
+    API --> FE : lỗi, giữ bản cũ
+  end
+else không có quyền
+  API --> FE : 403 / 404
+end
+@enduml

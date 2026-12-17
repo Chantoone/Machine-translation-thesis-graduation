@@ -1,0 +1,33 @@
+@startuml UC04
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam handwritten false
+left to right direction
+title UC04 – Lập kế hoạch, tài nguyên công khai và quản trị
+actor "Người học" as Student
+actor "Khách" as Guest
+actor "Quản trị viên" as Admin
+actor "Dịch vụ dịch máy / LLM" as LLM <<external>>
+rectangle "StudySpace" {
+  usecase "Cấu hình kế hoạch học\n(CS-20)" as CS20
+  usecase "Theo dõi và điều chỉnh phiên học\n(CS-21)" as CS21
+  usecase "Chia sẻ tài nguyên công khai\n(CS-22)" as CS22
+  usecase "Tìm kiếm và xem trước tài nguyên\n(CS-23)" as CS23
+  usecase "Lưu tài nguyên\n(CS-24)" as CS24
+  usecase "Báo cáo vi phạm\n(CS-25)" as CS25
+  usecase "Quản lý người dùng và hạn mức\n(CS-26)" as CS26
+  usecase "Kiểm duyệt tài nguyên\n(CS-27)" as CS27
+}
+Student --> CS20
+Student --> CS21
+Student --> CS22
+Student --> CS23
+Guest --> CS23
+Student --> CS24
+Student --> CS25
+Admin --> CS26
+Admin --> CS27
+CS20 --> LLM
+note right of Guest : Việc Khách xem tài nguyên công khai\nlà giả định thiết kế, brief chưa nêu rõ.
+@enduml

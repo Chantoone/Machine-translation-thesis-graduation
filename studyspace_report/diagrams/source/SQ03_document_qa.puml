@@ -1,0 +1,28 @@
+@startuml SQ03
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+title SQ03 – Hỏi đáp AI theo tài liệu (thiết kế đề xuất)
+actor "Người học" as U
+participant "Ứng dụng React" as FE
+participant "FastAPI Router" as API
+participant "AssistantService" as AS
+database PostgreSQL as DB
+participant "Dịch vụ LLM" as LLM
+U -> FE : nhập câu hỏi, chọn phạm vi
+FE -> API : POST câu hỏi(conversationId, phạm vi)
+API -> DB : kiểm tra quyền với các tài liệu trong phạm vi
+API -> AS : answer(câu hỏi, phạm vi)
+AS -> DB : lấy đoạn tài liệu liên quan
+AS -> LLM : câu hỏi + đoạn ngữ cảnh
+LLM --> AS : câu trả lời
+alt có đoạn hỗ trợ
+  AS -> AS : gắn Citation(tài liệu, trang)
+else không có đoạn hỗ trợ
+  AS -> AS : gắn nhãn kiến thức bổ sung
+end
+AS -> DB : lưu Message và Citation
+AS --> API : câu trả lời, trích dẫn
+API --> FE : kết quả
+FE --> U : hiển thị, trích dẫn bấm được
+@enduml

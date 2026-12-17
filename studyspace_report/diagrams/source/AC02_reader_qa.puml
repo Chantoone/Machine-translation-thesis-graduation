@@ -1,0 +1,42 @@
+@startuml AC02
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+title AC02 – Hoạt động tương tác và hỏi đáp theo tài liệu (thiết kế đề xuất)
+|Người học|
+start
+:Mở tài liệu ở chế độ đối chiếu;
+if (Chọn đoạn văn?) then ([có])
+  :Chọn hành động trên thanh công cụ nổi;
+  if (Hành động?) then ([Dịch lại / Giải thích / Thảo luận])
+    |Hệ thống|
+    :Gửi đoạn và ngữ cảnh tới dịch vụ AI;
+    |Dịch vụ dịch máy / LLM|
+    :Trả kết quả;
+    |Hệ thống|
+    if (Có lỗi hoặc quá thời gian?) then ([có])
+      :Hiển thị lỗi và cho phép thử lại;
+    else ([không])
+      :Hiển thị kết quả;
+    endif
+  else ([Đánh dấu / Ghi chú / Sao chép])
+    |Hệ thống|
+    :Lưu đánh dấu hoặc ghi chú gắn với đoạn;
+  endif
+else ([không])
+  |Người học|
+  :Nhập câu hỏi trong bảng trợ lý AI;
+  |Hệ thống|
+  :Chọn phạm vi: tài liệu đang mở / tài liệu chọn / cả môn học;
+  :Truy xuất đoạn liên quan;
+  if (Có đoạn liên quan?) then ([có])
+    :Sinh câu trả lời kèm trích dẫn tên tài liệu và trang;
+  else ([không])
+    :Sinh câu trả lời gắn nhãn "kiến thức bổ sung, không từ tài liệu";
+  endif
+  :Lưu tin nhắn vào lịch sử hội thoại;
+  |Người học|
+  :Chọn trích dẫn để nhảy tới đoạn gốc;
+endif
+stop
+@enduml

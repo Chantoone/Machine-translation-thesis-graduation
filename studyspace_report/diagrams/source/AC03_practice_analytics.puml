@@ -1,0 +1,31 @@
+@startuml AC03
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+title AC03 – Hoạt động luyện tập và phân tích (thiết kế đề xuất)
+|Người học|
+start
+:Chọn tài liệu, số câu, độ khó, loại câu hỏi;
+|Hệ thống|
+if (Có tài liệu đã xử lý?) then ([không])
+  :Báo chưa có tài liệu để tạo câu hỏi;
+  stop
+endif
+:Tạo bộ câu hỏi từ nội dung tài liệu;
+|Người học|
+:Trả lời các câu hỏi;
+:Nộp bài;
+|Hệ thống|
+:Chấm trắc nghiệm và đúng/sai;
+:Đánh giá câu tự luận, nêu khái niệm đúng và còn thiếu;
+:Lưu lượt luyện tập và kết quả từng câu;
+:Tổng hợp tỷ lệ đúng theo chủ đề và khái niệm sai nhiều;
+if (Có điểm yếu?) then ([có])
+  :Gắn điểm yếu với đoạn nguồn và đề xuất tài liệu ôn tập;
+else ([không])
+  :Hiển thị kết quả không có điểm yếu nổi bật;
+endif
+|Người học|
+:Xem kết quả, giải thích và đề xuất ôn tập;
+stop
+@enduml

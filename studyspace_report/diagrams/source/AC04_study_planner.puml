@@ -1,0 +1,36 @@
+@startuml AC04
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+title AC04 – Hoạt động lập kế hoạch học (thiết kế đề xuất)
+|Người học|
+start
+:Nhập ngày thi, môn/tài liệu, thời gian khả dụng, mục tiêu;
+|Hệ thống|
+if (Ngày thi còn trong tương lai?) then ([không])
+  :Báo ngày thi không hợp lệ;
+  stop
+endif
+:Ước lượng khối lượng kiến thức và thời gian cần;
+if (Thời gian khả dụng ≥ thời gian cần?) then ([không])
+  :Cảnh báo không đủ thời gian;
+  |Người học|
+  if (Điều chỉnh đầu vào?) then ([có])
+    :Sửa thời gian hoặc phạm vi;
+    |Hệ thống|
+  else ([không])
+    |Hệ thống|
+    :Tiếp tục với kế hoạch rút gọn, đánh dấu rủi ro;
+  endif
+endif
+:Chia thành phiên học và phân bổ vào các ngày;
+:Lưu kế hoạch, hiển thị lịch và lịch ngày;
+|Người học|
+repeat
+  :Đánh dấu hoàn thành hoặc dời phiên học;
+  |Hệ thống|
+  :Cập nhật tiến độ và khối lượng còn lại;
+  |Người học|
+repeat while (Còn phiên chưa hoàn thành?) is ([còn])
+stop
+@enduml

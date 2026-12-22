@@ -17,7 +17,9 @@ Mở `/auth` để đăng nhập. Tài khoản admin được khởi tạo từ 
 
 ## Chạy local trên Windows
 
-Cần Python 3.10+, Node.js 20+ và Tesseract OCR với dữ liệu ngôn ngữ nguồn. Tạo `app/.env` từ `app/.env.example`, đặt `CLAUDE_API_KEY` và tùy chọn `CLAUDE_MODEL`, `CLAUDE_BASE_URL`.
+Cần Python 3.10+, Node.js 20+ và Tesseract OCR với dữ liệu ngôn ngữ nguồn. Dịch tài liệu bằng MPP chạy cục bộ, không cần khóa Claude. Lần dịch đầu tiên tải `facebook/nllb-200-distilled-1.3B` và `Unbabel/wmt20-comet-qe-da` từ Hugging Face. Mỗi đoạn được dịch trực tiếp và qua 5 ngôn ngữ trung gian, sau đó COMET-QE chọn bản dịch có điểm cao nhất.
+
+Để bật tóm tắt tự động, hỏi đáp và tạo bài luyện tập, đặt `CLAUDE_API_KEY` trong `app/.env`. Khi bật tóm tắt tự động, app gửi nội dung OCR đến Claude. Có thể cấu hình thêm `CLAUDE_MODEL` và `CLAUDE_BASE_URL`.
 
 Terminal 1:
 
@@ -39,6 +41,8 @@ npm run dev
 Mở địa chỉ Vite in trong terminal, thường là `http://localhost:5173`. Vite chuyển `/api` tới FastAPI. Để chạy một cổng, dùng `npm run build` trong `web/`, sau đó mở `http://127.0.0.1:8000` từ FastAPI.
 
 ## Chạy nền và Cloudflare Tunnel trên máy Linux hiện tại
+
+Trên Linux, tạo môi trường `app/.venv-mpp` và cài `app/requirements.txt` vào đó trước khi dùng systemd. Chạy thử dịch bằng MPP một lần với tài khoản chạy dịch vụ để tải mô hình trước khi bật service vì service dùng `HF_HUB_OFFLINE=1`. Cấu hình đã thử trên GPU NVIDIA dùng Python 3.10, Torch 2.6.0 và Transformers 4.49.0.
 
 `deploy/studyspace.service` chạy FastAPI tại `127.0.0.1:8001` và tự khởi động lại. `deploy/studyspace-tunnel.service` dành cho tunnel cố định; dịch vụ này chỉ được bật sau khi có tunnel token. Trong Cloudflare Dashboard, tạo Tunnel và đặt public hostname trỏ tới `http://127.0.0.1:8001`. Lưu token vào `/etc/studyspace/cloudflare-tunnel-token` với quyền đọc chỉ cho root, rồi chạy `systemctl enable --now studyspace-tunnel.service`. Không đưa token vào repository hoặc đối số dòng lệnh. Trước khi mở public hostname, đổi hoặc vô hiệu hóa tài khoản demo cũ.
 

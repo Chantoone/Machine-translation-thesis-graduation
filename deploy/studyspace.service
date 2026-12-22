@@ -6,8 +6,10 @@ Wants=network-online.target
 [Service]
 Type=simple
 WorkingDirectory=/root/Machine-translation-thesis-graduation/app
+Environment=HF_HUB_OFFLINE=1
+Environment=OMP_NUM_THREADS=2
 EnvironmentFile=-/root/Machine-translation-thesis-graduation/app/.env
-ExecStart=/root/Machine-translation-thesis-graduation/app/.venv/bin/python -m uvicorn api:app --host 127.0.0.1 --port 8001
+ExecStart=/root/Machine-translation-thesis-graduation/app/.venv-mpp/bin/python -m uvicorn api:app --host 127.0.0.1 --port 8001
 Restart=always
 RestartSec=5
 

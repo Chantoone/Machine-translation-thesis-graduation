@@ -39,21 +39,16 @@ def process(file_path: str | None, source_label: str, target_label: str, progres
                TRANSLATION_LOADING, gr.update(value=None, visible=False))
         progress(0.1, desc="Đang OCR và tóm tắt tài liệu")
         content = path.read_bytes()
-        model = os.getenv("CLAUDE_MODEL", "claude-sonnet-4-6")
-        base_url = os.getenv("CLAUDE_BASE_URL", "")
-        key = os.getenv("CLAUDE_API_KEY", "")
-        if not key:
-            raise ValueError("Cần đặt CLAUDE_API_KEY trong app/.env trước khi chạy dịch.")
         token = PROGRESS.set(progress)
         try:
-            summary = cached_summary(content, path.suffix.lower(), ocr_code, source, target,
-                                     model, base_url, key)
+            summary = optional_summary(content, path.suffix.lower(), ocr_code, source, target)
+            summary = summary or "Không có bản tóm tắt."
         finally:
             PROGRESS.reset(token)
         progress(0.5, desc="Đang dịch tài liệu")
         with ThreadPoolExecutor(max_workers=1) as executor:
             document = executor.submit(cached_document, content, path.suffix.lower(),
-                                       ocr_code, source, target, model, base_url, key)
+                                       ocr_code, source, target)
             chunk_size = max(1, (len(summary) + 79) // 80)
             for end in range(chunk_size, len(summary) + chunk_size, chunk_size):
                 yield gr.skip(), summary[:end], gr.skip(), gr.skip()

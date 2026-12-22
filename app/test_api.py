@@ -100,10 +100,26 @@ class DocumentApiTests(unittest.TestCase):
                 document.new_page()
             self.assertEqual(self.submit('long.pdf', document.tobytes()).status_code, 400)
 
+    def test_mpp_without_claude(self):
+        import engine
+        from api import _translate
+        job_id = self.submit("notes.txt", b"Hello").json()["id"]
+        job = _jobs[job_id]
+        self.addCleanup(engine.translate_segment.cache_clear)
+        self.addCleanup(engine.cached_document.cache_clear)
+        with patch.dict(os.environ, {"CLAUDE_API_KEY": ""}), patch(
+            "engine.mpp.translate_mpp", return_value="Xin chao"
+        ) as translate, patch("engine.get_client") as client:
+            _translate(job_id, job["original"], ".pdf", "English", "Tiếng Việt")
+        self.assertEqual(job["status"], "complete")
+        self.assertTrue(job["translated"].startswith(b"%PDF"))
+        translate.assert_called_once_with("Hello", "en", "vi")
+        client.assert_not_called()
+
     def test_layout_failure_marks_job_failed(self):
         from api import _translate
         job_id = self.submit('notes.txt', b'Source text').json()['id']
-        with patch.dict(os.environ, {'CLAUDE_API_KEY': 'test-key'}), patch('api.cached_summary', return_value='Summary'), patch('api.cached_ocr', return_value=[]), patch('api.cached_document', side_effect=ValueError('Translation does not fit')):
+        with patch.dict(os.environ, {'CLAUDE_API_KEY': 'test-key'}), patch('api.optional_summary', return_value='Summary'), patch('api.cached_ocr', return_value=[]), patch('api.cached_document', side_effect=ValueError('Translation does not fit')):
             _translate(job_id, b'Source text', '.txt', 'English', 'Tiếng Việt')
         self.assertEqual(_jobs[job_id]['status'], 'failed')
         self.assertFalse(_jobs[job_id].get('translated'))

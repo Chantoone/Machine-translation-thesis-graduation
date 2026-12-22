@@ -24,7 +24,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from engine import (
     MAX_BYTES, SOURCE_LANGUAGES, TARGET_LANGUAGES, cached_document,
-    cached_summary, cached_ocr, get_client, populate_pages,
+    optional_summary, translation_ready, cached_ocr, get_client, populate_pages,
 )
 import job_store
 import resources
@@ -219,15 +219,10 @@ def _translate(job_id: str, data: bytes, suffix: str, source_label: str, target_
         with _lock:
             if job_id not in _jobs:
                 return
-        key = os.getenv("CLAUDE_API_KEY", "")
-        if not key:
-            raise ValueError("Chưa cấu hình CLAUDE_API_KEY trong app/.env.")
         ocr_code, source = SOURCE_LANGUAGES[source_label]
         target = TARGET_LANGUAGES[target_label]
-        model = os.getenv("CLAUDE_MODEL", "claude-sonnet-4-6")
-        base_url = os.getenv("CLAUDE_BASE_URL", "")
-        _set(job_id, status="processing", stage="Đang OCR và tóm tắt")
-        summary = cached_summary(data, suffix, ocr_code, source, target, model, base_url, key)
+        _set(job_id, status="processing", stage="Đang OCR")
+        summary = optional_summary(data, suffix, ocr_code, source, target)
         with _lock:
             if job_id not in _jobs:
                 return
@@ -239,7 +234,7 @@ def _translate(job_id: str, data: bytes, suffix: str, source_label: str, target_
         with _lock:
             if job_id not in _jobs:
                 return
-        pdf = cached_document(data, suffix, ocr_code, source, target, model, base_url, key)
+        pdf = cached_document(data, suffix, ocr_code, source, target)
         _set(job_id, translated=pdf, status="complete", stage="Hoàn tất")
     except (ValueError, OSError, RuntimeError, pytesseract.TesseractError) as exc:
         LOGGER.exception("Translation failed for job %s", job_id)
@@ -261,7 +256,7 @@ def config() -> dict:
         "target_languages": list(TARGET_LANGUAGES),
         "max_bytes": MAX_BYTES,
         "supported_extensions": list(_allowed),
-        "translation_ready": bool(os.getenv("CLAUDE_API_KEY")),
+        "translation_ready": translation_ready(),
     }
 
 

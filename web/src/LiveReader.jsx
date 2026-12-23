@@ -1,3 +1,5 @@
+import ErrorMessage from './ErrorMessage.js'
+import RetranslateButton from './RetranslateButton.jsx'
 import { loadNotes } from './notes.js'
 import React, { useEffect, useRef, useState } from 'react'
 import { Lightbulb, Sparkles } from 'lucide-react'
@@ -44,7 +46,7 @@ export default function LiveReader() {
     }
     refreshJob()
     return () => { cancelled = true; window.clearTimeout(timer) }
-  }, [job?.id])
+  }, [job?.id, job?.status])
 
   useEffect(() => {
     if (!job?.id) return
@@ -120,6 +122,12 @@ export default function LiveReader() {
         <button onClick={() => goToPage(Math.max(1, page - 1))} title="Previous page">‹</button>
         <button onClick={() => goToPage(Math.min(job.page_count || 1, page + 1))} title="Next page">›</button>
         <button onClick={() => setZoom(Math.max(50, zoom - 25))} title="Zoom out">−</button><span className="reader-zoom">{zoom}%</span><button onClick={() => setZoom(Math.min(200, zoom + 25))} title="Zoom in">+</button>
+        <RetranslateButton job={job} onStarted={updated => {
+          setJob(updated)
+          sessionStorage.setItem('studyspace-job', JSON.stringify(updated))
+          setSelection(null)
+          setNoteOpen(false)
+        }} />
         <a href={assistantHref}>Ask AI</a>
         {translated && <a href={translated} download="translated.pdf">Download PDF</a>}
       </div>
@@ -128,10 +136,10 @@ export default function LiveReader() {
       <div className="reader-document-area"><nav className="reader-thumbnails" aria-label="Document pages">{Array.from({ length: job.page_count || 1 }, (_, i) => <button key={i} type="button" aria-label={`Page ${i + 1}`} aria-current={page === i + 1 ? 'page' : undefined} className={page === i + 1 ? 'active' : ''} onClick={() => goToPage(i + 1)}><img src={`/api/jobs/${job.id}/thumbnail/${i + 1}`} alt={`Page ${i + 1} thumbnail`} /><span>{i + 1}</span></button>)}</nav>
         <div className={`reader-documents ${view === 'side-by-side' ? 'split' : ''}`}>
           {view !== 'translated' && <div className="reader-document"><div>Original · Page {page}</div><React.Suspense fallback={<p>Đang mở tài liệu…</p>}><PdfPage ref={originalPdfRef} url={original} pageNumber={page} zoom={zoom} label="Original document" image={originalIsImage} onPositionChange={(currentPage, progress) => syncPdf('original', currentPage, progress)} /></React.Suspense></div>}
-          {view !== 'original' && <div className="reader-document"><div>Translation · Page {page}</div>{translated ? <React.Suspense fallback={<p>Đang mở tài liệu…</p>}><PdfPage ref={translatedPdfRef} url={translated} pageNumber={page} zoom={zoom} label="Translated document" onPositionChange={(currentPage, progress) => syncPdf('translated', currentPage, progress)} selectable onTextSelect={value => { setSelection(value); setNoteOpen(false); setNoteDraft('') }} notes={notes} /></React.Suspense> : <p role="status">{job.status === 'failed' ? job.error || 'Translation failed.' : 'Translation is still in progress.'}</p>}</div>}
+          {view !== 'original' && <div className="reader-document"><div>Translation · Page {page}</div>{translated ? <React.Suspense fallback={<p>Đang mở tài liệu…</p>}><PdfPage ref={translatedPdfRef} url={translated} pageNumber={page} zoom={zoom} label="Translated document" onPositionChange={(currentPage, progress) => syncPdf('translated', currentPage, progress)} selectable onTextSelect={value => { setSelection(value); setNoteOpen(false); setNoteDraft('') }} notes={notes} /></React.Suspense> : <p role="status">{job.status === 'failed' ? <ErrorMessage message={job.error || 'Translation failed.'} /> : 'Translation is still in progress.'}</p>}</div>}
         </div>
       </div>
-      <div className="reader-saved"><h3>Notes & highlights ({notes.length})</h3>{notes.slice(0, 4).map((note, index) => <button key={index} onClick={() => { goToPage(note.page); translatedPdfRef.current?.scrollToPosition(note.page, note.rects?.[0]?.y || 0) }}><strong>Page {note.page} · {note.kind}</strong><span>{note.note || note.text}</span></button>)}<a href="/notes">Open notes workspace →</a>{error && <p className="reader-error" role="alert">{error}</p>}</div>
+      <div className="reader-saved">{job.status === 'complete' && job.error && <p className="reader-error" role="alert"><ErrorMessage message={job.error} /></p>}<h3>Notes & highlights ({notes.length})</h3>{notes.slice(0, 4).map((note, index) => <button key={index} onClick={() => { goToPage(note.page); translatedPdfRef.current?.scrollToPosition(note.page, note.rects?.[0]?.y || 0) }}><strong>Page {note.page} · {note.kind}</strong><span>{note.note || note.text}</span></button>)}<a href="/notes">Open notes workspace →</a>{error && <p className="reader-error" role="alert"><ErrorMessage message={error} /></p>}</div>
     </div></div>
     {selection && <div ref={notePopoverRef} className="reader-note-anchor" style={{ left: selection.popup.left, top: selection.popup.top }}>
       {noteOpen ? <form className="reader-note-popover" onSubmit={saveSelectedNote}>

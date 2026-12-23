@@ -13,7 +13,6 @@
 .subject-assistant-answer{max-width:92%;padding:12px 14px;border-radius:12px 12px 12px 3px;background:#f5f5f7;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
 .subject-assistant-answer p{margin:8px 0}.subject-assistant-answer>:last-child{margin-bottom:0}.subject-assistant-answer pre{overflow:auto}
 .subject-inline-citation{border:0;background:#eae8fa;color:#453c91;border-radius:4px;padding:1px 4px;cursor:pointer;font:inherit}
-.subject-assistant-citations{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.subject-assistant-citations button{border:0;font-size:11px;color:#453c91;background:#eae8fa;border-radius:6px;padding:5px 8px;text-align:left;cursor:pointer}
 .subject-assistant-chat form{display:flex;gap:9px;margin-top:20px}.subject-assistant-chat textarea{flex:1;min-width:0;resize:vertical;border:1px solid #ddd;border-radius:8px;padding:10px;font:inherit;font-size:13px}
 .subject-assistant-chat form button{align-self:end;border:0;border-radius:8px;background:#24242a;color:#fff;padding:10px 16px;font:inherit;font-size:12px;cursor:pointer}.subject-assistant-chat form button:disabled{opacity:.5}
 .subject-assistant-thinking{display:flex;gap:5px;padding:10px}.subject-assistant-thinking span{width:6px;height:6px;border-radius:50%;background:#737780;animation:reader-thinking-bounce 1s ease-in-out infinite}
@@ -26,6 +25,6 @@
 .subject-assistant-source input{accent-color:#087f78}
 .subject-assistant-user{background:#06645f}
 .subject-assistant-answer{background:#edf7f4;color:#172c36}
-.subject-inline-citation,.subject-assistant-citations button{background:#dff2ea;color:#06645f}
+.subject-inline-citation{background:#dff2ea;color:#06645f}
 .subject-assistant-chat form button{background:#087f78;border-radius:9px}
 .subject-assistant-chat textarea:focus-visible,.subject-assistant-language select:focus-visible{outline:2px solid #087f78;outline-offset:2px}

@@ -1,3 +1,4 @@
+import ErrorMessage from './ErrorMessage.js'
 import { userStorage } from './userStorage.js'
 import React, { useEffect, useState } from 'react'
 import { readStore } from './AdditionalPages.jsx'
@@ -100,7 +101,7 @@ export default function ImportFlow({ open, onClose }) {
           <label className="import-file-label">{t('Document')}<span className="import-file-area"><span className="import-file-icon">↑</span><strong>{file?.name || t('Choose a document')}</strong><small>PDF, Word, PowerPoint, TXT, PNG, JPG · 10 MB</small><input type="file" accept=".pdf,.png,.jpg,.jpeg,.txt,.docx,.pptx" onChange={event => { setFile(event.target.files[0] || null); setError('') }} /></span></label>
           {currentSubject ? <p className="import-subject">{t('Subject')}: <strong>{currentSubject.name}</strong></p> : <label>{t('Subject')}<select value={subjectId} onChange={event => setSubjectId(event.target.value)}>{subjects.map(subject => <option key={subject.id} value={subject.id}>{subject.name}</option>)}</select></label>}
           <div className="import-languages"><label>{t('Source language')}<select value={source} onChange={event => setSource(event.target.value)}>{(config?.source_languages || ['English', 'Tiếng Việt']).map(language => <option key={language}>{language}</option>)}</select></label><label>{t('Target language')}<select value={target} onChange={event => setTarget(event.target.value)}>{(config?.target_languages || ['Tiếng Việt', 'English']).map(language => <option key={language}>{language}</option>)}</select></label></div>
-          {error && <p className="import-error" role="alert">{error}</p>}
+          {error && <p className="import-error" role="alert"><ErrorMessage message={error} /></p>}
           <div className="import-actions"><button type="button" onClick={onClose}>{t('Close')}</button><button type="submit" disabled={uploading}>{t(uploading ? 'Uploading…' : 'Translate')}</button></div>
         </form>
       </div>

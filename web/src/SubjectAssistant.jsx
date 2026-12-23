@@ -1,3 +1,4 @@
+import ErrorMessage from './ErrorMessage.js'
 import React, { useEffect, useRef, useState } from 'react'
 import { Lightbulb, Sparkles } from 'lucide-react'
 import Markdown from 'react-markdown'
@@ -96,7 +97,7 @@ export default function SubjectAssistant({ subject, documents }) {
         body: JSON.stringify({ text: selection.text, note: noteDraft.trim(), kind: 'note', page: selection.page, rects: selection.rects }),
       })
       const item = await response.json()
-      if (!response.ok) throw new Error(item.detail || t('Không thể lưu ghi chú.', 'Cannot save note.'))
+      if (!response.ok) throw new Error(item.detail || 'Cannot save note.')
       setNotes(current => [item, ...current])
       setSelection(null)
       setNoteOpen(false)
@@ -125,7 +126,7 @@ export default function SubjectAssistant({ subject, documents }) {
         body: JSON.stringify({ question: value, job_ids: selected.map(document => document.id), target }),
       })
       const data = await response.json()
-      if (!response.ok) throw new Error(data.detail || t('Không thể tạo câu trả lời.', 'Could not answer the question.'))
+      if (!response.ok) throw new Error(data.detail || 'Could not answer the question.')
       setMessages(current => [...current, data])
     } catch (cause) {
       setQuestion(value)
@@ -148,7 +149,7 @@ export default function SubjectAssistant({ subject, documents }) {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ page, text: citation.text }),
     }).then(async response => {
-      if (!response.ok) throw new Error(t('Không thể tìm vị trí đoạn trích.', 'Could not locate the cited passage.'))
+      if (!response.ok) throw new Error('Could not locate the cited passage.')
       return response.json()
     }).then(data => {
       if (requestId !== citationRequestRef.current) return
@@ -187,7 +188,7 @@ export default function SubjectAssistant({ subject, documents }) {
         <div className="subject-assistant-preview-head"><strong title={previewDocument.filename}>{previewDocument.filename}</strong><a href={`/reader?job=${encodeURIComponent(previewDocument.id)}&page=${preview.page}`} onClick={() => sessionStorage.setItem('studyspace-job', JSON.stringify(previewDocument))}>{t('Mở toàn màn hình', 'Open full reader')}</a></div>
         <div className="subject-assistant-preview-controls"><button onClick={() => changePage(preview.page - 1)} disabled={preview.page <= 1} aria-label={t('Trang trước', 'Previous page')}>‹</button><span>{t('Trang', 'Page')} {preview.page} / {previewDocument.page_count || 1}</span><button onClick={() => changePage(preview.page + 1)} disabled={preview.page >= (previewDocument.page_count || 1)} aria-label={t('Trang sau', 'Next page')}>›</button><select value={version} onChange={event => { setVersion(event.target.value); setSelection(null); setNoteOpen(false); setCitationHighlight(null); ++citationRequestRef.current }} aria-label={t('Phiên bản tài liệu', 'Document version')}><option value="translated">{t('Bản dịch', 'Translation')}</option><option value="original">{t('Bản gốc', 'Original')}</option></select></div>
         {version === 'translated' && previewDocument.status !== 'complete' ? <p>{t('Tài liệu vẫn đang được dịch.', 'Translation is still in progress.')}</p> : <React.Suspense fallback={<p>{t('Đang mở tài liệu…', 'Opening document…')}</p>}><PdfPage key={`${previewDocument.id}-${version}`} ref={pdfRef} url={`/api/jobs/${previewDocument.id}/${version}`} pageNumber={preview.page} zoom={100} label={previewDocument.filename} image={version === 'original' && /\.(png|jpe?g)$/i.test(previewDocument.filename)} selectable={version === 'translated'} onTextSelect={value => { setSelection({ ...value, jobId: previewDocument.id }); setNoteOpen(false); setNoteDraft('') }} notes={version === 'translated' ? notes : []} citationHighlight={version === 'original' ? citationHighlight : null} /></React.Suspense>}
-        {noteError && <p className="reader-error" role="alert">{noteError}</p>}
+        {noteError && <p className="reader-error" role="alert"><ErrorMessage message={noteError} /></p>}
       </> : <p className="subject-assistant-preview-empty">{t('Chọn tài liệu hoặc bấm vào nguồn trích dẫn để đọc tại đây.', 'Select a document or citation to read it here.')}</p>}
     </section>
     <section className="subject-assistant-chat" aria-label={t('Hội thoại môn học', 'Subject conversation')}>
@@ -197,11 +198,11 @@ export default function SubjectAssistant({ subject, documents }) {
           <div className="subject-assistant-answer"><strong>AI</strong><div><Markdown remarkPlugins={[remarkGfm]} components={{ a: ({ href, children }) => {
             const citation = message.citations?.find(item => href === `#source-${item.source}`)
             return citation ? <button type="button" className="subject-inline-citation" onClick={() => openPreview(citation.job_id, citation.page, citation)} title={`${citation.document} · ${t('trang', 'page')} ${citation.page}`}>{children}</button> : <a href={href}>{children}</a>
-          } }}>{message.answer?.replace(/\[S(\d+)\]/g, (marker, number) => message.citations?.some(item => item.source === `S${number}`) ? `[${marker}](#source-S${number})` : marker)}</Markdown></div>{message.citations?.length > 0 && <div className="subject-assistant-citations">{message.citations.map(citation => <button type="button" key={`${citation.job_id}-${citation.page}-${citation.source}`} onClick={() => openPreview(citation.job_id, citation.page, citation)}>{citation.source} · {citation.document} · {t('trang', 'page')} {citation.page}</button>)}</div>}</div>
+          } }}>{message.answer?.replace(/\[S(\d+)\]/g, (marker, number) => message.citations?.some(item => item.source === `S${number}`) ? `[${marker}](#source-S${number})` : marker)}</Markdown></div></div>
         </div>)}
         {pending && <div className="subject-assistant-turn"><div className="subject-assistant-user"><strong>{t('Bạn', 'You')}</strong><p>{pending}</p></div><div className="subject-assistant-thinking" role="status" aria-label={t('Đang suy nghĩ', 'Thinking')}><span /><span /><span /></div></div>}
       </div>
-      {error && <p className="product-error" role="alert">{error}</p>}
+      {error && <p className="product-error" role="alert"><ErrorMessage message={error} /></p>}
       <form onSubmit={ask}><textarea ref={questionRef} value={question} onChange={event => setQuestion(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); event.currentTarget.form.requestSubmit() } }} placeholder={t('Hỏi về các tài liệu trong môn học…', 'Ask about documents in this subject…')} rows={3} maxLength={2000} /><button disabled={!selected.length || !question.trim() || !!pending}>{t('Gửi', 'Ask')}</button></form>
     </section>
     {selection && <div ref={notePopoverRef} className="reader-note-anchor" style={{ left: selection.popup.left, top: selection.popup.top }}>

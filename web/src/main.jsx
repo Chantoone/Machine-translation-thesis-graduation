@@ -1,3 +1,4 @@
+import ErrorMessage from './ErrorMessage.js'
 import { loadUserState, userStorage } from './userStorage.js'
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -144,8 +145,8 @@ function App() {
             <div className="card status-card"><div className="card-title"><div><Icon name="task_alt" /><h2>Trạng thái xử lý</h2></div><span className={`status ${job?.status || 'idle'}`}>{job?.status === 'complete' ? 'Hoàn tất' : job?.status === 'failed' ? 'Lỗi' : busy ? 'Đang xử lý' : 'Sẵn sàng'}</span></div>
               <div className="progress-track"><span style={{ width: job?.status === 'complete' ? '100%' : job?.summary ? '70%' : busy ? '30%' : '0%' }} /></div>
               <p>{job?.stage || 'Chọn tài liệu và ngôn ngữ để bắt đầu.'}</p>
-              {error && <div className="error" role="alert">{error}</div>}
-              {job?.error && <div className="error" role="alert">{job.error}</div>}
+              {error && <div className="error" role="alert"><ErrorMessage message={error} /></div>}
+              {job?.error && <div className="error" role="alert"><ErrorMessage message={job.error} /></div>}
               {job?.status === 'complete' && <a className="download" href={translatedUrl} download={`${file?.name.replace(/\.[^.]+$/, '') || 'document'}-translated.pdf`}><Icon name="download" /> Tải PDF bản dịch</a>}
             </div>
             <div className="card summary-card"><div className="card-title"><div><Icon name="auto_awesome" /><h2>Tóm tắt nội dung</h2></div></div><p>{job?.summary || 'Bản tóm tắt sẽ xuất hiện ở đây sau khi OCR và phân tích tài liệu.'}</p></div>

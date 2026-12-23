@@ -148,6 +148,8 @@ const vi = {
   'Your notes': 'Ghi chú của bạn', 'Search notes': 'Tìm ghi chú',
   'Search passages and notes': 'Tìm đoạn văn và ghi chú', 'Note:': 'Ghi chú:',
   'Open passage': 'Mở đoạn văn', 'Delete': 'Xóa',
+  'Translate again': 'Dịch lại', 'Translating…': 'Đang dịch…',
+  'Could not restart translation.': 'Không thể bắt đầu dịch lại.',
   'Delete document': 'Xóa tài liệu', 'Delete document?': 'Xóa tài liệu?',
   'The document and its notes will be removed.': 'Tài liệu và ghi chú của tài liệu này sẽ bị xóa.',
   'Could not delete document.': 'Không thể xóa tài liệu.',

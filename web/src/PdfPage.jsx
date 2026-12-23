@@ -1,3 +1,4 @@
+import ErrorMessage from './ErrorMessage.js'
 import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { getDocument, GlobalWorkerOptions, TextLayer } from 'pdfjs-dist/build/pdf.mjs'
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
@@ -82,7 +83,7 @@ function CanvasPage({ document, number, visible, label, selectable, onTextSelect
     {selectable && visible && <div className="textLayer pdf-page-text-layer" ref={textLayerRef} onMouseUp={selectText} />}
     {notes?.flatMap(note => (note.rects || []).map((rect, index) => <span key={`${note.id}-${index}`} className="pdf-page-note-highlight" title={note.note || note.text} style={{ left: `${rect.x * 100}%`, top: `${rect.y * 100}%`, width: `${rect.width * 100}%`, height: `${rect.height * 100}%` }} />))}
     {citationHighlight?.page === number && citationHighlight.rects.map((rect, index) => <span key={index} className="pdf-page-citation-highlight" style={{ left: `${rect.x * 100}%`, top: `${rect.y * 100}%`, width: `${rect.width * 100}%`, height: `${rect.height * 100}%` }} />)}
-    {error && <p className="pdf-page-error" role="alert">{error}</p>}
+    {error && <p className="pdf-page-error" role="alert"><ErrorMessage message={error} /></p>}
   </div>
 }
 
@@ -167,7 +168,7 @@ const PdfPage = forwardRef(function PdfPage({ url, pageNumber, zoom, label, imag
   useEffect(() => () => { if (frame.current) cancelAnimationFrame(frame.current) }, [])
 
   return <div className="pdf-page" ref={scrollerRef} onScroll={reportScroll} aria-label={label}>
-    {error && <p className="pdf-page-error" role="alert">{error}</p>}
+    {error && <p className="pdf-page-error" role="alert"><ErrorMessage message={error} /></p>}
     {!sizes.length && !error && <p className="pdf-page-status" role="status">Đang tải tài liệu…</p>}
     <div className="pdf-page-list">
     {image ? <div className="pdf-page-sheet" ref={element => { pageRefs.current[0] = element }} style={{ width: `${zoom}%` }}><img src={url} alt={label} onError={() => setError('Không tải được ảnh.')} />{citationHighlight?.page === 1 && citationHighlight.rects.map((rect, index) => <span key={index} className="pdf-page-citation-highlight" style={{ left: `${rect.x * 100}%`, top: `${rect.y * 100}%`, width: `${rect.width * 100}%`, height: `${rect.height * 100}%` }} />)}</div> : sizes.map((size, index) => <div className="pdf-page-sheet" key={index} data-page={index + 1} ref={element => { pageRefs.current[index] = element }} style={{ width: `${zoom}%`, aspectRatio: `${size.width} / ${size.height}` }}><CanvasPage document={document} number={index + 1} visible={visiblePages.has(index + 1)} label={label} selectable={selectable} onTextSelect={onTextSelect} notes={notes.filter(note => note.page === index + 1)} citationHighlight={citationHighlight} /></div>)}

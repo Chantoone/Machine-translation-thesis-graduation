@@ -1,3 +1,5 @@
+import ErrorMessage from './ErrorMessage.js'
+import RetranslateButton from './RetranslateButton.jsx'
 import { userStorage } from './userStorage.js'
 import React, { useState } from 'react'
 import { Shell, Card, Button, readStore, useStored } from './AdditionalPages.jsx'
@@ -29,7 +31,7 @@ function DocumentRows({ documents, setDocuments, showStatus = false }) {
     setError('')
     try {
       const response = await fetch(`/api/jobs/${pending.id}`, { method: 'DELETE' })
-      if (!response.ok && response.status !== 404) throw new Error(t('Could not delete document.'))
+      if (!response.ok && response.status !== 404) throw new Error('Could not delete document.')
       setDocuments(current => current.filter(document => document.id !== pending.id))
       userStorage.removeItem(`ss-notes-${pending.id}`)
       let active = null
@@ -46,9 +48,11 @@ function DocumentRows({ documents, setDocuments, showStatus = false }) {
   return <>
     {documents.map(document => <div className="subject-document-entry" key={document.id}>
       <a className="subject-document-row" href={`/reader?job=${document.id}`} onClick={() => sessionStorage.setItem('studyspace-job', JSON.stringify(document))}><Icon name="description" /><span>{document.filename}<small>{showStatus && `${document.status} · `}{document.source} → {document.target}</small></span><Icon name="chevron_right" /></a>
+      <RetranslateButton job={document} />
       <button className="subject-document-delete" type="button" onClick={() => setPending(document)} aria-label={`${t('Delete document')}: ${document.filename}`}>{t('Delete')}</button>
+      {document.error && <span className="product-error" role="alert"><ErrorMessage message={document.error} /></span>}
     </div>)}
-    {pending && <div className="product-modal-backdrop"><div className="product-modal" role="dialog" aria-modal="true"><h2>{t('Delete document?')}</h2><p>{pending.filename}</p><p>{t('The document and its notes will be removed.')}</p>{error && <p className="product-error" role="alert">{error}</p>}<div className="product-actions"><Button secondary onClick={() => setPending(null)}>{t('Cancel')}</Button><Button onClick={remove} disabled={deleting}>{t('Delete')}</Button></div></div></div>}
+    {pending && <div className="product-modal-backdrop"><div className="product-modal" role="dialog" aria-modal="true"><h2>{t('Delete document?')}</h2><p>{pending.filename}</p><p>{t('The document and its notes will be removed.')}</p>{error && <p className="product-error" role="alert"><ErrorMessage message={error} /></p>}<div className="product-actions"><Button secondary onClick={() => setPending(null)}>{t('Cancel')}</Button><Button onClick={remove} disabled={deleting}>{t('Delete')}</Button></div></div></div>}
   </>
 }
 

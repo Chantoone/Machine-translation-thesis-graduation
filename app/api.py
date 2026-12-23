@@ -42,7 +42,8 @@ _allowed = {".pdf": "application/pdf", ".png": "image/png", ".jpg": "image/jpeg"
 _jobs: dict[str, dict] = {job["id"]: job for job in job_store.load_all()}
 for _job in _jobs.values():
     if _job["status"] in ("queued", "processing"):
-        _job.update(status="failed", stage="Lỗi", error="Tác vụ bị gián đoạn khi máy chủ khởi động lại. Hãy tải tài liệu lên lại.")
+        _job.update(status="complete" if _job.get("translated") else "failed",
+                    stage="Lỗi", error="Tác vụ bị gián đoạn khi máy chủ khởi động lại. Hãy chọn Dịch lại.")
         job_store.save(_job)
 
 
@@ -214,15 +215,17 @@ def _set(job_id: str, **values) -> None:
             job_store.save(_jobs[job_id])
 
 
-def _translate(job_id: str, data: bytes, suffix: str, source_label: str, target_label: str) -> None:
+def _translate(job_id: str, data: bytes, suffix: str, source_label: str, target_label: str, revision: str = "") -> None:
     try:
         with _lock:
             if job_id not in _jobs:
                 return
+            previous = _jobs[job_id].get("translated")
+            old_summary = _jobs[job_id].get("summary", "")
         ocr_code, source = SOURCE_LANGUAGES[source_label]
         target = TARGET_LANGUAGES[target_label]
         _set(job_id, status="processing", stage="Đang OCR")
-        summary = optional_summary(data, suffix, ocr_code, source, target)
+        summary = old_summary or optional_summary(data, suffix, ocr_code, source, target)
         with _lock:
             if job_id not in _jobs:
                 return
@@ -234,14 +237,18 @@ def _translate(job_id: str, data: bytes, suffix: str, source_label: str, target_
         with _lock:
             if job_id not in _jobs:
                 return
-        pdf = cached_document(data, suffix, ocr_code, source, target)
-        _set(job_id, translated=pdf, status="complete", stage="Hoàn tất")
+        pdf = cached_document(data, suffix, ocr_code, source, target, revision)
+        _set(job_id, translated=pdf, status="complete", stage="Hoàn tất", error="")
+        return
     except (ValueError, OSError, RuntimeError, pytesseract.TesseractError) as exc:
         LOGGER.exception("Translation failed for job %s", job_id)
-        _set(job_id, status="failed", stage="Lỗi", error=str(exc))
+        error = str(exc)
     except Exception:
         LOGGER.exception("Unexpected translation failure for job %s", job_id)
-        _set(job_id, status="failed", stage="Lỗi", error="Không thể xử lý tài liệu. Kiểm tra log máy chủ.")
+        error = "Không thể xử lý tài liệu. Kiểm tra log máy chủ."
+    if previous:
+        error = f"Dịch lại thất bại. Đã giữ bản dịch cũ. {error}"
+    _set(job_id, status="complete" if previous else "failed", stage="Lỗi", error=error)
 
 
 @app.get("/api/health")
@@ -321,6 +328,21 @@ async def create_job(file: UploadFile = File(...), source: str = Form(...), targ
 def get_job(job_id: str, user: dict = Depends(current_user)) -> dict:
     with _lock:
         job = _owned_job(job_id, user)
+        return _public(job)
+
+
+@app.post("/api/jobs/{job_id}/retranslate", status_code=202)
+def retranslate_job(job_id: str, user: dict = Depends(current_user)) -> dict:
+    with _lock:
+        job = _owned_job(job_id, user)
+        if job["status"] in ("queued", "processing"):
+            raise HTTPException(409, "Tài liệu đang được dịch.")
+        suffix = ".pdf" if job["mime"] == "application/pdf" else Path(job["filename"]).suffix.lower()
+        queued = dict(job, status="queued", stage="Đang chờ dịch lại", error="")
+        job_store.save(queued)
+        job.update(queued)
+        _executor.submit(_translate, job_id, job["original"], suffix,
+                         job["source"], job["target"], uuid4().hex)
         return _public(job)
 
 

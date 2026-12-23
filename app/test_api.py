@@ -101,21 +101,147 @@ class DocumentApiTests(unittest.TestCase):
                 document.new_page()
             self.assertEqual(self.submit('long.pdf', document.tobytes()).status_code, 400)
 
-    def test_mpp_without_claude(self):
+    def test_api_translation_pdf(self):
         import engine
         from api import _translate
         job_id = self.submit("notes.txt", b"Hello").json()["id"]
         job = _jobs[job_id]
-        self.addCleanup(engine.translate_segment.cache_clear)
+        self.addCleanup(engine._translate_batch.cache_clear)
         self.addCleanup(engine.cached_document.cache_clear)
-        with patch.dict(os.environ, {"CLAUDE_API_KEY": ""}), patch(
-            "engine.mpp.translate_mpp", return_value="Xin chao"
-        ) as translate, patch("engine.get_client") as client:
+        config = {"CLAUDE_API_KEY": "test", "CLAUDE_MODEL": "model", "CLAUDE_BASE_URL": "url"}
+        with patch.dict(os.environ, config), patch("api.optional_summary", return_value=""), patch(
+            "engine.get_client"
+        ) as client:
+            create = client.return_value.messages.create
+            create.return_value = SimpleNamespace(
+                stop_reason="end_turn", content=[SimpleNamespace(type="text", text='{"0":"Xin chao"}')]
+            )
             _translate(job_id, job["original"], ".pdf", "English", "Tiếng Việt")
         self.assertEqual(job["status"], "complete")
         self.assertTrue(job["translated"].startswith(b"%PDF"))
-        translate.assert_called_once_with("Hello", "en", "vi")
-        client.assert_not_called()
+        client.assert_called_once_with("test", "url")
+        self.assertEqual(create.call_args.kwargs["model"], "model")
+        self.assertEqual(json.loads(create.call_args.kwargs["messages"][0]["content"])["items"], {"0": "Hello"})
+
+    def test_retranslate_reuses_document_but_requests_new_translation(self):
+        import engine
+        from api import _translate
+        job_id = self.submit("example.txt", b"Hello").json()["id"]
+        job = _jobs[job_id]
+        url = f"/api/jobs/{job_id}/retranslate"
+        self.assertEqual(self.client.post(url).status_code, 409)
+        self.addCleanup(engine._translate_batch.cache_clear)
+        self.addCleanup(engine.cached_document.cache_clear)
+        job["conversation"].append({"question": "Why?"})
+        with patch.dict(os.environ, {"CLAUDE_API_KEY": "test"}), patch(
+            "api.optional_summary", return_value="Summary"
+        ), patch("engine.get_client") as client, patch("api._executor.submit") as submit:
+            create = client.return_value.messages.create
+            create.side_effect = [SimpleNamespace(stop_reason="end_turn", content=[
+                SimpleNamespace(type="text", text=json.dumps({"0": text}))
+            ]) for text in ("Xin chao", "Chao ban")]
+            _translate(job_id, job["original"], ".pdf", "English", "Tiếng Việt")
+            self.assertEqual(job["status"], "complete")
+            previous = job["translated"]
+            response = self.client.post(url)
+            self.assertEqual(response.status_code, 202)
+            self.assertEqual(response.json()["status"], "queued")
+            self.assertEqual(self.client.post(url).status_code, 409)
+            submit.assert_called_once()
+            worker, *args = submit.call_args.args
+            self.assertEqual(args[:5], [job_id, job["original"], ".pdf", "English", "Tiếng Việt"])
+            worker(*args)
+            self.assertEqual(create.call_count, 2)
+            self.assertNotEqual(job["translated"], previous)
+            self.assertEqual(job["status"], "complete")
+            self.assertEqual(job_store.load_all()[0]["conversation"], job["conversation"])
+
+    def test_retranslation_failure_and_retry(self):
+        job_id = self.submit("example.txt", b"Hello").json()["id"]
+        job = _jobs[job_id]
+        url = f"/api/jobs/{job_id}/retranslate"
+        job.update(status="failed", error="Old error")
+        with patch("api._executor.submit") as submit, patch("api.optional_summary", return_value=""), patch(
+            "api.cached_document", side_effect=[b"first PDF", ValueError("Unavailable")]
+        ):
+            for _ in range(2):
+                response = self.client.post(url)
+                self.assertEqual(response.status_code, 202)
+                self.assertEqual(response.json()["error"], "")
+                worker, *args = submit.call_args.args
+                worker(*args)
+                self.assertEqual(job["status"], "complete")
+            self.assertIn("Unavailable", job["error"])
+            self.assertEqual(self.client.get(f"/api/jobs/{job_id}/translated").content, b"first PDF")
+            job["owner_id"] += 1
+            self.assertEqual(self.client.post(url).status_code, 404)
+
+    def test_translation_batches(self):
+        import engine
+        self.addCleanup(engine._translate_batch.cache_clear)
+
+        def respond(**kwargs):
+            items = json.loads(kwargs["messages"][0]["content"])["items"]
+            result = {k: "translated " + v for k, v in reversed(items.items())}
+            return SimpleNamespace(stop_reason="end_turn", content=[
+                SimpleNamespace(type="text", text=json.dumps(result))
+            ])
+
+        texts = [str(i) for i in range(49)] + ["", "0"]
+        with patch.dict(os.environ, {"CLAUDE_API_KEY": "test"}), patch("engine.get_client") as client:
+            create = client.return_value.messages.create
+            create.side_effect = respond
+            for _ in range(2):
+                result = engine.translate_many(texts, "English", "Vietnamese")
+                self.assertEqual(result, ["translated " + t if t else "" for t in texts])
+            self.assertEqual(create.call_count, 2)
+            payloads = [json.loads(call.kwargs["messages"][0]["content"])
+                        for call in create.call_args_list]
+            first, last = sorted(payloads, key=lambda p: p["items"]["0"])
+            self.assertEqual(first["before"], [])
+            self.assertEqual(first["after"], ["48", "0"])
+            self.assertEqual(last["before"], ["45", "46", "47"])
+            self.assertEqual(last["after"], [])
+            self.assertEqual(last["items"], {"0": "48", "1": "0"})
+
+    def test_retry_only_invalid_translation_batch(self):
+        import engine
+        self.addCleanup(engine._translate_batch.cache_clear)
+        attempts = []
+
+        def respond(**kwargs):
+            items = json.loads(kwargs["messages"][0]["content"])["items"]
+            first = items["0"]
+            attempts.append(first)
+            if first == "48" and attempts.count(first) == 1:
+                items = {}
+            return SimpleNamespace(stop_reason="end_turn", content=[
+                SimpleNamespace(type="text", text=json.dumps(items))
+            ])
+
+        texts = [str(i) for i in range(49)]
+        with patch.dict(os.environ, {"CLAUDE_API_KEY": "test"}), patch("engine.get_client") as client:
+            client.return_value.messages.create.side_effect = respond
+            for _ in range(2):
+                self.assertEqual(engine.translate_many(texts, "English", "Vietnamese"), texts)
+        self.assertCountEqual(attempts, ["0", "48", "48"])
+
+    def test_translation_errors(self):
+        import engine
+        with patch.dict(os.environ, {"CLAUDE_API_KEY": ""}):
+            self.assertFalse(engine.translation_ready())
+            with self.assertRaisesRegex(ValueError, "CLAUDE_API_KEY"):
+                engine.translate_many(["Hello"], "English", "Vietnamese")
+        with patch.dict(os.environ, {"CLAUDE_API_KEY": "test"}), patch("engine.get_client") as client:
+            for text, reason in [('{}', 'end_turn'), ('invalid', 'end_turn'),
+                                 ('{"0":""}', 'end_turn'), ('{"0":"Hi"}', 'max_tokens')]:
+                client.return_value.messages.create.reset_mock()
+                client.return_value.messages.create.return_value = SimpleNamespace(
+                    stop_reason=reason, content=[SimpleNamespace(type="text", text=text)]
+                )
+                with self.assertRaises(ValueError):
+                    engine.translate_many(["Hello"], "English", "Vietnamese")
+                self.assertEqual(client.return_value.messages.create.call_count, 2)
 
     def test_layout_failure_marks_job_failed(self):
         from api import _translate

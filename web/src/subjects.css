@@ -6,3 +6,17 @@
 .subject-document-delete:hover { background: #fff1f1; }
 .product-page.without-title{padding-top:18px}
 .product-page.without-title .subject-detail-head{margin-bottom:12px}
+
+.subject-document-entry { flex-wrap: wrap; }
+.subject-document-entry .subject-document-row span { min-width: 0; overflow-wrap: anywhere; }
+.subject-document-entry .product-error { flex-basis: 100%; }
+.subject-document-entry .retranslate-button {
+  border: 1px solid var(--line); border-radius: 7px; background: transparent;
+  padding: 7px 10px; color: var(--text); font: inherit; font-size: 12px; cursor: pointer;
+}
+.subject-document-entry .retranslate-button:hover { background: #80808014; }
+.retranslate-button:disabled { opacity: .6; cursor: wait; }
+@media (max-width: 540px) {
+  .subject-document-entry .subject-document-row { flex-basis: 100%; }
+  .subject-document-entry { padding-bottom: 10px; }
+}

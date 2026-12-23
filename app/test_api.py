@@ -1,6 +1,7 @@
 """Smoke tests for document ingestion and read-only API behavior."""
 
 import io
+import json
 import os
 import sqlite3
 import unittest
@@ -273,24 +274,28 @@ class DocumentApiTests(unittest.TestCase):
         self.assertEqual(response.json()["questions"][0]["source_page"], 1)
         self.assertIn("Vietnamese", calls[0]["system"])
 
-    def test_practice_retries_truncated_json(self):
+    def test_practice_retries_truncated_or_incomplete_questions(self):
         job_id = self.submit("notes.txt", b"Attention scales by dimension.").json()["id"]
         _jobs[job_id]["status"] = "complete"
         _jobs[job_id]["passages"] = [{"page": 1, "text": "Attention scales by dimension."}]
         item = {"type": "multiple", "topic": "Attention", "question": "Why scale attention?",
                 "options": ["A", "B", "C", "D"], "correct": 1,
                 "explanation": "To control scores.", "source_page": 1}
-        responses = iter([
-            SimpleNamespace(content=[SimpleNamespace(type="text", text="[{")], stop_reason="max_tokens"),
-            SimpleNamespace(content=[SimpleNamespace(type="text", text=__import__('json').dumps([item]))], stop_reason="end_turn"),
-        ])
-        fake = SimpleNamespace(messages=SimpleNamespace(create=lambda **kwargs: next(responses)))
-        with patch.dict(os.environ, {"CLAUDE_API_KEY": "test"}), patch("api.get_client", return_value=fake):
-            response = self.client.post(f"/api/jobs/{job_id}/practice", json={
-                "count": 1, "difficulty": "Intermediate", "types": ["multiple"],
-            })
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(len(response.json()["questions"]), 1)
+        incomplete = item.copy()
+        del incomplete["explanation"]
+        for raw, reason in [("[{", "max_tokens"), (json.dumps([incomplete]), "end_turn")]:
+            with self.subTest(reason=reason):
+                responses = iter([
+                    SimpleNamespace(content=[SimpleNamespace(type="text", text=raw)], stop_reason=reason),
+                    SimpleNamespace(content=[SimpleNamespace(type="text", text=json.dumps([item]))], stop_reason="end_turn"),
+                ])
+                fake = SimpleNamespace(messages=SimpleNamespace(create=lambda **kwargs: next(responses)))
+                with patch.dict(os.environ, {"CLAUDE_API_KEY": "test"}), patch("api.get_client", return_value=fake):
+                    response = self.client.post(f"/api/jobs/{job_id}/practice", json={
+                        "count": 1, "difficulty": "Intermediate", "types": ["multiple"],
+                    })
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.json()["questions"][0]["explanation"], item["explanation"])
 
     def test_subject_assistant_rejects_unfinished_document(self):
         job_id = self.submit("pending.txt", b"Not finished").json()["id"]
@@ -339,6 +344,28 @@ class DocumentApiTests(unittest.TestCase):
         })
         self.assertEqual(response.status_code, 201)
         self.assertEqual(len(job_store.list_notes(job_id)[0]["rects"]), 1)
+
+    def test_session_persists_and_logout_revokes_cookie(self):
+        token = self.client.cookies["studyspace_session"]
+        auth.initialize()
+        with sqlite3.connect(auth.DB_PATH) as db:
+            stored, = db.execute("SELECT token_hash FROM sessions").fetchone()
+            self.assertEqual(stored, auth._session_hash(token))
+        self.assertEqual(self.client.get("/api/auth/me").status_code, 200)
+        self.assertEqual(self.client.post("/api/auth/logout").status_code, 204)
+        self.client.cookies.set("studyspace_session", token)
+        self.assertEqual(self.client.get("/api/auth/me").status_code, 401)
+
+    def test_expired_session_is_rejected(self):
+        with sqlite3.connect(auth.DB_PATH) as db:
+            db.execute("UPDATE sessions SET expires_at = 0")
+        self.assertEqual(self.client.get("/api/auth/me").status_code, 401)
+
+    def test_suspension_revokes_session_after_reactivation(self):
+        user_id = self.client.get("/api/auth/me").json()["id"]
+        auth.set_user_active(user_id, False)
+        auth.set_user_active(user_id, True)
+        self.assertEqual(self.client.get("/api/auth/me").status_code, 401)
 
     def test_session_role_and_document_ownership(self):
         job_id = self.submit("private.txt", b"Private notes").json()["id"]

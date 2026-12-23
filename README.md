@@ -17,7 +17,7 @@ Mở `/auth` để đăng nhập. Tài khoản admin được khởi tạo từ 
 
 ## Chạy local trên Windows
 
-Cần Python 3.10+, Node.js 20+ và Tesseract OCR với dữ liệu ngôn ngữ nguồn. Dịch tài liệu bằng MPP chạy cục bộ, không cần khóa Claude. Lần dịch đầu tiên tải `facebook/nllb-200-distilled-1.3B` và `Unbabel/wmt20-comet-qe-da` từ Hugging Face. Mỗi đoạn được dịch trực tiếp và qua 5 ngôn ngữ trung gian, sau đó COMET-QE chọn bản dịch có điểm cao nhất.
+Cần Python 3.10+, Node.js 20+ và Tesseract OCR với dữ liệu ngôn ngữ nguồn. Dịch tài liệu bằng MPP chạy cục bộ, không cần khóa Claude. Lần dịch đầu tiên tải `unsloth/Qwen3.5-0.8B-GGUF` (Q8_0, khoảng 812 MB) và `Unbabel/wmt20-comet-qe-da` từ Hugging Face. Mỗi đoạn được dịch trực tiếp và qua 5 ngôn ngữ trung gian, sau đó COMET-QE chọn bản dịch có điểm cao nhất.
 
 Để bật tóm tắt tự động, hỏi đáp và tạo bài luyện tập, đặt `CLAUDE_API_KEY` trong `app/.env`. Khi bật tóm tắt tự động, app gửi nội dung OCR đến Claude. Có thể cấu hình thêm `CLAUDE_MODEL` và `CLAUDE_BASE_URL`.
 
@@ -44,6 +44,30 @@ Mở địa chỉ Vite in trong terminal, thường là `http://localhost:5173`.
 
 Trên Linux, tạo môi trường `app/.venv-mpp` và cài `app/requirements.txt` vào đó trước khi dùng systemd. Chạy thử dịch bằng MPP một lần với tài khoản chạy dịch vụ để tải mô hình trước khi bật service vì service dùng `HF_HUB_OFFLINE=1`. Cấu hình đã thử trên GPU NVIDIA dùng Python 3.10, Torch 2.6.0 và Transformers 4.49.0.
 
+Với Linux x86_64 (glibc 2.35 trở lên) và PyTorch CUDA 12.4, cài bản llama.cpp hỗ trợ CUDA vào môi trường của dịch vụ từ thư mục gốc dự án. Bản chỉ hỗ trợ CPU không thể chuyển Qwen lên GPU dù PyTorch nhận CUDA.
+
+```bash
+uv pip install --python app/.venv-mpp/bin/python https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.37-cu124/llama_cpp_python-0.3.37-py3-none-manylinux_2_35_x86_64.whl
+```
+
+Trên máy RTX A1000 của dự án, bản CUDA trên gặp lỗi `Illegal instruction` khi khởi tạo. Sau mỗi lần cài lại gói 0.3.37, biên dịch riêng thư viện CPU với AVX2 bằng trình biên dịch C/C++ và giữ nguyên thư viện CUDA. Dùng `--remove-destination` để tránh thay đổi tệp liên kết cứng trong bộ nhớ đệm của uv.
+
+```bash
+work=$(mktemp -d)
+curl -fsSL https://files.pythonhosted.org/packages/source/l/llama-cpp-python/llama_cpp_python-0.3.37.tar.gz | tar xz -C "$work" --strip-components=1
+uv run --no-project --with cmake --with ninja cmake -S "$work/vendor/llama.cpp" -B "$work/avx" -G Ninja -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TOOLS=OFF
+uv run --no-project --with cmake --with ninja cmake --build "$work/avx" --target ggml-cpu -j4
+lib=$(app/.venv-mpp/bin/python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+cp --remove-destination "$work/avx/bin/libggml-cpu.so.1" "$lib/llama_cpp/lib/"
+```
+
+Kiểm tra CUDA và chạy thử toàn bộ MPP:
+
+```bash
+app/.venv-mpp/bin/python -c 'import torch, llama_cpp; print(torch.cuda.is_available(), llama_cpp.llama_supports_gpu_offload())'
+app/.venv-mpp/bin/python -c 'import mpp; print(mpp.translate_mpp("Good morning!", "en", "vi", device="cuda"))'
+```
+
 `deploy/studyspace.service` chạy FastAPI tại `127.0.0.1:8001` và tự khởi động lại. `deploy/studyspace-tunnel.service` dành cho tunnel cố định; dịch vụ này chỉ được bật sau khi có tunnel token. Trong Cloudflare Dashboard, tạo Tunnel và đặt public hostname trỏ tới `http://127.0.0.1:8001`. Lưu token vào `/etc/studyspace/cloudflare-tunnel-token` với quyền đọc chỉ cho root, rồi chạy `systemctl enable --now studyspace-tunnel.service`. Không đưa token vào repository hoặc đối số dòng lệnh. Trước khi mở public hostname, đổi hoặc vô hiệu hóa tài khoản demo cũ.
 
 ## Luồng demo
@@ -56,7 +80,7 @@ Trên Linux, tạo môi trường `app/.venv-mpp` và cài `app/requirements.txt
 
 Một file tối đa 10 MB và tài liệu PDF tối đa 10 trang. DOCX, PPTX và TXT được chuyển thành PDF trước khi dịch. DOCX giữ thứ tự đoạn, tiêu đề, bảng và ảnh; PPTX giữ vị trí chữ và ảnh. Phông chữ hoặc phân trang Office có thể khác bản gốc.
 
-Tài liệu, ghi chú và hội thoại AI được lưu lâu dài trong SQLite (`app/studyspace_jobs.sqlite3`). Tác vụ đang xử lý khi backend khởi động lại được đánh dấu lỗi; hãy tải tài liệu lên lại để chạy dịch. Tài khoản và trạng thái học tập được lưu trong `app/studyspace.sqlite3`. Trình duyệt giữ bản sao trạng thái học tập và đồng bộ với server khi đăng nhập. Phiên đăng nhập hiện ở bộ nhớ server nên cần đăng nhập lại sau khi backend khởi động lại.
+Tài liệu, ghi chú và hội thoại AI được lưu lâu dài trong SQLite (`app/studyspace_jobs.sqlite3`). Tác vụ đang xử lý khi backend khởi động lại được đánh dấu lỗi; hãy tải tài liệu lên lại để chạy dịch. Tài khoản và trạng thái học tập được lưu trong `app/studyspace.sqlite3`. Trình duyệt giữ bản sao trạng thái học tập và đồng bộ với server khi đăng nhập. Phiên đăng nhập được lưu trong SQLite, có hiệu lực tối đa 7 ngày và vẫn dùng được sau khi backend khởi động lại.
 
 Kiểm tra backend không gọi API AI thật:
 

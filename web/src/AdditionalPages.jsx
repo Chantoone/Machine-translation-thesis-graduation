@@ -188,8 +188,11 @@ function GeneratePracticePage() {
     try {
       if (!activeJob?.id) throw new Error('Select a translated document first.')
       const response = await fetch(`/api/jobs/${activeJob.id}/practice`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ types, count, difficulty }) })
-      const result = await response.json()
-      if (!response.ok) throw new Error(result.detail || 'Question generation failed.')
+      const result = await response.json().catch(() => null)
+      if (!response.ok || !Array.isArray(result?.questions) || result.questions.length !== count) {
+        const fallback = `Không tạo được bộ câu hỏi. Máy chủ trả về phản hồi không hợp lệ (HTTP ${response.status}). Hãy thử lại.`
+        throw new Error(typeof result?.detail === 'string' ? result.detail : fallback)
+      }
       userStorage.setItem('ss-generated-questions', JSON.stringify(result.questions))
       userStorage.setItem('ss-practice-config', JSON.stringify({ types, count, difficulty, scope: activeJob.filename, jobId: activeJob.id }))
       location.href = '/practice/session'

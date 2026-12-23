@@ -19,7 +19,7 @@ class Region:
     lines: list
     size: float
     foreground: tuple
-    background: tuple
+    background: tuple | None  # None preserves the original artwork under native PDF text.
     confidence: float
     bounds: object = None
 
@@ -131,7 +131,7 @@ def render_regions(page, regions, translations):
     changed = [(r,t) for r,t in zip(regions,translations) if r.text.strip() != t.strip()]
     for region,_ in changed:
         for line in region.lines:
-            page.add_redact_annot(line + (-.7,-.7,.7,.7), fill=region.background)
+            page.add_redact_annot(line + (-.7,-.7,.7,.7), fill=region.background or False)
     page.apply_redactions(images=0, graphics=0)
     vertical_rules = []
     for drawing in page.get_drawings():

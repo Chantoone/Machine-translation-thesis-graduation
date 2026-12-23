@@ -1,9 +1,28 @@
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 import mpp
 
 
 class TestMPP(unittest.TestCase):
+    def test_qwen_translation(self):
+        models = mpp._Models.__new__(mpp._Models)
+        models.model = Mock()
+        complete = models.model.create_completion
+        choice = {"text": " Xin chào! ", "finish_reason": "stop"}
+        complete.return_value = {"choices": [choice]}
+        self.assertEqual(models.translate("Hello!", "en", "vi"), "Xin chào!")
+        prompt = complete.call_args.args[0]
+        self.assertIn("from English to Vietnamese", prompt)
+        self.assertIn("Hello!", prompt)
+        self.assertEqual(set(mpp._LANGUAGE_NAMES), set(mpp._CODES))
+
+        choice["finish_reason"] = "length"
+        with self.assertRaises(ValueError):
+            models.translate("Hello!", "en", "vi")
+        choice.update(text=" ", finish_reason="stop")
+        with self.assertRaises(RuntimeError):
+            models.translate("Hello!", "en", "vi")
+
     def test_directions(self):
         for src in mpp._CODES:
             for tgt in mpp._CODES:

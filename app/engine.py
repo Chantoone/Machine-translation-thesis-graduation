@@ -191,7 +191,7 @@ def extract_page_regions(page, ocr_language):
                 rect = pymupdf.Rect(span["bbox"])
                 color = pymupdf.sRGB_to_pdf(span["color"])
                 regions.append(Region(rect, text, [rect], span["size"], color,
-                                      (1,1,1), 100))
+                                      None, 100))
     return regions
 
 
@@ -272,7 +272,7 @@ def split_text(text, limit=SEGMENT_CHARS):
 
 def translation_ready() -> bool:
     return all(find_spec(name) is not None for name in
-               ("torch", "transformers", "sentencepiece", "comet"))
+               ("torch", "transformers", "sentencepiece", "comet", "llama_cpp"))
 
 
 @lru_cache(maxsize=256)

@@ -31,6 +31,20 @@ class TextBoxFitTests(unittest.TestCase):
         document.close()
         return spans
 
+    def test_white_text_preserves_dark_pdf_background(self):
+        with pymupdf.open() as document:
+            page = document.new_page(width=220, height=100)
+            page.draw_rect(page.rect, fill=(0.08, 0.18, 0.27))
+            page.insert_text((20, 50), "Original heading", color=(1, 1, 1))
+            regions = extract_page_regions(page, "eng")
+            render_regions(page, regions, ["Tiêu đề"])
+            self.assertNotIn("Original", page.get_text())
+            self.assertIn("Tiêu đề", page.get_text())
+            pixels = page.get_pixmap()
+            self.assertEqual(pixels.pixel(90, 45), pixels.pixel(10, 45))
+            self.assertTrue(any(min(pixels.pixel(x, y)) > 200
+                                for x in range(20, 60) for y in range(38, 54)))
+
     def test_unplaceable_translation_raises_error(self):
         with pymupdf.open() as document:
             page = document.new_page(width=220, height=120)

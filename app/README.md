@@ -9,7 +9,7 @@ Web demo một trang: tải PDF/PNG/JPG lên, xem bản tóm tắt bằng ngôn 
 1. Cài Python 3.10+ và Tesseract cùng dữ liệu ngôn ngữ OCR cần dùng. Ví dụ Ubuntu/Debian:
 
    ```bash
-   sudo apt-get install tesseract-ocr tesseract-ocr-vie tesseract-ocr-eng \
+   sudo apt-get install build-essential tesseract-ocr tesseract-ocr-vie tesseract-ocr-eng \
      tesseract-ocr-chi-sim tesseract-ocr-kor tesseract-ocr-jpn \
      tesseract-ocr-fra tesseract-ocr-deu fonts-noto-cjk
    ```
@@ -28,7 +28,7 @@ Web demo một trang: tải PDF/PNG/JPG lên, xem bản tóm tắt bằng ngôn 
 
 ## Chạy trên Windows (PowerShell)
 
-1. Cài Python 3.10+ và Tesseract OCR. Khi cài Tesseract, chọn dữ liệu ngôn ngữ **English, Vietnamese, Chinese Simplified, Korean, Japanese, French, German** cho những ngôn ngữ nguồn cần OCR. Cài font hỗ trợ chữ Trung, Hàn, Nhật để PDF hiển thị bản dịch. Thêm thư mục chứa `tesseract.exe` vào biến môi trường `Path`. Mở lại PowerShell và kiểm tra:
+1. Cài Python 3.10+ và Tesseract OCR. Nếu pip biên dịch llama-cpp-python từ mã nguồn, cần Visual Studio Build Tools với bộ công cụ Desktop development with C++. Khi cài Tesseract, chọn dữ liệu ngôn ngữ **English, Vietnamese, Chinese Simplified, Korean, Japanese, French, German** cho những ngôn ngữ nguồn cần OCR. Cài font hỗ trợ chữ Trung, Hàn, Nhật để PDF hiển thị bản dịch. Thêm thư mục chứa `tesseract.exe` vào biến môi trường `Path`. Mở lại PowerShell và kiểm tra:
 
    ```powershell
    tesseract --version
@@ -52,7 +52,7 @@ Web demo một trang: tải PDF/PNG/JPG lên, xem bản tóm tắt bằng ngôn 
 
 ## Hiệu năng và kiểm tra
 
-- MPP chia vùng dài thành các đoạn khoảng 350 ký tự, dịch trực tiếp và qua tối đa 5 ngôn ngữ trung gian bằng NLLB. COMET-QE chọn bản dịch có điểm cao nhất.
+- MPP chia vùng dài thành các đoạn khoảng 350 ký tự, dịch trực tiếp và qua tối đa 5 ngôn ngữ trung gian bằng Qwen3.5-0.8B (GGUF Q8_0, chạy cục bộ qua llama.cpp). COMET-QE chọn bản dịch có điểm cao nhất.
 - Cache trong RAM giữ tối đa 16 kết quả OCR, 16 bản tóm tắt, 16 PDF đã dịch và 256 đoạn dịch. Khởi động lại ứng dụng để xóa cache.
 - OCR dùng Tesseract PSM 11, PDF render ở 250 DPI, ảnh giới hạn 5.000 pixel mỗi chiều. Có timeout 60 giây; vùng tin cậy thấp được thử lại bằng crop PSM 7 và đảo nền tối. Ảnh xử lý hướng EXIF; chưa tự sửa mọi góc nghiêng của scan. Ghép dòng theo tọa độ, khoảng cách và dấu hiệu tiếp nối câu để tránh trộn cột.
 - Hiển thị bản gốc ngay, cập nhật tiến độ từng trang và ghi thời gian OCR, dịch, dàn trang trong terminal.

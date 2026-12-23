@@ -15,7 +15,7 @@ export default function SubjectAssistant({ subject, documents }) {
   const [language] = useLanguage()
   const [messages, setMessages] = useStored(`ss-subject-chat-${subject.id}`, [])
   const [selectedIds, setSelectedIds] = useState(null)
-  const [target, setTarget] = useState(() => language === 'VI' ? 'Tiếng Việt' : 'English')
+  const [manualTarget, setManualTarget] = useState('')
   const [question, setQuestion] = useState('')
   const [pending, setPending] = useState('')
   const [error, setError] = useState('')
@@ -39,6 +39,10 @@ export default function SubjectAssistant({ subject, documents }) {
   const waiting = documents.filter(document => document.status === 'queued' || document.status === 'processing')
   const selected = ready.filter(document => selectedIds === null || selectedIds.includes(document.id))
   const previewDocument = documents.find(document => document.id === preview?.jobId)
+  const defaultTarget = selected.find(document => document.id === preview?.jobId)?.target
+    || selected.find(document => document.target)?.target
+    || (language === 'VI' ? 'Tiếng Việt' : 'English')
+  const target = manualTarget || defaultTarget
   const languages = [...new Set(['Tiếng Việt', 'English', ...ready.map(document => document.target).filter(Boolean)])]
   const t = (vi, en) => language === 'VI' ? vi : en
 
@@ -176,7 +180,7 @@ export default function SubjectAssistant({ subject, documents }) {
       {ready.map(document => <div className="subject-assistant-source" key={document.id}><label><input type="checkbox" checked={selectedIds === null || selectedIds.includes(document.id)} onChange={() => toggle(document.id)} /><span>{document.filename}</span></label><button type="button" onClick={() => openPreview(document.id)}>{t('Đọc', 'Read')}</button></div>)}
       {!ready.length && <p>{t('Chưa có tài liệu dịch xong.', 'No completed documents yet.')}</p>}
       {!!waiting.length && <p role="status">{t(`${waiting.length} tài liệu đang xử lý; sẽ có thể chọn khi hoàn tất.`, `${waiting.length} document(s) processing; available when complete.`)}</p>}
-      <label className="subject-assistant-language">{t('Ngôn ngữ trả lời', 'Answer language')}<select value={target} onChange={event => setTarget(event.target.value)}>{languages.map(item => <option key={item} value={item}>{item}</option>)}</select></label>
+      <label className="subject-assistant-language">{t('Ngôn ngữ trả lời', 'Answer language')}<select value={manualTarget} onChange={event => setManualTarget(event.target.value)}><option value="">{t('Tự động', 'Auto')} ({defaultTarget})</option>{languages.map(item => <option key={item} value={item}>{item}</option>)}</select></label>
     </section>
     <section className="subject-assistant-preview" aria-label={t('Tài liệu', 'Document')}>
       {previewDocument ? <>

@@ -5,7 +5,6 @@ import hmac
 import os
 import secrets
 import sqlite3
-import threading
 import time
 from contextlib import contextmanager
 from pathlib import Path
@@ -14,8 +13,6 @@ from fastapi import HTTPException, Request
 
 DB_PATH = Path(os.getenv("STUDYSPACE_DB_PATH", Path(__file__).with_name("studyspace.sqlite3")))
 SESSION_SECONDS = 60 * 60 * 24 * 7
-_sessions: dict[str, tuple[int, float]] = {}
-_lock = threading.Lock()
 
 
 @contextmanager
@@ -53,6 +50,12 @@ def initialize() -> None:
     with _connect() as connection:
         connection.execute("CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('user', 'admin')), active INTEGER NOT NULL DEFAULT 1)")
         connection.execute("CREATE TABLE IF NOT EXISTS user_state (user_id INTEGER NOT NULL, key TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY (user_id, key))")
+        connection.execute("""CREATE TABLE IF NOT EXISTS sessions (
+            token_hash BLOB PRIMARY KEY NOT NULL,
+            user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            expires_at REAL NOT NULL
+        )""")
+        connection.execute("CREATE INDEX IF NOT EXISTS sessions_expiry ON sessions(expires_at)")
         email = os.getenv("STUDYSPACE_ADMIN_EMAIL", "").strip().lower()
         password = os.getenv("STUDYSPACE_ADMIN_PASSWORD", "")
         if email and password:
@@ -101,32 +104,37 @@ def authenticate(email: str, password: str) -> dict:
     return public_user(user)
 
 
+def _session_hash(token: str) -> bytes:
+    return hashlib.sha256(token.encode()).digest()
+
+
 def create_session(user_id: int) -> str:
     token = secrets.token_urlsafe(32)
-    with _lock:
-        _sessions[token] = (user_id, time.time() + SESSION_SECONDS)
+    now = time.time()
+    with _connect() as connection:
+        connection.execute("DELETE FROM sessions WHERE expires_at <= ?", (now,))
+        connection.execute("INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?, ?, ?)",
+                           (_session_hash(token), user_id, now + SESSION_SECONDS))
     return token
 
 
 def end_session(token: str | None) -> None:
     if token:
-        with _lock:
-            _sessions.pop(token, None)
+        with _connect() as connection:
+            connection.execute("DELETE FROM sessions WHERE token_hash = ?", (_session_hash(token),))
 
 
 def current_user(request: Request) -> dict:
     token = request.cookies.get("studyspace_session")
-    with _lock:
-        entry = _sessions.get(token or "")
-        if entry and entry[1] <= time.time():
-            _sessions.pop(token, None)
-            entry = None
-    if not entry:
+    if not token:
         raise HTTPException(401, "Sign in required.")
     with _connect() as connection:
-        user = connection.execute("SELECT * FROM users WHERE id = ?", (entry[0],)).fetchone()
-    if not user or not user["active"]:
-        end_session(token)
+        user = connection.execute("""
+            SELECT users.id, users.name, users.email, users.role, users.active
+            FROM sessions JOIN users ON users.id = sessions.user_id
+            WHERE sessions.token_hash = ? AND sessions.expires_at > ? AND users.active = 1
+        """, (_session_hash(token), time.time())).fetchone()
+    if not user:
         raise HTTPException(401, "Sign in required.")
     return public_user(user)
 
@@ -147,6 +155,8 @@ def set_user_active(user_id: int, active: bool) -> dict:
     with _connect() as connection:
         connection.execute("UPDATE users SET active = ? WHERE id = ? AND role = 'user'", (int(active), user_id))
         user = connection.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+        if user and not user["active"]:
+            connection.execute("DELETE FROM sessions WHERE user_id = ?", (user_id,))
     if not user or user["role"] == "admin":
         raise HTTPException(404, "User not found.")
     return public_user(user)
